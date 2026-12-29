@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DunneLearn</title>
+  <script src="/static/appearance.js"></script>
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/tokens.css">
+  <link rel="stylesheet" href="/static/reader.css">
+  <link rel="icon" href="/static/app-icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to the page</a>
+  <!-- The navy band (DunneCorp UI standard §8). In the desktop app it is also the window's
+       drag region; the spacer leaves room for the macOS traffic lights. -->
+  <header class="chrome" data-tauri-drag-region>
+    <div class="traffic-spacer phone-hide" data-tauri-drag-region></div>
+    <div class="lockup phone-hide" data-tauri-drag-region>
+      <span class="lockup-name" data-tauri-drag-region>DunneLearn</span>
+      <span class="lockup-by" data-tauri-drag-region data-i18n-attr="aria-label:brand.by" aria-label="by DunneCorp">BY DUNNECORP</span>
+    </div>
+    <nav class="nav" data-i18n-attr="aria-label:band.pages" aria-label="Pages">
+      <button id="back" class="band-btn icon-only" type="button" data-i18n-attr="title:band.back;aria-label:band.back" title="Back" aria-label="Back"><span data-icon="back"></span></button>
+      <button id="fwd" class="band-btn icon-only phone-hide" type="button" data-i18n-attr="title:band.forward;aria-label:band.forward" title="Forward" aria-label="Forward"><span data-icon="forward"></span></button>
+      <button id="reload" class="band-btn icon-only phone-hide" type="button" data-i18n-attr="title:band.reload;aria-label:band.reload" title="Reload" aria-label="Reload"><span data-icon="reload"></span></button>
+      <button id="home" class="band-btn icon-only" type="button" data-i18n-attr="title:band.home;aria-label:band.home" title="Start page" aria-label="Start page"><span data-icon="home"></span></button>
+    </nav>
+    <div id="langs" class="seg band-seg phone-hide" role="group" data-i18n-attr="aria-label:band.learning" aria-label="Language you're learning"></div>
+    <!-- On a phone (reader.js fitBand "phone"), the languages are one button with a menu. -->
+    <div class="pop-wrap phone-only">
+      <button id="langBtn" class="band-btn" type="button" aria-expanded="false" aria-controls="langPop"
+        data-i18n-attr="title:band.learning" title="Language you're learning"><span id="langBtnCode"></span></button>
+      <div id="langPop" class="popover lang-menu" role="group" data-i18n-attr="aria-label:band.learning" aria-label="Language you're learning" hidden></div>
+    </div>
+    <form id="addr" class="addr" role="search" autocomplete="off">
+      <input id="url" class="band-field" type="text" placeholder="URL" spellcheck="false" data-i18n-attr="aria-label:band.address" aria-label="Web address" aria-keyshortcuts="/">
+      <kbd class="slash-hint" aria-hidden="true" data-i18n-attr="title:band.slashHint" title="Press / to jump here">/</kbd>
+    </form>
+    <div class="tools">
+      <div class="pop-wrap phone-hide">
+        <button id="viewBtn" class="band-btn" type="button" aria-expanded="false" aria-controls="viewPop" data-i18n-attr="title:band.viewTitle" title="Notes, English column, furigana">
+          <span data-icon="view"></span><span id="viewLabel" data-i18n="band.view">View</span><span data-icon="chevron-down"></span></button>
+        <div id="viewPop" class="popover" role="group" aria-labelledby="viewLabel" hidden>
+          <label class="pop-row" data-i18n-attr="title:view.notesTitle" title="How many margin notes to show">
+            <span id="densityLabel" data-i18n="view.notes">Notes</span>
+            <select id="density" class="field">
+              <option value="1" data-i18n="view.density.1">Essential</option>
+              <option value="2" data-i18n="view.density.2" selected>Interesting</option>
+              <option value="3" data-i18n="view.density.3">Full nerd</option>
+            </select>
+          </label>
+          <label class="pop-row" data-i18n-attr="title:view.englishTitle" title="Where the English translation goes: in its own column, or folded under the text">
+            <span id="enLabel" data-i18n="view.english">English</span>
+            <select id="enMode" class="field">
+              <option value="beside" data-i18n="view.englishBeside">beside</option>
+              <option value="under" data-i18n="view.englishUnder">under</option>
+            </select>
+          </label>
+          <button id="furiBtn" class="btn-quiet furi" type="button" aria-pressed="true" data-i18n-attr="title:view.furiganaTitle" title="Show or hide furigana (readings over kanji)" lang="ja" hidden>ふりがな</button>
+        </div>
+      </div>
+      <button id="reviewBtn" class="band-btn" type="button" hidden data-i18n-attr="title:study.reviewTitle" title="Review the cards that are due">
+        <span data-icon="review"></span><span class="phone-sr" data-i18n="study.review">Review</span><span id="reviewCount" class="band-badge" hidden></span></button>
+      <button id="wsBtn" class="band-btn" type="button" data-i18n-attr="title:band.vocabTitle" title="Your vocabulary: every word you've looked at">
+        <span data-icon="vocabulary"></span><span id="wsLabel" class="phone-sr" data-i18n="band.vocab">Vocabulary</span></button>
+      <div class="pop-wrap">
+        <button id="lookBtn" class="band-btn icon-only" type="button" aria-expanded="false" aria-controls="lookPop"
+          data-i18n-attr="title:band.look;aria-label:band.look" title="Look and text size" aria-label="Look and text size"><span class="phone-hide icon-box"><span data-icon="look"></span></span><span class="aa phone-only" aria-hidden="true">Aa</span></button>
+        <div id="lookPop" class="popover" role="group" data-i18n-attr="aria-label:band.look" aria-label="Look and text size" hidden>
+          <!-- On a phone, View's controls move in here (one "Aa" menu), and so does Reload. -->
+          <div id="lookView" class="pop-view phone-only"></div>
+          <div class="pop-head" data-i18n="look.head">Look</div>
+          <div class="seg" id="quickLook" role="group" data-i18n-attr="aria-label:look.head" aria-label="Look"></div>
+          <div class="pop-head" data-i18n="look.size">Text size</div>
+          <div class="seg" id="quickSize" role="group" data-i18n-attr="aria-label:look.size" aria-label="Text size"></div>
+          <label class="pop-check"><input type="checkbox" id="quickContrast"> <span data-i18n="look.moreContrast">More contrast</span></label>
+          <button id="reloadItem" class="btn-quiet pop-item phone-only" type="button"><span data-icon="reload"></span><span data-i18n="band.reload">Reload</span></button>
+        </div>
+      </div>
+      <button id="setBtn" class="band-btn icon-only" type="button" data-i18n-attr="title:band.settings;aria-label:band.settings" title="Settings" aria-label="Settings"><span data-icon="settings"></span></button>
+    </div>
+    <button id="readBtn" class="btn-band-main" type="submit" form="addr" data-i18n="band.read" data-i18n-attr="title:band.readTitle">Read</button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+  <!-- Read out politely: translation progress and notices (UI standard §11). -->
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="main" tabindex="-1"></main>
+
+  <aside id="ws" class="drawer" hidden aria-labelledby="wsTitle">
+    <div class="drawer-head">
+      <h2 id="wsTitle" tabindex="-1"><span data-i18n="band.vocab">Vocabulary</span> <small id="wsCount"></small></h2>
+      <button class="close btn-quiet icon-only" type="button" data-close="ws" data-i18n-attr="aria-label:common.close" aria-label="Close"><span data-icon="close"></span></button>
+    </div>
+    <div class="seg ws-tabs" id="wsTabs" role="group" data-i18n-attr="aria-label:ws.tabs" aria-label="Show" hidden>
+      <button type="button" id="wsTabWords" data-tab="words" aria-pressed="true" aria-controls="wsWords" data-i18n="ws.tabWords">Words</button>
+      <button type="button" id="wsTabDeck" data-tab="deck" aria-pressed="false" aria-controls="wsDeck" data-i18n="ws.tabDeck">Deck</button>
+    </div>
+    <div id="wsWords">
+      <div class="ws-controls">
+        <input id="wsFilter" class="field" type="search" data-i18n-attr="placeholder:ws.filter;aria-label:ws.filterLabel" placeholder="Filter…" aria-label="Filter words">
+        <select id="wsSort" class="field" data-i18n-attr="aria-label:ws.sort" aria-label="Sort">
+          <option value="recent" data-i18n="ws.sortRecent">Recent</option>
+          <option value="count" data-i18n="ws.sortCount">Most seen</option>
+          <option value="alpha" data-i18n="ws.sortAlpha">A–Z</option>
+        </select>
+      </div>
+      <p class="ws-hint" id="wsHint" data-i18n="ws.hint">Every word you hover over long enough is quietly noted here, one list per language. No quizzes.</p>
+      <ul id="wsList" class="ws-list"></ul>
+    </div>
+    <div id="wsDeck" hidden>
+      <div class="ws-controls">
+        <input id="deckSearch" class="field" type="search" data-i18n-attr="placeholder:ws.filter;aria-label:deck.searchLabel" placeholder="Filter…" aria-label="Filter cards">
+        <select id="deckFilter" class="field" data-i18n-attr="aria-label:deck.show" aria-label="Show">
+          <option value="all" data-i18n="deck.filter.all">All cards</option>
+          <option value="due" data-i18n="deck.filter.due">Due now</option>
+          <option value="important" data-i18n="deck.filter.important">Important</option>
+          <option value="leech" data-i18n="deck.filter.leech">Keeps slipping</option>
+          <option value="known" data-i18n="deck.filter.known">Known</option>
+          <option value="ignored" data-i18n="deck.filter.ignored">Not learning</option>
+        </select>
+      </div>
+      <p class="ws-hint" id="deckCount"></p>
+      <ul id="deckList" class="ws-list deck-list"></ul>
+    </div>
+  </aside>
+
+  <aside id="settings" class="drawer" hidden aria-labelledby="settingsTitle">
+    <div class="drawer-head">
+      <h2 id="settingsTitle" tabindex="-1" data-i18n="band.settings">Settings</h2>
+      <button class="close btn-quiet icon-only" type="button" data-close="settings" data-i18n-attr="aria-label:common.close" aria-label="Close"><span data-icon="close"></span></button>
+    </div>
+    <nav class="set-toc" data-i18n-attr="aria-label:set.sections" aria-label="Settings sections">
+      <a href="#sec-reading" data-i18n="set.sec.reading">Reading</a>
+      <a href="#sec-study" data-i18n="set.sec.study" hidden>Study mode</a>
+      <a href="#sec-engines" data-i18n="set.sec.engines">Engines</a>
+      <a href="#sec-appearance" data-i18n="set.sec.appearance">Appearance</a>
+      <a href="#sec-ui" data-i18n="set.ui">Interface language</a>
+      <a href="#sec-history" data-i18n="set.history" hidden>Reading history</a>
+      <a href="#sec-a11y" data-i18n="set.sec.a11y">Accessibility</a>
+    </nav>
+
+    <section class="set-sec" aria-labelledby="sec-reading">
+      <h3 id="sec-reading" tabindex="-1" data-i18n="set.sec.reading">Reading</h3>
+      <fieldset id="ownBox" hidden>
+        <legend data-i18n="set.own" data-caps>Your language</legend>
+        <label class="level-row"><span data-i18n="set.ownLabel">Translations, glosses and notes in</span>
+          <select id="ownLang" class="field"></select></label>
+        <p class="muted" data-i18n="set.ownHelp">Pages already read keep the language they were written in until you read them again, and your vocabulary keeps the meanings it has. Your own language isn't offered as one to learn.</p>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="set.level" data-caps>Your level</legend>
+        <div id="levels"></div>
+        <p class="muted" data-i18n="set.levelHelp">Notes are written for this level. Changing it re-annotates new paragraphs; pages already read keep their old notes.</p>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="view.notes" data-caps>Notes</legend>
+        <label class="level-row"><span data-i18n="view.notesTitle">How many margin notes to show</span>
+          <select id="setDensity" class="field" data-mirror="density">
+            <option value="1" data-i18n="view.density.1">Essential</option>
+            <option value="2" data-i18n="view.density.2">Interesting</option>
+            <option value="3" data-i18n="view.density.3">Full nerd</option>
+          </select></label>
+        <label class="level-row"><span data-i18n="view.english">English</span>
+          <select id="setEnMode" class="field" data-mirror="enMode">
+            <option value="beside" data-i18n="view.englishBeside">beside</option>
+            <option value="under" data-i18n="view.englishUnder">under</option>
+          </select></label>
+        <p class="muted" data-i18n="set.colsHelp">To change the column widths, drag the small handles between the column headings of a page. They are kept on this device.</p>
+        <button id="colsReset" type="button" class="btn-quiet" data-i18n="set.colsReset" hidden>Reset column widths</button>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="set.colours" data-caps>Colours</legend>
+        <div class="legend" id="legend"></div>
+      </fieldset>
+    </section>
+
+    <section class="set-sec" id="studySec" aria-labelledby="sec-study" hidden>
+      <h3 id="sec-study" tabindex="-1" data-i18n="set.sec.study">Study mode</h3>
+      <p class="muted" data-i18n="study.help">Optional practice with words you choose.</p>
+      <label class="check-row"><input type="checkbox" id="studyOn"> <span data-i18n="study.enable">Turn on study mode</span></label>
+      <fieldset id="studyOptions">
+        <label class="level-row"><span data-i18n="study.minutes">Session length</span>
+          <select id="studyMinutes" class="field"></select></label>
+        <label class="level-row"><span data-i18n="study.newPerDay">New cards a day</span>
+          <input id="studyNew" class="field" type="number" min="0" max="100" step="1" inputmode="numeric"></label>
+        <label class="level-row"><span data-i18n="study.retention">How much to remember</span>
+          <select id="studyRetention" class="field"></select></label>
+        <p class="muted" data-i18n="study.retentionHelp">Higher means more reviews each day. 90% is a good balance.</p>
+        <label class="check-row"><input type="checkbox" id="studyMix"> <span data-i18n="study.mixLangs">Mix all my languages in one session</span></label>
+        <label class="check-row"><input type="checkbox" id="studyPretest" aria-describedby="studyPretestHelp"> <span data-i18n="study.pretest">Ask 2–3 questions before I read</span></label>
+        <p class="muted" id="studyPretestHelp" data-i18n="study.pretestHelp">Guessing first helps you notice the answers. Uses your annotation engine, once per page.</p>
+      </fieldset>
+    </section>
+
+    <section class="set-sec" aria-labelledby="sec-engines">
+      <h3 id="sec-engines" tabindex="-1" data-i18n="set.sec.engines">Engines</h3>
+      <fieldset>
+        <legend data-i18n="set.engine" data-caps>Annotation engine</legend>
+        <div id="engines"></div>
+        <label class="fallback-row"><span data-i18n="set.fallback">If it hits a usage limit, switch to</span>
+          <select id="fallback"></select></label>
+      </fieldset>
+      <fieldset id="ollamaBox" hidden>
+        <legend data-i18n="set.ollama" data-caps>Ollama</legend>
+        <label class="ollama-row" for="ollamaHost"><span data-i18n="set.ollamaHost">Address</span></label>
+        <span class="key-edit"><input id="ollamaHost" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+            spellcheck="false" aria-describedby="ollamaHelp">
+          <button id="ollamaLook" type="button" data-i18n="set.ollamaLook">Look for models</button></span>
+        <label class="ollama-row"><span data-i18n="set.ollamaModel">Model</span>
+          <select id="ollamaModel"></select></label>
+        <p class="muted" id="ollamaStatus" role="status"></p>
+        <p class="muted" id="ollamaHelp" data-i18n="set.ollamaHelp">Ollama can run on this computer or on another one in your home network. For another computer, type its address, for example 192.168.1.20. Ollama on that computer must be set to accept connections from your network.</p>
+      </fieldset>
+      <div class="spend">
+        <div class="spend-label"><span data-i18n="set.spend">Paid engines this month:</span> <b id="spendText">$0.00 / $5.00</b></div>
+        <div class="meter"><div id="spendBar"></div></div>
+        <p class="muted" id="spendHelp"></p>
+      </div>
+      <fieldset id="keysBox" hidden>
+        <legend data-i18n="set.keys" data-caps>API keys</legend>
+        <div id="keys"></div>
+        <p class="muted" data-i18n="set.keysHelp">Keys are kept in this computer's keychain and are never shown again. They are sent only to Anthropic or Google.</p>
+      </fieldset>
+    </section>
+
+    <section class="set-sec" aria-labelledby="sec-appearance">
+      <h3 id="sec-appearance" tabindex="-1" data-i18n="set.sec.appearance">Appearance</h3>
+      <fieldset>
+        <legend data-i18n="set.look" data-caps>Look</legend>
+        <label><input type="radio" name="look" value="system"> <span data-i18n="look.systemLong">System (Paper by day, Night by night)</span></label>
+        <label><input type="radio" name="look" value="paper"> <span data-i18n="look.paper">Paper</span></label>
+        <label><input type="radio" name="look" value="day"> <span data-i18n="look.day">Day</span></label>
+        <label><input type="radio" name="look" value="night"> <span data-i18n="look.night">Night</span></label>
+        <label><input type="radio" name="look" value="sepia"> <span data-i18n="look.sepia">Sepia</span></label>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="set.contrast" data-caps>Contrast</legend>
+        <label><input type="radio" name="contrast" value="auto"> <span data-i18n="contrast.auto">As the system asks</span></label>
+        <label><input type="radio" name="contrast" value="more"> <span data-i18n="contrast.more">More contrast</span></label>
+        <label><input type="radio" name="contrast" value="normal"> <span data-i18n="contrast.normal">Standard</span></label>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="set.textSize" data-caps>Text size</legend>
+        <label><input type="radio" name="textSize" value="standard"> <span data-i18n="size.standard">Standard</span></label>
+        <label><input type="radio" name="textSize" value="large"> <span data-i18n="size.large">Large</span></label>
+        <label><input type="radio" name="textSize" value="larger"> <span data-i18n="size.larger">Larger</span></label>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="set.motion" data-caps>Motion</legend>
+        <label><input type="radio" name="motion" value="system"> <span data-i18n="motion.system">As the system asks</span></label>
+        <label><input type="radio" name="motion" value="reduce"> <span data-i18n="motion.reduce">Reduce motion</span></label>
+      </fieldset>
+    </section>
+
+    <section class="set-sec" aria-labelledby="sec-ui">
+      <h3 id="sec-ui" tabindex="-1" data-i18n="set.ui">Interface language</h3>
+      <select id="uiLang" class="field" data-i18n-attr="aria-label:set.ui" aria-label="Interface language"></select>
+      <p class="muted" data-i18n="set.uiHelp">The words of DunneLearn itself. The pages you read keep their own language.</p>
+      <button id="wordingBtn" type="button" class="btn-quiet" data-i18n="set.editWording">Edit wording…</button>
+    </section>
+
+    <section class="set-sec" id="importBox" aria-labelledby="sec-history" hidden>
+      <h3 id="sec-history" tabindex="-1" data-i18n="set.history">Reading history</h3>
+      <button id="importBtn" type="button" data-i18n="set.import">Copy from a DunneLearn folder…</button>
+      <p class="muted" data-i18n="set.importHelp">Copies the history, vocabulary and pictures from an earlier DunneLearn's data folder. That folder is only read, never changed.</p>
+    </section>
+
+    <section class="set-sec" aria-labelledby="sec-a11y">
+      <h3 id="sec-a11y" tabindex="-1" data-i18n="set.sec.a11y">Accessibility</h3>
+      <p class="muted" data-i18n="set.a11yHelp">What DunneLearn guarantees, its known limits, and every key.</p>
+      <a class="btn-quiet" href="#/accessibility" id="a11yLink"><span data-i18n="set.a11yOpen">Accessibility and keys</span> <kbd>?</kbd></a>
+    </section>
+    <p class="muted set-version" id="appVersion" hidden></p>
+  </aside>
+
+  <aside id="wording" class="drawer wide" hidden aria-labelledby="wordingTitle">
+    <div class="drawer-head">
+      <h2 id="wordingTitle" tabindex="-1" data-i18n="wording.title">Edit wording</h2>
+      <button class="close btn-quiet icon-only" type="button" data-close="wording" data-i18n-attr="aria-label:common.close" aria-label="Close"><span data-icon="close"></span></button>
+    </div>
+    <p class="muted" data-i18n="wording.help">Changes apply at once and are saved on this device only. Export them to share a fix.</p>
+    <div class="ws-controls">
+      <input id="wordingFilter" class="field" type="search" data-i18n-attr="placeholder:wording.search;aria-label:wording.search" placeholder="Search the wording…" aria-label="Search the wording…">
+      <button id="wordingExport" type="button" class="btn-quiet" data-i18n="wording.export">Export</button>
+    </div>
+    <div id="wordingOut" class="wording-out" hidden>
+      <p class="muted" id="wordingOutHelp"></p>
+      <textarea id="wordingJson" class="field" readonly rows="8" aria-labelledby="wordingOutHelp"></textarea>
+      <button id="wordingCopy" type="button" class="btn-quiet" data-i18n="wording.copy">Copy</button>
+    </div>
+    <ul id="wordingList" class="wording-list"></ul>
+  </aside>
+
+  <div id="card" class="card" role="tooltip" hidden></div>
+
+  <script src="/static/i18n.generated.js"></script>
+  <script src="/static/i18n.js"></script>
+  <script src="/static/icons.generated.js"></script>
+  <script src="/static/icons.js"></script>
+  <script src="/static/furigana.js"></script>
+  <script src="/static/reader.js"></script>
+</body>
+</html>

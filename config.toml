@@ -1,0 +1,142 @@
+# DunneLearn's starting settings, bundled with the app. Most of them can be changed in
+# ⚙ Settings. In the desktop app, personal changes go in settings.toml in the app's data
+# folder (merged over this file); for the dev server, in a file named by
+# DUNNELEARN_CONFIG_OVERLAY. Restart DunneLearn to apply.
+
+[server]                         # the developer server only (npm run dev); the app has no port
+host = "127.0.0.1"
+port = 8765
+
+[storage]
+db_path = "data/dunnelearn.sqlite3"
+page_cache_minutes = 30          # how long a fetched page is reused before refetching
+
+[annotation]
+# Which engine writes the translations and notes. Each person can change it in ⚙ Settings.
+# "claude" = Claude through the Anthropic API (your API key, pay per use)
+# "gemini" = Google Gemini through the Gemini API (your API key, pay per use)
+# "ollama" = a model running on your own computer through Ollama (free, needs a capable machine)
+engine = "claude"
+fallback = ""                    # engine to switch to when `engine` hits a usage limit; "" = none
+monthly_cap_usd = 5.00           # shared by Claude and Gemini; DunneLearn stops calling them at the cap
+concurrency = 3                  # paragraphs annotated at the same time
+max_paragraph_chars = 900        # longer paragraphs are split at sentence boundaries
+familiar_after = 8               # words seen this many times get a faded underline
+
+[claude]
+# Cheapest model: thinner notes than Opus, but roughly 1/40 of the cost.
+# For richer notes, use "claude-sonnet-5-5" (half of Opus) or "claude-opus-5-5".
+model = "claude-haiku-5-5"
+effort = "low"                   # low keeps the model's (billed) thinking short
+# Retry a declined request on another model in the same call. Haiku doesn't support this;
+# set it to true if you switch to Opus or Sonnet.
+server_side_fallback = false
+
+[gemini]
+# Cheapest stable model. For richer notes, use "gemini-3.8-flash".
+model = "gemini-3.5-flash-lite"
+thinking = "minimal"             # minimal, low, medium or high (3.8-flash: low, medium or high)
+
+[ollama]
+# Ollama must be installed and running (https://ollama.com). Pick a model you have pulled,
+# for example after `ollama pull qwen3`. Bigger models write better notes but need more memory.
+host = "http://127.0.0.1:11434"
+model = ""
+# Context window in tokens. "auto" = 16384, or 32768 when Ollama runs on this computer and
+# it has 32 GB of memory or more. Set a number (e.g. 32768) if paragraphs fail as "too long"
+# and the machine running Ollama has memory to spare (a bigger window uses more memory).
+num_ctx = "auto"
+timeout_seconds = 300            # local models can be slow
+
+# USD per million tokens: [input, output, cache_read, cache_write]
+# Gemini bills thinking as output and caches prompts by itself (no cache_write price).
+[prices]
+"claude-opus-5-5" = [4.00, 20.00, 0.20, 5.00]
+"claude-sonnet-5-5" = [2.00, 10.00, 0.10, 2.50]
+"claude-haiku-5-5" = [0.10, 0.50, 0.01, 0.125]
+"claude-opus-4-8" = [5.00, 25.00, 0.50, 6.25]
+"claude-opus-5" = [5.00, 25.00, 0.50, 6.25]
+"gemini-3.5-flash-lite" = [0.30, 2.50, 0.03, 0.00]
+# 3.6/3.8 Flash cost half this until 2026-12-31; the 2027 prices are used so the cap errs safe.
+"gemini-3.8-flash" = [1.50, 7.50, 0.15, 0.00]
+"gemini-3.6-flash" = [1.50, 7.50, 0.15, 0.00]
+
+[fetch]
+user_agent = "DunneLearn/0.9"
+timeout_seconds = 20
+reddit_comment_limit = 25
+max_link_blocks = 40
+
+[languages]
+default = "de"                   # de, fr, es, ja or en: the language a fresh copy opens in
+
+# Starting level per language; each person can change theirs in ⚙ Settings.
+# beginner, intermediate, returning (learned it long ago), or advanced
+[levels]
+de = "beginner"
+fr = "beginner"
+es = "beginner"
+ja = "beginner"
+en = "beginner"
+
+[images]
+max_mb = 12                      # largest image (manga page, photo) you can drop in
+
+# Start-page bookmarks. Bookmarks in settings.toml replace this whole list. `lang` is the
+# language they're for; lang = "en" groups are English sources, offered for every language.
+[[bookmarks]]
+group = "Nachrichten & Wirtschaft"
+lang = "de"
+items = [
+  { label = "Tagesschau", url = "https://www.tagesschau.de/" },
+  { label = "Heise (Tech)", url = "https://www.heise.de/" },
+  { label = "Spiegel", url = "https://www.spiegel.de/" },
+  { label = "Handelsblatt", url = "https://www.handelsblatt.com/" },
+  { label = "Süddeutsche Zeitung", url = "https://www.sueddeutsche.de/" },
+  { label = "Deutsche Welle: Deutsch lernen", url = "https://www.dw.com/de/deutsch-lernen/s-2055" },
+]
+
+[[bookmarks]]
+group = "Actualités"
+lang = "fr"
+items = [
+  { label = "Le Monde", url = "https://www.lemonde.fr/" },
+  { label = "France Info", url = "https://www.francetvinfo.fr/" },
+  { label = "RFI: Français facile", url = "https://francaisfacile.rfi.fr/fr/" },
+  { label = "1jour1actu (kids)", url = "https://www.1jour1actu.com/" },
+]
+
+[[bookmarks]]
+group = "Noticias"
+lang = "es"
+items = [
+  { label = "El País", url = "https://elpais.com/" },
+  { label = "BBC Mundo", url = "https://www.bbc.com/mundo" },
+  { label = "20minutos", url = "https://www.20minutos.es/" },
+]
+
+[[bookmarks]]
+group = "ニュース (news)"
+lang = "ja"
+items = [
+  { label = "MATCHA やさしい日本語 (easy Japanese)", url = "https://matcha-jp.com/easy" },
+  { label = "NHK News", url = "https://www3.nhk.or.jp/news/" },
+  { label = "朝日新聞 Asahi", url = "https://www.asahi.com/" },
+]
+
+[[bookmarks]]
+group = "マンガ・小説 (manga & stories)"
+lang = "ja"
+items = [
+  { label = "MANTANWEB (manga & anime news)", url = "https://mantan-web.jp/" },
+  { label = "小説家になろう (web novels)", url = "https://syosetu.com/" },
+  { label = "青空文庫 (free classics)", url = "https://www.aozora.gr.jp/" },
+]
+
+[[bookmarks]]
+group = "English sources"
+lang = "en"
+items = [
+  { label = "Hacker News", url = "https://news.ycombinator.com/" },
+  { label = "BBC News", url = "https://www.bbc.com/news" },
+]

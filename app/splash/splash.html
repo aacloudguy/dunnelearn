@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="google" content="notranslate">
+  <title>DunneLearn</title>
+  <script src="/static/appearance.js"></script>
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/tokens.css">
+  <link rel="stylesheet" href="/splash.css">
+</head>
+<!-- Draggable anywhere (DunneCorp ui.md §9: CSS app-region does nothing in WKWebView). -->
+<body data-tauri-drag-region="deep">
+  <main>
+    <img class="icon" src="/static/app-icon.svg" alt="" width="72" height="72">
+    <div class="lockup">
+      <div class="name">DunneLearn</div>
+      <div class="by" id="by"></div>
+    </div>
+    <ol id="stages" aria-live="polite"></ol>
+  </main>
+  <script src="/static/i18n.generated.js"></script>
+  <script src="/static/i18n.js"></script>
+  <script src="/splash.js"></script>
+</body>
+</html>

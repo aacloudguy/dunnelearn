@@ -1,0 +1,31 @@
+/* Splash: the navy field, icon, lockup and the real startup stages (DunneCorp ui.md §9).
+   Colours, fonts and motion come from static/tokens.css, in the look the reader chose
+   (static/appearance.js, shared with the main window). */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: linear-gradient(var(--chrome), var(--chrome-field));
+  color: var(--chrome-text);
+  font: 0.875rem/1.4 var(--font-ui);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+main { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.875rem; }
+.icon { border-radius: 1rem; }
+.lockup { text-align: center; }
+.name { font-family: var(--font-head); font-size: 1.5rem; font-weight: var(--head-weight); letter-spacing: 0.01em; }
+.by { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; color: var(--chrome-accent); }
+ol { list-style: none; margin: 0.375rem 0 0; padding: 0; min-width: 16.25rem; }
+li { display: flex; gap: 0.5rem; color: var(--chrome-muted); }
+li .mark { width: 1.2em; text-align: center; }
+li[data-state="active"] { color: var(--chrome-text); }
+li[data-state="active"] .mark::before { content: "●"; display: inline-block; animation: pulse 1.6s ease-in-out infinite; }
+li[data-state="done"] .mark::before { content: "✓"; }
+li[data-state="error"] { color: var(--chrome-err); }
+li[data-state="error"] .mark::before { content: "!"; font-weight: 700; }
+li .detail { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+/* One slow motion at most, and none when reduced motion is asked for. */
+@keyframes pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { li[data-state="active"] .mark::before { animation: none; } }
+:root[data-reduce-motion="true"] li[data-state="active"] .mark::before { animation: none; }

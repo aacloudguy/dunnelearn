@@ -1,0 +1,2510 @@
+{
+  "_about": "AI translation of en.json. Don't edit it: put fixes in ja.override.json, which always wins. Remake with: node tools/i18n/translate.ts ja",
+  "_made_by": "Claude Opus 5.5 (claude-opus-5-5), in a Claude Code session, 2026-11-28",
+  "messages": {
+    "skip": {
+      "text": "本文へスキップ",
+      "en": "c1da0f1587b7"
+    },
+    "brand.by": {
+      "text": "by DunneCorp",
+      "en": "6e7da9a1ec12"
+    },
+    "band.back": {
+      "text": "戻る",
+      "en": "76900f1bfd16"
+    },
+    "band.forward": {
+      "text": "進む",
+      "en": "f1c65e14817e"
+    },
+    "band.reload": {
+      "text": "再読み込み",
+      "en": "bdc090ec61e3"
+    },
+    "band.home": {
+      "text": "ホーム",
+      "en": "d0b3b9edd263"
+    },
+    "band.pages": {
+      "text": "ページ",
+      "en": "9046da16aea9"
+    },
+    "band.learning": {
+      "text": "学習中の言語",
+      "en": "a1cfe479403b"
+    },
+    "band.address": {
+      "text": "Webアドレス",
+      "en": "45099c558849"
+    },
+    "band.addressExamples": {
+      "text": "アドレスを入力：{examples}、…",
+      "en": "c84654bc7936"
+    },
+    "band.addressPlain": {
+      "text": "アドレスを入力…",
+      "en": "484463bc8817"
+    },
+    "band.slashHint": {
+      "text": "/ キーでここへ移動",
+      "en": "d99da27fe4f8"
+    },
+    "band.view": {
+      "text": "表示",
+      "en": "dcc839a4015c"
+    },
+    "band.viewTitle": {
+      "text": "ノート、{own}の列、ふりがな",
+      "en": "4baef7a9e235"
+    },
+    "band.vocab": {
+      "text": "単語帳",
+      "en": "eebd90a046c6"
+    },
+    "band.vocabTitle": {
+      "text": "単語帳：これまでに調べたすべての単語",
+      "en": "9aa66f1468a2"
+    },
+    "band.look": {
+      "text": "外観と文字サイズ",
+      "en": "122e4855d538"
+    },
+    "band.viewLook": {
+      "text": "表示・外観・文字サイズ",
+      "en": "be5d31379bf5"
+    },
+    "band.settings": {
+      "text": "設定",
+      "en": "74a883a037bc"
+    },
+    "band.read": {
+      "text": "読む",
+      "en": "9b9a8d05a7ec"
+    },
+    "band.readTitle": {
+      "text": "読む（このアドレスを開く）",
+      "en": "9aeb4e9a83ed"
+    },
+    "view.notes": {
+      "text": "ノート",
+      "en": "8a7525b1492f"
+    },
+    "view.notesTitle": {
+      "text": "表示する欄外ノートの量",
+      "en": "c6211e0a13a8"
+    },
+    "view.density.1": {
+      "text": "基本",
+      "en": "9c7d888055fb"
+    },
+    "view.density.2": {
+      "text": "おもしろい",
+      "en": "048dbf862f19"
+    },
+    "view.density.3": {
+      "text": "マニアック",
+      "en": "d8efcd6227fb"
+    },
+    "view.english": {
+      "text": "{Own}",
+      "en": "0c206a23c467"
+    },
+    "view.englishTitle": {
+      "text": "{own}訳の表示位置：別の列、または本文の下に折りたたみ",
+      "en": "904651c62a36"
+    },
+    "view.englishBeside": {
+      "text": "横",
+      "en": "5bcaffed4d27"
+    },
+    "view.englishUnder": {
+      "text": "下",
+      "en": "d767748a6037"
+    },
+    "view.furiganaTitle": {
+      "text": "ふりがな（漢字の読み）の表示／非表示",
+      "en": "74b7894ddd79"
+    },
+    "look.head": {
+      "text": "外観",
+      "en": "a0de5719f595"
+    },
+    "look.size": {
+      "text": "文字サイズ",
+      "en": "d68761cc1eb2"
+    },
+    "look.moreContrast": {
+      "text": "コントラストを上げる",
+      "en": "0e20f694d5af"
+    },
+    "look.system": {
+      "text": "システム",
+      "en": "6725e7bbcd28"
+    },
+    "look.systemLong": {
+      "text": "システム（昼はペーパー、夜はナイト）",
+      "en": "2d94f622720a"
+    },
+    "look.paper": {
+      "text": "ペーパー",
+      "en": "35045eff549e"
+    },
+    "look.day": {
+      "text": "デイ",
+      "en": "8f2364e11b8b"
+    },
+    "look.night": {
+      "text": "ナイト",
+      "en": "4e9f8db8242b"
+    },
+    "look.sepia": {
+      "text": "セピア",
+      "en": "7464e26f3870"
+    },
+    "size.standard": {
+      "text": "標準",
+      "en": "ef6691545d2c"
+    },
+    "size.large": {
+      "text": "大",
+      "en": "ab80540d98d2"
+    },
+    "size.larger": {
+      "text": "特大",
+      "en": "b05e2520a37f"
+    },
+    "common.close": {
+      "text": "閉じる",
+      "en": "7d9eb7acb13e"
+    },
+    "common.dismiss": {
+      "text": "閉じる",
+      "en": "48845bff334a"
+    },
+    "ws.filter": {
+      "text": "絞り込み…",
+      "en": "be331aa8d869"
+    },
+    "ws.filterLabel": {
+      "text": "単語を絞り込む",
+      "en": "57f3fcaf1883"
+    },
+    "ws.sort": {
+      "text": "並べ替え",
+      "en": "bec69036aa27"
+    },
+    "ws.sortRecent": {
+      "text": "新しい順",
+      "en": "690dbe9dc099"
+    },
+    "ws.sortCount": {
+      "text": "表示回数順",
+      "en": "cb45a62b76fb"
+    },
+    "ws.sortAlpha": {
+      "text": "A–Z",
+      "en": "f9f6c8502eb0"
+    },
+    "ws.hint": {
+      "text": "しばらくカーソルを合わせた単語は、言語ごとにここへ自動で記録されます。テストはありません。",
+      "en": "16baef48a535"
+    },
+    "ws.hintTouch": {
+      "text": "タップした単語は、言語ごとにここへ自動で記録されます。テストはありません。",
+      "en": "2a681a148f08"
+    },
+    "ws.count.one": {
+      "text": "{count} 語",
+      "en": "1f505cfa9d49"
+    },
+    "ws.count.other": {
+      "text": "{count} 語",
+      "en": "caab29393482"
+    },
+    "ws.empty": {
+      "text": "まだありません。読みながら{language}の単語にカーソルを合わせてください。",
+      "en": "50110db3efa5"
+    },
+    "ws.emptyTouch": {
+      "text": "まだありません。読みながら{language}の単語をタップしてください。",
+      "en": "474fa262fd55"
+    },
+    "set.level": {
+      "text": "あなたのレベル",
+      "en": "5f0a4073704d"
+    },
+    "set.levelHelp": {
+      "text": "ノートはこのレベルに合わせて書かれます。変更すると新しい段落から反映され、既読のページは元のノートのままです。",
+      "en": "9ed470b1b309"
+    },
+    "set.ownSet": {
+      "text": "これから翻訳とノートは{language}で書かれます。",
+      "en": "7b2169a25084"
+    },
+    "set.ownHelp": {
+      "text": "既読のページは、読み直すまで元の言語のままです。単語帳の意味もそのままです。あなたの言語は学習する言語としては表示されません。",
+      "en": "91f9c50b2280"
+    },
+    "set.ownLabel": {
+      "text": "翻訳・意味・ノートの言語",
+      "en": "8b5932901c29"
+    },
+    "set.own": {
+      "text": "あなたの言語",
+      "en": "beed0d967596"
+    },
+    "level.beginner": {
+      "text": "初級",
+      "en": "c865ebb3052c"
+    },
+    "level.intermediate": {
+      "text": "中級",
+      "en": "3b1cfa63d7d9"
+    },
+    "level.returning": {
+      "text": "再学習（昔学んだ）",
+      "en": "1efc3e2e624a"
+    },
+    "level.advanced": {
+      "text": "上級",
+      "en": "9f088dbebd6c"
+    },
+    "level.set": {
+      "text": "{language}のレベル：{level}。新しい段落はこのレベルで注釈されます。",
+      "en": "db206ed7ab01"
+    },
+    "set.engine": {
+      "text": "注釈エンジン",
+      "en": "ea3a8923feb6"
+    },
+    "set.fallback": {
+      "text": "利用上限に達したときの切り替え先",
+      "en": "74d6df9f3f19"
+    },
+    "set.fallbackNone": {
+      "text": "なし（停止して通知）",
+      "en": "744b7e86acee"
+    },
+    "set.noModel": {
+      "text": "モデル未選択",
+      "en": "b4927b2af79d"
+    },
+    "set.local": {
+      "text": "無料、このコンピュータ上",
+      "en": "5c2be9bc21dd"
+    },
+    "set.paid": {
+      "text": "従量課金",
+      "en": "abb2318ea6e4"
+    },
+    "set.ollama": {
+      "text": "Ollama",
+      "en": "eb82ef897693"
+    },
+    "set.ollamaHost": {
+      "text": "アドレス",
+      "en": "56ef8f20955f"
+    },
+    "set.ollamaLook": {
+      "text": "モデルを探す",
+      "en": "3c9d15903284"
+    },
+    "set.ollamaModel": {
+      "text": "モデル",
+      "en": "5e2c614c23f0"
+    },
+    "set.ollamaChoose": {
+      "text": "モデルを選択",
+      "en": "78a7ab5e314a"
+    },
+    "set.ollamaOn": {
+      "text": "無料、{host} 上",
+      "en": "a728633a81ab"
+    },
+    "set.ollamaUnreachable": {
+      "text": "{host} の Ollama に接続できません。そのコンピュータで Ollama が開いているか確認してください。",
+      "en": "c9e2663feae7"
+    },
+    "set.ollamaFound.one": {
+      "text": "{count} 個のモデルが見つかりました。",
+      "en": "44e758f5050f"
+    },
+    "set.ollamaFound.other": {
+      "text": "{count} 個のモデルが見つかりました。",
+      "en": "9524a1e5dee0"
+    },
+    "set.ollamaNone": {
+      "text": "Ollama は見つかりましたが、まだモデルがありません。そのコンピュータで次を実行してください: ollama pull qwen3",
+      "en": "da7e4fcf44ed"
+    },
+    "set.ollamaHelp": {
+      "text": "Ollama はこのコンピュータでも、家庭内ネットワークの別のコンピュータでも動かせます。別のコンピュータの場合は、そのアドレス（例: 192.168.1.20）を入力してください。そのコンピュータの Ollama は、ネットワークからの接続を受け付けるよう設定されている必要があります。",
+      "en": "715d95ec1bd8"
+    },
+    "set.engineChosen": {
+      "text": "エンジン：{engine}",
+      "en": "076ba36271d8"
+    },
+    "set.spend": {
+      "text": "今月の有料エンジン：",
+      "en": "d0c66d211d16"
+    },
+    "set.spendHelp": {
+      "text": "上限は{where}の{setting}で、ClaudeとGeminiで共有です。上限に達すると停止しますが、キャッシュ済みのページとローカルエンジンは引き続き使えます。",
+      "en": "b2717fc90a2c"
+    },
+    "set.capWhereApp": {
+      "text": "DunneLearnのデータフォルダ内のsettings.toml",
+      "en": "5764356daaf1"
+    },
+    "set.keys": {
+      "text": "APIキー",
+      "en": "98aae8972102"
+    },
+    "set.keysHelp": {
+      "text": "キーはこのコンピュータのキーチェーンに保存され、再表示されることはありません。送信先はAnthropicまたはGoogleのみです。",
+      "en": "e33bc36670e4"
+    },
+    "key.stored": {
+      "text": "保存済み",
+      "en": "ffa2533a3b26"
+    },
+    "key.none": {
+      "text": "キーなし",
+      "en": "a199dc8cce54"
+    },
+    "key.getOne": {
+      "text": "取得する",
+      "en": "1c23d6dadf7e"
+    },
+    "key.pasteNew": {
+      "text": "新しいキーを貼り付け",
+      "en": "73e7440f7d75"
+    },
+    "key.paste": {
+      "text": "キーを貼り付け",
+      "en": "e3c28a4d426d"
+    },
+    "key.label": {
+      "text": "{engine} APIキー",
+      "en": "b9793c5c4bd4"
+    },
+    "key.save": {
+      "text": "保存",
+      "en": "1509f561f241"
+    },
+    "key.remove": {
+      "text": "削除",
+      "en": "c3812fc4acb8"
+    },
+    "set.history": {
+      "text": "読書履歴",
+      "en": "faf3288d5b9f"
+    },
+    "set.import": {
+      "text": "DunneLearnフォルダからコピー…",
+      "en": "53abab805f14"
+    },
+    "set.importHelp": {
+      "text": "以前のDunneLearnのデータフォルダから履歴、単語帳、画像をコピーします。元のフォルダは読み取るだけで、変更しません。",
+      "en": "2098ace5de1f"
+    },
+    "set.importStarted": {
+      "text": "DunneLearnフォルダを選んでください。画像が多いとコピーに1分ほどかかります…",
+      "en": "6b42f4453d98"
+    },
+    "set.look": {
+      "text": "外観",
+      "en": "a0de5719f595"
+    },
+    "set.contrast": {
+      "text": "コントラスト",
+      "en": "08795ba031bc"
+    },
+    "contrast.auto": {
+      "text": "システムの設定に従う",
+      "en": "936d0e6d9ddf"
+    },
+    "contrast.more": {
+      "text": "コントラストを上げる",
+      "en": "0e20f694d5af"
+    },
+    "contrast.normal": {
+      "text": "標準",
+      "en": "ef6691545d2c"
+    },
+    "set.textSize": {
+      "text": "文字サイズ",
+      "en": "d68761cc1eb2"
+    },
+    "set.motion": {
+      "text": "動き",
+      "en": "8ca344247c18"
+    },
+    "motion.system": {
+      "text": "システムの設定に従う",
+      "en": "936d0e6d9ddf"
+    },
+    "motion.reduce": {
+      "text": "視差効果を減らす",
+      "en": "297ef4c79b4b"
+    },
+    "set.colours": {
+      "text": "配色",
+      "en": "88f20221cac1"
+    },
+    "set.ui": {
+      "text": "表示言語",
+      "en": "8027f432a7fb"
+    },
+    "set.uiAuto": {
+      "text": "このコンピュータと同じ（{language}）",
+      "en": "c08f2ab0579e"
+    },
+    "set.uiFollow": {
+      "text": "学習中の言語に合わせる",
+      "en": "b706953e09e8"
+    },
+    "set.uiHelp": {
+      "text": "DunneLearn自体の表示に使う言語です。読むページは元の言語のままです。",
+      "en": "bc4eeba4dc97"
+    },
+    "set.editWording": {
+      "text": "表記を編集…",
+      "en": "4e5259c6d1ce"
+    },
+    "wording.title": {
+      "text": "表記を編集",
+      "en": "57662ed4cb24"
+    },
+    "wording.search": {
+      "text": "表記を検索…",
+      "en": "5619a2e43d44"
+    },
+    "wording.help": {
+      "text": "変更はすぐに反映され、このデバイスにのみ保存されます。修正を共有するには書き出してください。",
+      "en": "e718a9584983"
+    },
+    "wording.english": {
+      "text": "英語",
+      "en": "ba118bf7fc9c"
+    },
+    "wording.edited": {
+      "text": "編集済み",
+      "en": "1fb9f4097256"
+    },
+    "wording.reset": {
+      "text": "リセット",
+      "en": "daee7606b339"
+    },
+    "wording.none": {
+      "text": "一致するものはありません。",
+      "en": "32ab4da69c2b"
+    },
+    "wording.placeholders": {
+      "text": "次の語は表記に残してください：{names}",
+      "en": "600cfcd9e081"
+    },
+    "wording.export": {
+      "text": "書き出す",
+      "en": "3664895579f0"
+    },
+    "wording.exportHelp": {
+      "text": "{language}の修正です。static/i18n/{code}.override.json にそのまま使えます：",
+      "en": "1f8197db0a22"
+    },
+    "wording.copy": {
+      "text": "コピー",
+      "en": "e21f935f11d7"
+    },
+    "wording.copied": {
+      "text": "コピーしました。",
+      "en": "d249818eccab"
+    },
+    "legend.plainWord": {
+      "text": "普通体",
+      "en": "a116c9ed46d6"
+    },
+    "legend.casual": {
+      "text": "{example}くだけた語には下線なし。",
+      "en": "fd0c3b2e1504"
+    },
+    "legend.polite": {
+      "text": "丁寧語",
+      "en": "cad2a80df44e"
+    },
+    "legend.honorific": {
+      "text": "尊敬語",
+      "en": "abb5496318f5"
+    },
+    "legend.humble": {
+      "text": "謙譲語",
+      "en": "851d3fcf9fe6"
+    },
+    "legend.masc": {
+      "text": "男性",
+      "en": "d4f0ad6994ad"
+    },
+    "legend.fem": {
+      "text": "女性",
+      "en": "512c0fa7a152"
+    },
+    "legend.neut": {
+      "text": "中性",
+      "en": "a98eb1203f3e"
+    },
+    "legend.plural": {
+      "text": "複数",
+      "en": "61d58cbe5bad"
+    },
+    "legend.gender": {
+      "text": "下線＝文法上の性",
+      "en": "b6c520f4d043"
+    },
+    "legend.noteNumbers": {
+      "text": "{example}色付きの番号＝同じ色の欄外ノート。どちらかにカーソルを合わせると対応がわかります",
+      "en": "942418815b64"
+    },
+    "legend.noteNumbersTouch": {
+      "text": "{example}色付きの番号＝同じ色の欄外ノート。番号をタップするとそのノートへ移動します",
+      "en": "a86479bdd246"
+    },
+    "legend.say": {
+      "text": "{example}{language}の文にカーソルを合わせてクリックすると読み上げます",
+      "en": "a37b6f35f995"
+    },
+    "legend.sayTouch": {
+      "text": "{example}{language}の文の横にあるこのボタンをタップすると読み上げます",
+      "en": "3c14a3a47c80"
+    },
+    "legend.original": {
+      "text": "{example}網掛けの列＝原文",
+      "en": "0c3708b3f2a2"
+    },
+    "home.englishTo": {
+      "text": "英語 → {language}",
+      "en": "263bf8667748"
+    },
+    "home.setupTitle": {
+      "text": "始める前に2つの設定",
+      "en": "bf3ef2bb9891"
+    },
+    "home.setupEngineBold": {
+      "text": "注釈エンジンを選ぶ",
+      "en": "6cc300f803ad"
+    },
+    "home.setupEngine": {
+      "text": "⚙ 設定で{bold}：Claude・Gemini（ご自身のキーを使用）、またはこのコンピュータか別のコンピュータ上のOllama。",
+      "en": "54748a82399b"
+    },
+    "home.setupNow": {
+      "text": "現在：{engine}。{reason}",
+      "en": "b4ff9288edee"
+    },
+    "home.setupLevelBold": {
+      "text": "レベルを設定",
+      "en": "661935b5bcab"
+    },
+    "home.setupLevel": {
+      "text": "{language}の{bold}して、ノートをあなたに合わせましょう。",
+      "en": "266019700916"
+    },
+    "home.openSettings": {
+      "text": "設定を開く",
+      "en": "ca381c1e76e6"
+    },
+    "home.tagline": {
+      "text": "なんでも読もう。左に{Own}、右に注釈つきの{language}、欄外にノート。",
+      "en": "07eb5a8f4b93"
+    },
+    "home.image": {
+      "text": "画像を読む",
+      "en": "45ec20e9e4f8"
+    },
+    "home.imageHint": {
+      "text": "マンガのページ、コミック、写真",
+      "en": "2e3ebfd8edfb"
+    },
+    "home.dropBold": {
+      "text": "ここに画像をドロップ",
+      "en": "fed4ae07777f"
+    },
+    "home.dropTouch": {
+      "text": "タップして画像を選ぶか、貼り付けてください",
+      "en": "7635fb727910"
+    },
+    "home.drop": {
+      "text": "{bold}、貼り付け（{paste}）、またはクリックして選択。",
+      "en": "97dfa08faafe"
+    },
+    "home.dropHelp": {
+      "text": "エンジンが吹き出しを順番に読み取ります（マンガは右から左）。1分ほどかかります。",
+      "en": "073c38bae72a"
+    },
+    "home.paste": {
+      "text": "テキストを貼る",
+      "en": "9328724b4cf1"
+    },
+    "home.pasteTitle": {
+      "text": "タイトル（任意）",
+      "en": "8280fbd6bcff"
+    },
+    "home.pastePlaceholder": {
+      "text": "{language}か{own}のテキストを貼ってください（メール、記事、マンガ…）",
+      "en": "7baf1ba93fa0"
+    },
+    "home.recent": {
+      "text": "最近読んだもの",
+      "en": "4689c7bc0c4f"
+    },
+    "host.image": {
+      "text": "画像",
+      "en": "6105d6cc76af"
+    },
+    "host.pasted": {
+      "text": "貼り付け",
+      "en": "88ca6100013c"
+    },
+    "image.readingBold": {
+      "text": "画像を読み取り中",
+      "en": "c74e396e5ff9"
+    },
+    "image.readingHelp": {
+      "text": "テキストを見つけて読む順に並べています。1分ほどかかります。",
+      "en": "294aafa6542b"
+    },
+    "image.fileUnreadable": {
+      "text": "そのファイルを読み込めませんでした。",
+      "en": "66cc390c1bcf"
+    },
+    "read.loading": {
+      "text": "読み込み中",
+      "en": "dc380888c4e2"
+    },
+    "read.failed": {
+      "text": "うまくいきませんでした。",
+      "en": "d5c59b473d96"
+    },
+    "read.failedTip": {
+      "text": "ヒント：テキストをコピーして、ホームの「{paste}」を使ってください。",
+      "en": "e224d7dd7001"
+    },
+    "read.backHome": {
+      "text": "ホームへ戻る",
+      "en": "c3da135ae1e7"
+    },
+    "origin.target": {
+      "text": "原文：{language}",
+      "en": "ef0b12e8f197"
+    },
+    "origin.targetSub": {
+      "text": "・{Own}は翻訳",
+      "en": "4666913c6940"
+    },
+    "origin.targetTitle": {
+      "text": "{language}で書かれた文章です。{own}は翻訳です",
+      "en": "4b4bdd9517fa"
+    },
+    "origin.en": {
+      "text": "原文は{own}",
+      "en": "a9fedf53d4e6"
+    },
+    "origin.enSub": {
+      "text": "・{language}は翻訳",
+      "en": "b4407cb189e8"
+    },
+    "origin.enTitle": {
+      "text": "{own}で書かれた文章です。{language}はあなた向けに書かれたものです",
+      "en": "d96fe0e80fc7"
+    },
+    "origin.other": {
+      "text": "その他の言語",
+      "en": "e901fd851e65"
+    },
+    "origin.otherSub": {
+      "text": "・どちらの列も翻訳",
+      "en": "6402c6e31816"
+    },
+    "read.enlarge": {
+      "text": "クリックで拡大",
+      "en": "ac169cea45b5"
+    },
+    "read.enlargeTouch": {
+      "text": "タップで拡大",
+      "en": "d7c60917ded2"
+    },
+    "read.pictureMissing": {
+      "text": "（画像がありません）",
+      "en": "586985cbe21c"
+    },
+    "col.english": {
+      "text": "{Own}",
+      "en": "0c206a23c467"
+    },
+    "col.original": {
+      "text": "{column}・原文",
+      "en": "f60dea203022"
+    },
+    "col.notes": {
+      "text": "欄外ノート",
+      "en": "814efd17c7ea"
+    },
+    "read.more": {
+      "text": "もっと読む・このサイトの他の記事",
+      "en": "52a2a87c6aec"
+    },
+    "read.otherLang": {
+      "text": "このページは{other}ですが、現在{language}で読んでいます。",
+      "en": "e1afde99b508"
+    },
+    "read.switchTo": {
+      "text": "{language}に切り替える",
+      "en": "e74b4e0cb2ca"
+    },
+    "read.anyway": {
+      "text": "このまま{language}で読む",
+      "en": "04c74c318ccc"
+    },
+    "read.open": {
+      "text": "読む →",
+      "en": "68422f9089e3"
+    },
+    "read.translating": {
+      "text": "翻訳中",
+      "en": "8f0c5da76a8d"
+    },
+    "prog.queued": {
+      "text": "順番待ち",
+      "en": "3f7894c9311d"
+    },
+    "prog.loading": {
+      "text": "{model} を読み込み中",
+      "en": "dc475b1e1919"
+    },
+    "prog.loadingOn": {
+      "text": "{place} で {model} を読み込み中",
+      "en": "fdf3b8270fae"
+    },
+    "prog.writing.one": {
+      "text": "{count} トークン出力済み",
+      "en": "f4049b7eaeba"
+    },
+    "prog.writing.other": {
+      "text": "{count} トークン出力済み",
+      "en": "3d93a117b99b"
+    },
+    "prog.rate": {
+      "text": "毎秒 {rate}",
+      "en": "0597e5d22a76"
+    },
+    "prog.usually": {
+      "text": "通常は約 {time}",
+      "en": "7c5e41617ab9"
+    },
+    "prog.slower": {
+      "text": "いつもより遅れています。実行しているコンピュータが混み合っているか、メモリが不足している可能性があります。",
+      "en": "f7c06d61a2a9"
+    },
+    "prog.partial": {
+      "text": "{model} のうちそのコンピュータのグラフィックカードに収まるのは {pct}% だけなので、とても遅くなります。",
+      "en": "a1e6bf2cff88"
+    },
+    "read.retry": {
+      "text": "再試行",
+      "en": "06b29bb31881"
+    },
+    "read.usageLimit": {
+      "text": "{engine}が利用上限に達しました。{message}",
+      "en": "99ad43450a85"
+    },
+    "read.theEngine": {
+      "text": "エンジン",
+      "en": "daf077533cdd"
+    },
+    "read.useInstead": {
+      "text": "今は{engine}を使う",
+      "en": "738aea8215f5"
+    },
+    "read.capCached": {
+      "text": "{message}キャッシュ済みのページは引き続き使えます。",
+      "en": "c20cf705f3cb"
+    },
+    "read.fallbackNote": {
+      "text": "{from}が利用上限に達しました。今は{to}を使っています。",
+      "en": "54b5ae962f2b"
+    },
+    "read.say": {
+      "text": "読み上げ",
+      "en": "0791ec684798"
+    },
+    "read.sayLabel": {
+      "text": "この文を読み上げる",
+      "en": "eb343c64a73f"
+    },
+    "read.depth": {
+      "text": "深さ",
+      "en": "ded32129b05b"
+    },
+    "read.depthTip": {
+      "text": "深さ: ●○○ 必須、●●○ 興味深い、●●● マニア向け",
+      "en": "df38df82e95a"
+    },
+    "trust.title": {
+      "text": "小型モデルの{model}が書いたものです。文法を誤ることがあるので、頼る前に確認してください。",
+      "en": "1585aaad65ef"
+    },
+    "trust.smallerModel": {
+      "text": "小型モデル",
+      "en": "7ab8b5a1182e"
+    },
+    "trust.tag": {
+      "text": "{model}・要確認",
+      "en": "61274e2f00b9"
+    },
+    "trust.local": {
+      "text": "ローカルモデル",
+      "en": "ea815782df64"
+    },
+    "trust.line": {
+      "text": "小型モデルが書いたもので、文法を誤ることがあります。",
+      "en": "40cb1b58f979"
+    },
+    "boot.unreachable": {
+      "text": "サーバーに接続できません：{message}",
+      "en": "2eb63b3b63bf"
+    },
+    "card.reading": {
+      "text": "読み",
+      "en": "463816d07097"
+    },
+    "card.romaji": {
+      "text": "ローマ字",
+      "en": "736585b6da3b"
+    },
+    "card.politeness": {
+      "text": "丁寧さ",
+      "en": "8b8c9512a8d8"
+    },
+    "card.case": {
+      "text": "格",
+      "en": "15f86e24ed25"
+    },
+    "card.role": {
+      "text": "役割",
+      "en": "14736a2eb9f4"
+    },
+    "card.form": {
+      "text": "形",
+      "en": "2e0e960ab320"
+    },
+    "card.plural": {
+      "text": "複数形",
+      "en": "18fb6be3366c"
+    },
+    "card.pluralNone": {
+      "text": "なし",
+      "en": "140bedbf9c3f"
+    },
+    "card.pinned": {
+      "text": "固定中・Esc",
+      "en": "72e39598947f"
+    },
+    "card.pinnedTouch": {
+      "text": "ほかの場所をタップして閉じる",
+      "en": "a86f39bf610b"
+    },
+    "card.clickToPin": {
+      "text": "クリックで固定",
+      "en": "1e2343ba115c"
+    },
+    "card.seen": {
+      "text": "{count}回目",
+      "en": "84f351a03817"
+    },
+    "card.new": {
+      "text": "新しい単語",
+      "en": "fa4afe320ab0"
+    },
+    "politeness.casual": {
+      "text": "普通体（くだけた形）",
+      "en": "05d62294d4ab"
+    },
+    "politeness.polite": {
+      "text": "丁寧語（です/ます）",
+      "en": "a02657bf04cf"
+    },
+    "politeness.honorific": {
+      "text": "尊敬語：相手を高める",
+      "en": "f70b0dc38dc0"
+    },
+    "politeness.humble": {
+      "text": "謙譲語：自分を低める",
+      "en": "b697fea8931d"
+    },
+    "pos.noun": {
+      "text": "名詞",
+      "en": "1351d52cee6c"
+    },
+    "pos.verb": {
+      "text": "動詞",
+      "en": "6806f86a17f0"
+    },
+    "pos.adj": {
+      "text": "形容詞",
+      "en": "2f2473fd837c"
+    },
+    "pos.adv": {
+      "text": "副詞",
+      "en": "cf1fd59bdb95"
+    },
+    "pos.art": {
+      "text": "冠詞",
+      "en": "84393add8c48"
+    },
+    "pos.prep": {
+      "text": "前置詞",
+      "en": "9aeb4569988b"
+    },
+    "pos.pron": {
+      "text": "代名詞",
+      "en": "d890b4d72827"
+    },
+    "pos.conj": {
+      "text": "接続詞",
+      "en": "12abd6fbac0f"
+    },
+    "pos.part": {
+      "text": "不変化詞",
+      "en": "1d1d155e7584"
+    },
+    "pos.num": {
+      "text": "数詞",
+      "en": "12886f9d0005"
+    },
+    "pos.name": {
+      "text": "固有名詞",
+      "en": "82a3537ff0db"
+    },
+    "pos.particle": {
+      "text": "助詞",
+      "en": "1d1d155e7584"
+    },
+    "pos.aux": {
+      "text": "助動詞",
+      "en": "49143cc866b6"
+    },
+    "pos.counter": {
+      "text": "助数詞",
+      "en": "efe899c74558"
+    },
+    "pos.interj": {
+      "text": "感動詞",
+      "en": "516d940fda36"
+    },
+    "pos.onomatopoeia": {
+      "text": "擬音語・擬態語",
+      "en": "e615658895cf"
+    },
+    "kind.grammar": {
+      "text": "文法",
+      "en": "1325f21d338c"
+    },
+    "kind.word_order": {
+      "text": "語順",
+      "en": "6cab2d8cd0db"
+    },
+    "kind.case": {
+      "text": "格",
+      "en": "15f86e24ed25"
+    },
+    "kind.etymology": {
+      "text": "語源",
+      "en": "205245c40ba6"
+    },
+    "kind.false_friend": {
+      "text": "空似言葉",
+      "en": "2ba796d5b7a9"
+    },
+    "kind.register": {
+      "text": "文体",
+      "en": "bb7234ec1245"
+    },
+    "kind.business": {
+      "text": "ビジネス",
+      "en": "76f68a75f01e"
+    },
+    "kind.idiom": {
+      "text": "慣用句",
+      "en": "fa6ccfd3053c"
+    },
+    "kind.compound": {
+      "text": "複合語",
+      "en": "b13b4bbd622c"
+    },
+    "kind.regional": {
+      "text": "地域差",
+      "en": "299a03b1d559"
+    },
+    "kind.culture": {
+      "text": "文化",
+      "en": "51d7a2ae4335"
+    },
+    "kind.spelling": {
+      "text": "つづり",
+      "en": "3274f5642387"
+    },
+    "kind.pronunciation": {
+      "text": "発音",
+      "en": "75cb1e131c47"
+    },
+    "kind.phrasal_verb": {
+      "text": "句動詞",
+      "en": "c6ecfcb03a4c"
+    },
+    "kind.agreement": {
+      "text": "一致",
+      "en": "2dff10f6a8b7"
+    },
+    "kind.subjunctive": {
+      "text": "接続法",
+      "en": "05ba186b1cc6"
+    },
+    "kind.liaison": {
+      "text": "リエゾン",
+      "en": "8bc13e79d11c"
+    },
+    "kind.ser_estar": {
+      "text": "Ser / estar",
+      "en": "3e9f747595c6"
+    },
+    "kind.kanji": {
+      "text": "漢字",
+      "en": "45f62a351dc1"
+    },
+    "kind.particle": {
+      "text": "助詞",
+      "en": "d84519c5278a"
+    },
+    "kind.conjugation": {
+      "text": "活用",
+      "en": "2c1e80268124"
+    },
+    "kind.keigo": {
+      "text": "敬語",
+      "en": "2871ae1b3676"
+    },
+    "kind.counter": {
+      "text": "助数詞",
+      "en": "a78cfdf4acfc"
+    },
+    "kind.onomatopoeia": {
+      "text": "効果音",
+      "en": "862698f838e3"
+    },
+    "kind.character_voice": {
+      "text": "役割語",
+      "en": "832bcd2a63da"
+    },
+    "kind.slang": {
+      "text": "スラング",
+      "en": "bf5b68779c39"
+    },
+    "say.noSpeech": {
+      "text": "このブラウザは読み上げに対応していません。SafariかChromeをお試しください。",
+      "en": "1b532d52a11b"
+    },
+    "say.noVoice": {
+      "text": "{language}の声がインストールされていないため、正しく聞こえない場合があります。システム設定 → アクセシビリティ → 読み上げコンテンツ → システムの声 → 声を管理 → {language}で追加してください（例：{voice}）。",
+      "en": "87e177c4db10"
+    },
+    "say.noVoiceIos": {
+      "text": "{language}の声がインストールされていないため、正しく聞こえない場合があります。設定 → アクセシビリティ → 読み上げコンテンツ → 声 → {language}で追加してください（例：{voice}）。",
+      "en": "1613b1f04743"
+    },
+    "splash.prepare": {
+      "text": "準備中",
+      "en": "9c508bc48078"
+    },
+    "splash.import": {
+      "text": "読書履歴をコピー中",
+      "en": "73eca9226769"
+    },
+    "splash.languages": {
+      "text": "言語を読み込み中",
+      "en": "755a482a4139"
+    },
+    "splash.settings": {
+      "text": "設定を読み込み中",
+      "en": "8bbdec5fe9eb"
+    },
+    "splash.library": {
+      "text": "ライブラリを開いています",
+      "en": "959f11d85a34"
+    },
+    "splash.engines": {
+      "text": "注釈エンジンを確認中",
+      "en": "84b4d458946e"
+    },
+    "splash.active": {
+      "text": "処理中",
+      "en": "dd5ace9e018d"
+    },
+    "splash.done": {
+      "text": "完了",
+      "en": "a4c3ed04a95a"
+    },
+    "splash.error": {
+      "text": "失敗",
+      "en": "5d28a90f4498"
+    },
+    "err.hint.missing.script": {
+      "text": "set-api-key.command を実行してから再起動してください。",
+      "en": "ff95fde8606d"
+    },
+    "err.hint.missing.app": {
+      "text": "⚙ → APIキーで保存してください。",
+      "en": "cda9161a8c49"
+    },
+    "err.hint.rejected.script": {
+      "text": "set-api-key.command で設定し直してから、DunneLearnを再起動してください。",
+      "en": "704bf8535732"
+    },
+    "err.hint.rejected.app": {
+      "text": "⚙ → APIキーで新しいキーを保存してください。",
+      "en": "a7c4cbc54b5c"
+    },
+    "err.noKey": {
+      "text": "{engine}のAPIキーが保存されていません。",
+      "en": "a628dd719ca4"
+    },
+    "err.refused": {
+      "text": "{engine}がこの処理を断りました。",
+      "en": "9257c4b0ae81"
+    },
+    "err.tooLong": {
+      "text": "長すぎて一度に処理できません。",
+      "en": "6d2c6a0449d2"
+    },
+    "err.noAnswer": {
+      "text": "{engine}から回答がありませんでした。",
+      "en": "90766c484c6c"
+    },
+    "err.badShape": {
+      "text": "{engine}の回答が想定の形式と一致しません：{message}",
+      "en": "142923c01749"
+    },
+    "err.noStudy": {
+      "text": "{engine}は学習タスクに対応していません。",
+      "en": "bbd596661a49"
+    },
+    "err.apiUnreachable": {
+      "text": "{service} APIに接続できませんでした。",
+      "en": "deb276cdf6ef"
+    },
+    "err.spendCap": {
+      "text": "月間の利用上限（${cap}）に達しました。必要なら config.toml の monthly_cap_usd を引き上げてください。",
+      "en": "3ffd07137006"
+    },
+    "err.claudeKeyRejected": {
+      "text": "AnthropicがAPIキーを拒否しました（{message}）。",
+      "en": "dcd05f30544b"
+    },
+    "err.claudeKeyForbidden": {
+      "text": "このAPIキーではこの操作は許可されていません：{message}",
+      "en": "9acd655c1ff2"
+    },
+    "err.claudeRateLimit": {
+      "text": "Anthropic APIのレート制限に達しました。少し待ってから再試行してください。",
+      "en": "b03c81f1ca12"
+    },
+    "err.claudeCredits": {
+      "text": "Anthropic APIのクレジットを使い切りました。",
+      "en": "f7c2404bab16"
+    },
+    "err.claudeApiError": {
+      "text": "APIエラー {status}：{message}",
+      "en": "612b02b28d88"
+    },
+    "err.geminiThinking": {
+      "text": "[gemini] thinking = '{value}' は無効です。config.toml で minimal、low、medium、high のいずれかを指定してください。",
+      "en": "230c2d83353d"
+    },
+    "err.geminiKeyRejected": {
+      "text": "GoogleがGemini APIキーを拒否しました。",
+      "en": "b8ef779b2632"
+    },
+    "err.geminiBilling": {
+      "text": "Google AI StudioでGeminiの請求設定を確認してください。",
+      "en": "bae6bf69a76b"
+    },
+    "err.geminiRateLimit": {
+      "text": "Geminiのレート制限または1日の割り当てに達しました。後で再試行してください。",
+      "en": "7f16b70655e1"
+    },
+    "err.geminiKeyForbidden": {
+      "text": "このGemini APIキーではこの操作は許可されていません：{message}",
+      "en": "1cac7a9e7dd3"
+    },
+    "err.geminiModel": {
+      "text": "Geminiのモデルが見つかりません。config.toml の [gemini] model を確認してください：{message}",
+      "en": "bd000679153a"
+    },
+    "err.geminiApiError": {
+      "text": "Gemini APIエラー {status}：{message}",
+      "en": "f2a1456f0015"
+    },
+    "err.ollamaNoModelSetup": {
+      "text": "Ollama のモデルが選ばれていません。モデルをインストールして（例: ollama pull qwen3）、設定の「エンジン」で選んでください。",
+      "en": "4b749e90ae9d"
+    },
+    "err.ollamaNoModel": {
+      "text": "Ollama のモデルが選ばれていません。設定の「エンジン」で選んでください。",
+      "en": "e6c5fb152a6a"
+    },
+    "err.ollamaNotRunning": {
+      "text": "{host} で Ollama が動いていません。Ollama アプリを開くか、設定でアドレスを確認してから、もう一度お試しください。",
+      "en": "d992b14b8147"
+    },
+    "err.ollamaNotInstalled": {
+      "text": "モデル {model} がインストールされていません。実行：ollama pull {model}",
+      "en": "cd212df51fdf"
+    },
+    "err.ollamaTimeout": {
+      "text": "Ollamaが{seconds}秒以内に応答しませんでした。このマシンには小さいモデルが合うかもしれません。",
+      "en": "649921d1441f"
+    },
+    "err.ollamaUnreachable": {
+      "text": "{host} のOllamaに接続できませんでした。起動していますか？",
+      "en": "00979191d07a"
+    },
+    "err.ollamaError": {
+      "text": "Ollamaエラー {status}：{message}",
+      "en": "a13e71c42c13"
+    },
+    "err.ollamaContext": {
+      "text": "このモデルのコンテキスト（{numCtx}トークン）には長すぎます。[ollama] num_ctx を、たとえば32768に引き上げてください。",
+      "en": "48e7da7ce385"
+    },
+    "err.ollamaNoVision": {
+      "text": "Ollamaのモデル {model} は画像を読めません。画像には視覚対応モデルか別のエンジンを使ってください。",
+      "en": "2227ec4576fb"
+    },
+    "err.ollamaPartial": {
+      "text": "{model} のうち Ollama を実行しているコンピュータのグラフィックカードに収まるのは {pct}% だけなので、とても遅くなります。小さいモデルのほうがずっと速くなります。",
+      "en": "597c98d743b8"
+    },
+    "err.ollamaStalled": {
+      "text": "Ollama が {seconds} 秒間応答していません。実行しているコンピュータが混み合っているか、スリープ中か、メモリ不足の可能性があります。",
+      "en": "33e579766023"
+    },
+    "err.ollamaBadHost": {
+      "text": "「{host}」は DunneLearn が使えるアドレスではありません。192.168.1.20 や http://192.168.1.20:11434 のように入力してください。",
+      "en": "647d16ce325a"
+    },
+    "err.ollamaBadModel": {
+      "text": "「{model}」は Ollama のモデル名ではありません。",
+      "en": "b532eba66b82"
+    },
+    "err.redditNotFeed": {
+      "text": "Redditからフィードではないものが返されました。",
+      "en": "f680fce00a15"
+    },
+    "err.redditEmpty": {
+      "text": "読むものがありません（空または非公開のサブレディット）。",
+      "en": "a94082bb9e10"
+    },
+    "err.noText": {
+      "text": "このページに読めるテキストが見つかりません（有料記事か、JavaScriptが必要な可能性があります）。",
+      "en": "f3d2bb30387b"
+    },
+    "err.pasteEmpty": {
+      "text": "読むものがありません：貼り付けたテキストが空です。",
+      "en": "0b646e67f2fb"
+    },
+    "err.imageEmpty": {
+      "text": "その画像に読めるテキストは見つかりませんでした。",
+      "en": "c12327508864"
+    },
+    "err.siteUnreachable": {
+      "text": "サイトに接続できませんでした：{cause}",
+      "en": "0ddf96a61d15"
+    },
+    "err.siteTooMany": {
+      "text": "サイトから「リクエストが多すぎます」と返されました。1分待ってから再読み込みしてください。",
+      "en": "c115efc7ee3f"
+    },
+    "err.siteStatus": {
+      "text": "サイトの応答：{status}",
+      "en": "161c4596f799"
+    },
+    "err.notHtml": {
+      "text": "Webページではありません（{type}）。",
+      "en": "07943e39eb7f"
+    },
+    "err.pageTooBig": {
+      "text": "このページは DunneLearn には大きすぎます（{mb} MB 超）。必要な部分をコピーして、スタートページに貼り付けてください。",
+      "en": "85922972215c"
+    },
+    "err.imageUnreadable": {
+      "text": "その画像を読み込めませんでした。",
+      "en": "473b21eba44f"
+    },
+    "err.imageType": {
+      "text": "PNG、JPEG、WebP、GIFのいずれかの画像を使ってください。",
+      "en": "0fd00a5a98d9"
+    },
+    "err.imageTooBig": {
+      "text": "画像は{mb} MBまでにしてください。",
+      "en": "d7046a852d6c"
+    },
+    "err.pageGone": {
+      "text": "そのテキストまたは画像はもう利用できません。",
+      "en": "8f03262ebf73"
+    },
+    "set.sections": {
+      "text": "設定の項目",
+      "en": "e26d51d36781"
+    },
+    "set.sec.reading": {
+      "text": "読書",
+      "en": "463816d07097"
+    },
+    "set.sec.engines": {
+      "text": "エンジン",
+      "en": "b9bf0c84842b"
+    },
+    "set.sec.appearance": {
+      "text": "見た目",
+      "en": "3907fa7f8072"
+    },
+    "set.sec.a11y": {
+      "text": "アクセシビリティ",
+      "en": "d3368cbffe23"
+    },
+    "set.a11yHelp": {
+      "text": "DunneLearn が保証すること、既知の制限、すべてのキー操作。",
+      "en": "f1d4de92cb18"
+    },
+    "set.a11yOpen": {
+      "text": "アクセシビリティとキー操作",
+      "en": "491946195eab"
+    },
+    "card.enterToPin": {
+      "text": "Enter で固定",
+      "en": "dcd0eb0ca44e"
+    },
+    "live.progress.one": {
+      "text": "{count} 段落中 {done} 段落を翻訳しました",
+      "en": "c3590abcd1ab"
+    },
+    "live.progress.other": {
+      "text": "{count} 段落中 {done} 段落を翻訳しました",
+      "en": "d8d6e21d385f"
+    },
+    "live.done.one": {
+      "text": "段落の翻訳が終わりました",
+      "en": "bc06d0f51ffb"
+    },
+    "live.done.other": {
+      "text": "{count} 段落すべての翻訳が終わりました",
+      "en": "c635d5bfed1f"
+    },
+    "a11y.title": {
+      "text": "アクセシビリティ",
+      "en": "d3368cbffe23"
+    },
+    "a11y.intro": {
+      "text": "DunneLearn で読むすべての人への約束、まだ約束できないこと、どこでも使えるキー操作をまとめています。",
+      "en": "93493780f656"
+    },
+    "a11y.guarantees": {
+      "text": "DunneLearn が保証すること",
+      "en": "e84cde31db99"
+    },
+    "a11y.g.contrastHead": {
+      "text": "検証済みのコントラスト",
+      "en": "ffd61decd1b7"
+    },
+    "a11y.g.contrast": {
+      "text": "DunneLearn をビルドするたびに、すべての外観のすべての色の組み合わせを検査します。文字と背景のコントラストは 4.5:1 以上、「コントラストを上げる」をオンにすると 7:1 以上です。",
+      "en": "c95bfe598aab"
+    },
+    "a11y.g.sizeHead": {
+      "text": "文字の大きさ",
+      "en": "6f19fd8763f3"
+    },
+    "a11y.g.size": {
+      "text": "標準・大・特大は、文字だけでなくボタンや余白も含めてページ全体を拡大するので、重なったり切れたりしません。",
+      "en": "d6218029099c"
+    },
+    "a11y.g.motionHead": {
+      "text": "動き",
+      "en": "8ca344247c18"
+    },
+    "a11y.g.motion": {
+      "text": "ここ、またはコンピュータの設定で「視差効果を減らす」をオンにすると、アニメーションはすべて止まります。機能はそのままで、変化が一瞬で起こるだけです。",
+      "en": "0219db5c522d"
+    },
+    "a11y.g.keyboardHead": {
+      "text": "キーボード",
+      "en": "2316810a5de3"
+    },
+    "a11y.g.keyboard": {
+      "text": "マウスなしですべての操作ができます。単語カードやノートが指す単語など、ポインタを合わせると現れるものは、キーボードで移動したときにも現れます。Esc キーは最後に開いたものを閉じます。",
+      "en": "d7ad61854f81"
+    },
+    "a11y.g.colourHead": {
+      "text": "色だけに頼りません",
+      "en": "604e32d519ae"
+    },
+    "a11y.g.colour": {
+      "text": "単語の性や敬語の種類は単語カードにも文字で書かれ、ノートには必ず番号と種類が表示されます。",
+      "en": "c2e685d2ffe0"
+    },
+    "a11y.g.readerHead": {
+      "text": "スクリーンリーダー",
+      "en": "6afaae5d24b6"
+    },
+    "a11y.g.reader": {
+      "text": "スキップリンクで帯を飛ばしてページへ移れます。帯、ページ移動のボタン、ページ、各パネルには名前の付いた領域があります。翻訳の進み具合やお知らせは、操作を遮らずに読み上げられます。",
+      "en": "24525a8d73cf"
+    },
+    "a11y.limits": {
+      "text": "既知の制限",
+      "en": "021bd19116af"
+    },
+    "a11y.l.fonts": {
+      "text": "日本語は DunneLearn 付属のフォントではなく、コンピュータの日本語フォントで表示されるため、形や太さがページのほかの部分と少し異なることがあります。",
+      "en": "2f01ec8a0b41"
+    },
+    "a11y.l.model": {
+      "text": "翻訳・ノート・単語カードは AI モデルが書くため、誤りがあり得ます。小さなモデルのノートには「要確認」の印が付きます。",
+      "en": "1d6011d625d2"
+    },
+    "a11y.l.voices": {
+      "text": "読み上げはコンピュータにインストールされた音声を使います。その言語の音声がないと、無音になるか不自然な読み方になります。",
+      "en": "afd8cf1bda7a"
+    },
+    "a11y.l.touchSelect": {
+      "text": "タッチスクリーンでは、学習中のテキストは選択もコピーもできません。タップすると常に単語カードが開くようにするためです。{own}は引き続き選択できます。",
+      "en": "74de4d92b485"
+    },
+    "a11y.keys": {
+      "text": "キー操作",
+      "en": "f0d66a79c138"
+    },
+    "a11y.keyCol": {
+      "text": "キー",
+      "en": "99a52df3ff3d"
+    },
+    "a11y.actionCol": {
+      "text": "働き",
+      "en": "c74ea9dc9cd2"
+    },
+    "a11y.or": {
+      "text": "または",
+      "en": "7175517a370b"
+    },
+    "keys.slash": {
+      "text": "アドレス欄へ移動",
+      "en": "491a56cad82e"
+    },
+    "keys.help": {
+      "text": "このページを開く",
+      "en": "5bdf28cd6fac"
+    },
+    "keys.escape": {
+      "text": "単語カード・メニュー・パネルを、最後に開いたものから閉じて、元の場所に戻る。復習中：終了する",
+      "en": "5bb5847219c0"
+    },
+    "keys.tab": {
+      "text": "次のボタン・入力欄・ノート・段落へ移動（Shift と一緒なら前へ）",
+      "en": "a6a63fd2bfc7"
+    },
+    "keys.words": {
+      "text": "段落内：単語から単語へ移動。移動するたびにその単語のカードが開く",
+      "en": "211d73386103"
+    },
+    "keys.ends": {
+      "text": "段落内：最初または最後の単語へ",
+      "en": "c32b84caf136"
+    },
+    "keys.pin": {
+      "text": "単語の上で：カードを固定して開いたままにする（もう一度で解除）",
+      "en": "881daa000f0a"
+    },
+    "keys.activate": {
+      "text": "ノート・折りたたんだ{own}の行・ボタンの上で：開く、閉じる、または表示どおりの操作をする。本文の横のノートでは、その単語へ移動する",
+      "en": "e26c3d413f8d"
+    },
+    "key.space": {
+      "text": "スペース",
+      "en": "20eac5aae274"
+    },
+    "key.enter": {
+      "text": "Enter",
+      "en": "dc8659db6d41"
+    },
+    "key.home": {
+      "text": "Home",
+      "en": "3a78695388b3"
+    },
+    "key.end": {
+      "text": "End",
+      "en": "f4db1e48476f"
+    },
+    "cols.handle": {
+      "text": "{left} と {right} の列の幅",
+      "en": "7102017bd802"
+    },
+    "cols.title": {
+      "text": "ドラッグで列の幅を変えられます。ダブルクリックで元に戻します。",
+      "en": "4f47dccd4b22"
+    },
+    "set.colsHelp": {
+      "text": "列の幅は、ページの列見出しのあいだにある小さなつまみをドラッグして変えられます。この端末に保存されます。",
+      "en": "c78e4fedb67a"
+    },
+    "set.colsReset": {
+      "text": "列の幅を元に戻す",
+      "en": "992630715d98"
+    },
+    "keys.columns": {
+      "text": "列のつまみの上で：2 つの列の境目を動かす",
+      "en": "d6b8f2afd2bf"
+    },
+    "err.redditClosed": {
+      "text": "Reddit は 2026 年 11 月から、DunneLearn のようなアプリによる閲覧を受け付けなくなりました。投稿をここで読むには、ブラウザで本文をコピーし、ホームの「テキストを貼る」に貼り付けてください。",
+      "en": "d684aa7c8e6f"
+    },
+    "home.inBrowser": {
+      "text": "ブラウザで開きます。Reddit はアプリによる閲覧を受け付けなくなりました。",
+      "en": "24958f411d69"
+    },
+    "set.sec.study": {
+      "text": "学習モード",
+      "en": "6e98b2357fae"
+    },
+    "study.help": {
+      "text": "自分で選んだ単語を任意で練習できます。毎日短い復習があり、忘れかける直前にもう一度出てくるよう間隔が調整されます。オフのあいだ、DunneLearn は読むためだけのツールです。",
+      "en": "4773385dbfa0"
+    },
+    "study.enable": {
+      "text": "学習モードをオンにする",
+      "en": "4a21f19a46d9"
+    },
+    "study.minutes": {
+      "text": "1回の長さ",
+      "en": "c0c996d9022f"
+    },
+    "study.minutesN": {
+      "text": "{n}分",
+      "en": "913185ba21fb"
+    },
+    "study.newPerDay": {
+      "text": "1日の新しいカード",
+      "en": "529017abe79c"
+    },
+    "study.retention": {
+      "text": "覚えておく割合",
+      "en": "93f4636435f8"
+    },
+    "study.recommended": {
+      "text": "{value}（おすすめ）",
+      "en": "ccd71199c8c9"
+    },
+    "study.retentionHelp": {
+      "text": "高くするほど毎日の復習が増えます。90% がちょうどよいバランスです。",
+      "en": "43404205a181"
+    },
+    "study.mixLangs": {
+      "text": "すべての言語を1回の復習で混ぜる",
+      "en": "431132349f14"
+    },
+    "study.learn": {
+      "text": "覚える",
+      "en": "ce78afd0e6a2"
+    },
+    "study.learnTitle": {
+      "text": "カードに追加：この単語を元の文に入力して練習します",
+      "en": "e60eac9bca71"
+    },
+    "study.say": {
+      "text": "言ってみる",
+      "en": "d08ee9070487"
+    },
+    "study.sayTitle": {
+      "text": "カードに追加：{own}を見て単語を入力します",
+      "en": "ee691d205789"
+    },
+    "study.inDeck": {
+      "text": "カードにあります",
+      "en": "96c387e26c2b"
+    },
+    "study.added": {
+      "text": "{word} をカードに追加しました。",
+      "en": "e07461edd206"
+    },
+    "study.addedMany.one": {
+      "text": "{count}語をカードに追加しました。",
+      "en": "ed6b7acc79a8"
+    },
+    "study.addedMany.other": {
+      "text": "{count}語をカードに追加しました。",
+      "en": "2c35fc796a6e"
+    },
+    "study.noteStar": {
+      "text": "理由を覚える：ノート{n}をカードに追加",
+      "en": "e411d8736afe"
+    },
+    "study.noteInDeck": {
+      "text": "ノート{n}はカードにあります",
+      "en": "a7196b151b02"
+    },
+    "study.pageWords": {
+      "text": "このページで調べた単語",
+      "en": "d72a8a870b63"
+    },
+    "study.pageWordsHelp": {
+      "text": "覚えたいものにチェックを入れてください。それぞれ、このページの文と一緒にカードになります。",
+      "en": "b97b39d41fd6"
+    },
+    "study.pageWordsEmpty": {
+      "text": "カーソルを合わせたり固定したりした単語がここに表示されます。",
+      "en": "331f3f492995"
+    },
+    "study.pageWordsEmptyTouch": {
+      "text": "タップした単語がここに表示されます。",
+      "en": "063e1bfd8c32"
+    },
+    "study.pageWordsDone": {
+      "text": "このページで調べた単語はすべてカードにあります。",
+      "en": "a6f96578cb0b"
+    },
+    "study.addTicked": {
+      "text": "チェックしたものを追加",
+      "en": "2a7353902cda"
+    },
+    "study.imageNone": {
+      "text": "画像からはまだカードを作れません。",
+      "en": "d8b0ceb8a755"
+    },
+    "keys.learn": {
+      "text": "学習モード、単語の上で：文に当てはめて入力するカードとして追加",
+      "en": "00796b71eecb"
+    },
+    "keys.learnSay": {
+      "text": "学習モード、単語の上で：「言ってみる」カードとして追加（{own}から単語へ）",
+      "en": "d45aab925d9a"
+    },
+    "study.notLearning": {
+      "text": "この単語は覚えないことにしています",
+      "en": "8e128045c3b9"
+    },
+    "study.keysHint": {
+      "text": "L：この単語を覚える ・ ⇧ L：言ってみる",
+      "en": "c365647b6281"
+    },
+    "study.review": {
+      "text": "復習",
+      "en": "aff0766a5290"
+    },
+    "study.reviewTitle": {
+      "text": "期限が来たカードを復習する",
+      "en": "4bfe0f970fda"
+    },
+    "study.dueCount.one": {
+      "text": "復習するカード {count}枚",
+      "en": "7d86f2c24e54"
+    },
+    "study.dueCount.other": {
+      "text": "復習するカード {count}枚",
+      "en": "57aeb57f0182"
+    },
+    "study.homeDue.one": {
+      "text": "復習するカード {count}枚・約{minutes}分",
+      "en": "26693a80011b"
+    },
+    "study.homeDue.other": {
+      "text": "復習するカード {count}枚・約{minutes}分",
+      "en": "8bb9f3263c28"
+    },
+    "study.homeNone": {
+      "text": "復習するカードはありません。読みながら単語に星を付けると追加できます。",
+      "en": "4ca4497140b8"
+    },
+    "study.openSettings": {
+      "text": "学習の設定を開く",
+      "en": "c386a9a058e0"
+    },
+    "review.title": {
+      "text": "復習",
+      "en": "aff0766a5290"
+    },
+    "review.loading": {
+      "text": "カードを準備しています",
+      "en": "ad914aa99a57"
+    },
+    "review.off": {
+      "text": "学習モードはオフです。⚙ → 学習モードでオンにしてください。",
+      "en": "f918cda298b7"
+    },
+    "review.notHere": {
+      "text": "学習モードは DunneLearn アプリの機能です。",
+      "en": "f16dda3344fb"
+    },
+    "review.empty": {
+      "text": "今は復習するものがありません。読みながら単語に星を付けると、時期が来たときにここに出てきます。",
+      "en": "9729bf75bfdc"
+    },
+    "review.progress": {
+      "text": "{total}枚中{n}枚目",
+      "en": "3612e1cd7501"
+    },
+    "review.left": {
+      "text": "残り{time}",
+      "en": "230d17409a04"
+    },
+    "review.leave": {
+      "text": "終了",
+      "en": "fc6e4a408d56"
+    },
+    "review.kind.cloze": {
+      "text": "単語を入れる",
+      "en": "450f7bba368e"
+    },
+    "review.kind.say": {
+      "text": "{language}で言う",
+      "en": "d19f5a572d56"
+    },
+    "review.kind.why": {
+      "text": "なぜ？",
+      "en": "5d8a995a6fa7"
+    },
+    "review.kind.point": {
+      "text": "要点",
+      "en": "54131fffa7df"
+    },
+    "review.blank": {
+      "text": "空欄",
+      "en": "ff71cf74abb3"
+    },
+    "review.articleHint": {
+      "text": "冠詞も付けて",
+      "en": "7b14683fac70"
+    },
+    "review.whyQ": {
+      "text": "ここはなぜ「{word}」？",
+      "en": "e28cc0ca5137"
+    },
+    "review.check": {
+      "text": "確認",
+      "en": "9d60841e0a78"
+    },
+    "review.show": {
+      "text": "答えを見る",
+      "en": "892fbc4ebe40"
+    },
+    "review.right": {
+      "text": "正解",
+      "en": "883361d5d682"
+    },
+    "review.almost": {
+      "text": "おしい",
+      "en": "393406c557c4"
+    },
+    "review.wrong": {
+      "text": "ちがいます",
+      "en": "fd682cdc1fc5"
+    },
+    "review.reason.accent": {
+      "text": "アクセント記号だけが違います。",
+      "en": "5b6c1ad1186a"
+    },
+    "review.reason.typo": {
+      "text": "1文字だけ違います。",
+      "en": "a70a04927d5f"
+    },
+    "review.reason.capital": {
+      "text": "ドイツ語の名詞は大文字で始まります。",
+      "en": "1aa91d787e2d"
+    },
+    "review.reason.article": {
+      "text": "冠詞も付けましょう。冠詞で性がわかります。",
+      "en": "2df435b02e18"
+    },
+    "review.reason.gender": {
+      "text": "単語は合っていますが、冠詞の性が違います。",
+      "en": "4d284b7e24c6"
+    },
+    "review.reason.reading": {
+      "text": "かなの読みでも正解です。",
+      "en": "e60c8f43e591"
+    },
+    "review.typed": {
+      "text": "入力",
+      "en": "da0fe48fc8be"
+    },
+    "review.answer": {
+      "text": "答え",
+      "en": "b2a3aa602762"
+    },
+    "review.openPage": {
+      "text": "ページを開く",
+      "en": "911fa06e14a1"
+    },
+    "review.rateGroup": {
+      "text": "どのくらい覚えていましたか？",
+      "en": "4d228a0d2939"
+    },
+    "review.rate.1": {
+      "text": "もう一度",
+      "en": "f72894d8fbb3"
+    },
+    "review.rate.2": {
+      "text": "難しい",
+      "en": "9e73f8fa9cb7"
+    },
+    "review.rate.3": {
+      "text": "正解",
+      "en": "c939327ca16d"
+    },
+    "review.rate.4": {
+      "text": "簡単",
+      "en": "d6915875decb"
+    },
+    "review.extra": {
+      "text": "追加練習（まだ期限前）",
+      "en": "53b003d00837"
+    },
+    "review.leech": {
+      "text": "これは何度も忘れてしまうようです。覚えたことにする、学習をやめる、またはこのまま続けることができます。",
+      "en": "c0d169579c4a"
+    },
+    "review.againLater": {
+      "text": "終わる前にもう一度出てきます。",
+      "en": "4a8509f5835a"
+    },
+    "review.done": {
+      "text": "今回はここまで",
+      "en": "950bb07940b0"
+    },
+    "review.summaryCount.one": {
+      "text": "{count}枚復習しました",
+      "en": "b699692f6c15"
+    },
+    "review.summaryCount.other": {
+      "text": "{count}枚復習しました",
+      "en": "a7730d776a4e"
+    },
+    "review.summaryRight": {
+      "text": "1回目で正解：{value}",
+      "en": "d63615269869"
+    },
+    "review.timeUp.one": {
+      "text": "時間です。{count}枚は次回に回します。",
+      "en": "448d80902812"
+    },
+    "review.timeUp.other": {
+      "text": "時間です。{count}枚は次回に回します。",
+      "en": "3f6d614fd122"
+    },
+    "review.later.one": {
+      "text": "あと{count}枚が期限ですが、次回に回します。",
+      "en": "227afcd2a5f8"
+    },
+    "review.later.other": {
+      "text": "あと{count}枚が期限ですが、次回に回します。",
+      "en": "8ed1af0794d3"
+    },
+    "manage.important": {
+      "text": "重要",
+      "en": "ddca9a57e676"
+    },
+    "manage.importantTitle": {
+      "text": "重要な単語は少し多めに出てきます",
+      "en": "bb8817be9737"
+    },
+    "manage.importantOn": {
+      "text": "重要にしました。",
+      "en": "bd7e3519e159"
+    },
+    "manage.importantOff": {
+      "text": "重要を外しました。",
+      "en": "c2a72b6a0824"
+    },
+    "manage.known": {
+      "text": "覚えた",
+      "en": "6d6ea22edab8"
+    },
+    "manage.ignore": {
+      "text": "覚えない",
+      "en": "3fac7888235e"
+    },
+    "manage.restore": {
+      "text": "また覚える",
+      "en": "561178cc5c59"
+    },
+    "manage.knownDone": {
+      "text": "{word}：覚えたことにしました。もう出てきません。",
+      "en": "65d3e80d52e4"
+    },
+    "manage.ignoredDone": {
+      "text": "{word}：今後は出題されません。",
+      "en": "9fb745c7d204"
+    },
+    "manage.restored": {
+      "text": "{word} をカードに戻しました。",
+      "en": "c674905b3d2c"
+    },
+    "keys.rate": {
+      "text": "復習で答えが表示されたら：もう一度・難しい・正解・簡単",
+      "en": "5e0be3d668d1"
+    },
+    "keys.reviewEnter": {
+      "text": "復習：答えを確認し、選ばれている評価で次へ",
+      "en": "d46431ca913a"
+    },
+    "ws.tabs": {
+      "text": "表示",
+      "en": "0df6f1cad36c"
+    },
+    "ws.tabWords": {
+      "text": "単語",
+      "en": "0a8be89a52a8"
+    },
+    "ws.tabDeck": {
+      "text": "カード",
+      "en": "889eacd6e13f"
+    },
+    "ws.hintStudy": {
+      "text": "しばらくカーソルを合わせた単語は、言語ごとにここへ静かに記録されます。「カード」には練習すると決めたカードがあります。",
+      "en": "039453a4928d"
+    },
+    "ws.hintStudyTouch": {
+      "text": "タップした単語は、言語ごとにここへ静かに記録されます。「カード」には練習すると決めたカードがあります。",
+      "en": "7926f7fc2c32"
+    },
+    "deck.searchLabel": {
+      "text": "カードを絞り込む",
+      "en": "7ac548abeb5f"
+    },
+    "deck.show": {
+      "text": "表示",
+      "en": "0df6f1cad36c"
+    },
+    "deck.filter.all": {
+      "text": "すべてのカード",
+      "en": "230612091750"
+    },
+    "deck.filter.due": {
+      "text": "今が期限",
+      "en": "4d6f13b6fbb6"
+    },
+    "deck.filter.important": {
+      "text": "重要",
+      "en": "ddca9a57e676"
+    },
+    "deck.filter.leech": {
+      "text": "よく忘れる",
+      "en": "589e41ace676"
+    },
+    "deck.filter.known": {
+      "text": "覚えた",
+      "en": "19984a437f31"
+    },
+    "deck.filter.ignored": {
+      "text": "覚えない",
+      "en": "90a4c540190f"
+    },
+    "deck.count.one": {
+      "text": "この言語のカード {count}枚",
+      "en": "04a5e34b3f36"
+    },
+    "deck.count.other": {
+      "text": "この言語のカード {count}枚",
+      "en": "6d920a4736eb"
+    },
+    "deck.empty": {
+      "text": "まだカードがありません。読みながら単語やノートに星を付けてください。",
+      "en": "60871213302b"
+    },
+    "deck.none": {
+      "text": "該当するカードはありません。",
+      "en": "3a0553010d92"
+    },
+    "deck.new": {
+      "text": "新規",
+      "en": "18fdd549b2ed"
+    },
+    "deck.dueNow": {
+      "text": "今が期限",
+      "en": "4d6f13b6fbb6"
+    },
+    "deck.dueIn": {
+      "text": "{time}後に期限",
+      "en": "996e72a205c0"
+    },
+    "deck.known": {
+      "text": "覚えた",
+      "en": "19984a437f31"
+    },
+    "deck.ignored": {
+      "text": "覚えない",
+      "en": "90a4c540190f"
+    },
+    "deck.leech": {
+      "text": "よく忘れる",
+      "en": "589e41ace676"
+    },
+    "progress.title": {
+      "text": "進み具合",
+      "en": "4664827f8e89"
+    },
+    "progress.loading": {
+      "text": "集計しています",
+      "en": "8790c328b74f"
+    },
+    "progress.today": {
+      "text": "今日",
+      "en": "2b065c7c9ce4"
+    },
+    "progress.todayShort": {
+      "text": "今日",
+      "en": "e0f4f767ac88"
+    },
+    "progress.streak": {
+      "text": "連続日数",
+      "en": "41db983fdf4e"
+    },
+    "progress.longest": {
+      "text": "最長：{days}",
+      "en": "013bc7b73120"
+    },
+    "progress.daysN.one": {
+      "text": "{count}日",
+      "en": "a4d254870473"
+    },
+    "progress.daysN.other": {
+      "text": "{count}日",
+      "en": "e9f0a85930cc"
+    },
+    "progress.reviewsN.one": {
+      "text": "復習{count}回",
+      "en": "89c49004bc43"
+    },
+    "progress.reviewsN.other": {
+      "text": "復習{count}回",
+      "en": "45738eb25b38"
+    },
+    "progress.learned": {
+      "text": "覚えた単語",
+      "en": "49500fefd1fa"
+    },
+    "progress.ofCards.one": {
+      "text": "カード{count}枚中",
+      "en": "2248bbc3d8f9"
+    },
+    "progress.ofCards.other": {
+      "text": "カード{count}枚中",
+      "en": "d0fc16205af2"
+    },
+    "progress.accuracy": {
+      "text": "これまでの正解率",
+      "en": "aed4f8e781e1"
+    },
+    "progress.activity": {
+      "text": "活動（過去26週間）",
+      "en": "148cf91af68c"
+    },
+    "progress.activeDays.one": {
+      "text": "これまでに復習した日：{count}日",
+      "en": "ad5815b200c4"
+    },
+    "progress.activeDays.other": {
+      "text": "これまでに復習した日：{count}日",
+      "en": "949cb0cd1ef2"
+    },
+    "progress.less": {
+      "text": "少",
+      "en": "ae5239ec63f2"
+    },
+    "progress.more": {
+      "text": "多",
+      "en": "d47d7cb0e4f8"
+    },
+    "progress.day": {
+      "text": "日付",
+      "en": "8f2364e11b8b"
+    },
+    "progress.week": {
+      "text": "週の開始日",
+      "en": "e1ec886a7568"
+    },
+    "progress.reviews": {
+      "text": "復習回数",
+      "en": "84cb7871b741"
+    },
+    "progress.minutes": {
+      "text": "分",
+      "en": "4f846a84e7fc"
+    },
+    "progress.states": {
+      "text": "今のカード",
+      "en": "9b2c3e8095cd"
+    },
+    "progress.state.new": {
+      "text": "新規",
+      "en": "18fdd549b2ed"
+    },
+    "progress.state.learning": {
+      "text": "学習中",
+      "en": "8b45bb20e077"
+    },
+    "progress.state.young": {
+      "text": "定着中",
+      "en": "548674f78c8d"
+    },
+    "progress.state.mature": {
+      "text": "定着",
+      "en": "2cc08418a5a0"
+    },
+    "progress.state.known": {
+      "text": "覚えた",
+      "en": "19984a437f31"
+    },
+    "progress.statesHelp": {
+      "text": "定着中のカードは3週間以内に、定着したカードはそれより後に出てきます。「覚えた」は自分で外したカードです。",
+      "en": "32cb2f210306"
+    },
+    "progress.growth": {
+      "text": "伸び",
+      "en": "52c8c11f7fa2"
+    },
+    "progress.cards": {
+      "text": "カード",
+      "en": "a52fcbbc3364"
+    },
+    "progress.seen": {
+      "text": "読書で出会った単語",
+      "en": "c752c1437065"
+    },
+    "progress.seenLine.one": {
+      "text": "読書で出会った単語：{count}語",
+      "en": "cd38d15d9734"
+    },
+    "progress.seenLine.other": {
+      "text": "読書で出会った単語：{count}語",
+      "en": "8b762f29c8ab"
+    },
+    "progress.forecast": {
+      "text": "今後30日間",
+      "en": "b59af66cae1e"
+    },
+    "progress.due": {
+      "text": "期限",
+      "en": "9071738f1459"
+    },
+    "progress.forecastHelp.one": {
+      "text": "今後7日間の復習：{count}回",
+      "en": "466660601758"
+    },
+    "progress.forecastHelp.other": {
+      "text": "今後7日間の復習：{count}回",
+      "en": "4e8b4fb11840"
+    },
+    "progress.retention": {
+      "text": "覚えている割合",
+      "en": "23eac7550f19"
+    },
+    "progress.retentionHelp": {
+      "text": "定着したカードの正解率（週ごと）。点線は目標の{target}です。",
+      "en": "2a28ae568eae"
+    },
+    "progress.young": {
+      "text": "定着中のカード",
+      "en": "976101a4ab8d"
+    },
+    "progress.mature": {
+      "text": "定着したカード",
+      "en": "89f6277f8309"
+    },
+    "progress.target": {
+      "text": "目標",
+      "en": "d4bf44cd31af"
+    },
+    "progress.early": {
+      "text": "まだ始めたばかりなので、これはおおよその目安です。2週間ほど復習を続けると信頼できる数字になります。",
+      "en": "db864ea901c2"
+    },
+    "progress.calibration": {
+      "text": "スケジュールは合っていますか？",
+      "en": "b62cb6e796fb"
+    },
+    "progress.calibrationHelp": {
+      "text": "点は、スケジュールが予想した「覚えている確率」と実際の結果を比べたものです。点線に近いほど、あなたに合っています。",
+      "en": "f401aea64c71"
+    },
+    "progress.calibrationWait": {
+      "text": "2週間で約100回の復習が必要です。現在：{days}日間で{reviews}回。",
+      "en": "8fa1ea438c5f"
+    },
+    "progress.predicted": {
+      "text": "予想",
+      "en": "ca99b7f1b14e"
+    },
+    "progress.actual": {
+      "text": "実際",
+      "en": "c406421c2b35"
+    },
+    "progress.hardest": {
+      "text": "苦手な単語",
+      "en": "fdaaa5fa7c65"
+    },
+    "progress.hardestNone": {
+      "text": "カードを何枚か復習すると、ここに表示されます。",
+      "en": "446dfcaf5580"
+    },
+    "progress.lapses.one": {
+      "text": "{count}回忘れた",
+      "en": "5a911a7ca0f7"
+    },
+    "progress.lapses.other": {
+      "text": "{count}回忘れた",
+      "en": "676cf7030164"
+    },
+    "progress.recall": {
+      "text": "本を閉じて",
+      "en": "b3046e8bb332"
+    },
+    "progress.recallSessions": {
+      "text": "回数",
+      "en": "0c0fd31c67d4"
+    },
+    "progress.recallAverage": {
+      "text": "平均で思い出せた割合",
+      "en": "f9aefc046b77"
+    },
+    "progress.learnedLine": {
+      "text": "一度は覚えた",
+      "en": "cee0da21ef2e"
+    },
+    "err.recallNoText": {
+      "text": "このページには思い出す対象のテキストがありません。",
+      "en": "3ee2c002fba2"
+    },
+    "err.recallEmpty": {
+      "text": "まず覚えていることを書いてください。数語でもかまいません。",
+      "en": "545b91420d47"
+    },
+    "err.recallTooLong": {
+      "text": "{max}文字以内にしてください。",
+      "en": "9f1b098d62be"
+    },
+    "err.recallNoPoints": {
+      "text": "このページにはまだ要点がありません。",
+      "en": "1c1853e5ed51"
+    },
+    "err.recallNoPoint": {
+      "text": "要点{n}はありません。",
+      "en": "3563d01b2e76"
+    },
+    "recall.close": {
+      "text": "本を閉じる",
+      "en": "b3046e8bb332"
+    },
+    "recall.closeTitle": {
+      "text": "本文を隠して、覚えていることを書きます (B)",
+      "en": "e6a05a0aaaf7"
+    },
+    "recall.endTitle": {
+      "text": "読み終わりましたか？",
+      "en": "923235863942"
+    },
+    "recall.endHelp": {
+      "text": "本を閉じて、覚えていることを書き出しましょう。自分で思い出すことで記憶に残ります。",
+      "en": "122138db29ad"
+    },
+    "recall.prompt": {
+      "text": "覚えていることを、どちらの言語でもよいので書いてください。数語でもかまいません。",
+      "en": "f8be1c925eeb"
+    },
+    "recall.count": {
+      "text": "{n} / {max}",
+      "en": "c75f864afbcb"
+    },
+    "keys.recallHint": {
+      "text": "⌘ ↩ または Ctrl+Enter：比べる",
+      "en": "b2a05fd01015"
+    },
+    "recall.privacy": {
+      "text": "ここに書いた内容は、ページと比べるために {engine} に送られます。DunneLearn が保存するのはスコアだけです。",
+      "en": "9f56cffef3d1"
+    },
+    "recall.privacyLocal": {
+      "text": "{engine} がこのコンピューター上で比べます。書いた内容が外に出ることはありません。DunneLearn が保存するのはスコアだけです。",
+      "en": "6a63bc0a8054"
+    },
+    "recall.privacyOther": {
+      "text": "ここに書いた内容は、ページと比べるために {host} の {engine} に送られます。DunneLearn が保存するのはスコアだけです。",
+      "en": "8b6ed927f836"
+    },
+    "recall.compare": {
+      "text": "比べる",
+      "en": "e888155d8c7d"
+    },
+    "recall.open": {
+      "text": "本を開き直す",
+      "en": "8988a285d2a6"
+    },
+    "recall.comparing": {
+      "text": "ページと比べています…",
+      "en": "d921f9949a41"
+    },
+    "recall.score": {
+      "text": "覚えていた {covered} · 一部 {partly} · 抜けていた {missed}",
+      "en": "b3f46df8030b"
+    },
+    "recall.points": {
+      "text": "要点",
+      "en": "c925a0fbcc77"
+    },
+    "recall.result.covered": {
+      "text": "覚えていた",
+      "en": "a913983316ad"
+    },
+    "recall.result.partly": {
+      "text": "一部",
+      "en": "deb0147a950c"
+    },
+    "recall.result.missed": {
+      "text": "抜けていた",
+      "en": "3d86eb082e36"
+    },
+    "recall.pretest.right": {
+      "text": "正解",
+      "en": "883361d5d682"
+    },
+    "recall.pretest.partly": {
+      "text": "一部",
+      "en": "deb0147a950c"
+    },
+    "recall.pretest.wrong": {
+      "text": "惜しい",
+      "en": "fd682cdc1fc5"
+    },
+    "recall.pretest.skipped": {
+      "text": "スキップ",
+      "en": "12698ce1ea5c"
+    },
+    "recall.answer": {
+      "text": "ページの内容：",
+      "en": "1006268e60d5"
+    },
+    "recall.show": {
+      "text": "本文で見る",
+      "en": "99004f6904c4"
+    },
+    "recall.keepOne": {
+      "text": "残す",
+      "en": "183f00f483d3"
+    },
+    "recall.keepHelp": {
+      "text": "覚えておきたい要点を残しましょう。それぞれがカードになり、復習で出てきます。",
+      "en": "65eec648a1c6"
+    },
+    "recall.keep": {
+      "text": "カードに追加",
+      "en": "5a057c0446b6"
+    },
+    "recall.keepNone": {
+      "text": "まず残したい要点にチェックを入れてください。",
+      "en": "d16dcf883999"
+    },
+    "recall.kept.one": {
+      "text": "要点を{count}件カードに追加しました。",
+      "en": "1aadcf34a40a"
+    },
+    "recall.kept.other": {
+      "text": "要点を{count}件カードに追加しました。",
+      "en": "617f3d4f1f98"
+    },
+    "recall.pretestTitle": {
+      "text": "読む前の予想",
+      "en": "282c316bbaa1"
+    },
+    "recall.mistakes": {
+      "text": "少し違うところ",
+      "en": "fd682cdc1fc5"
+    },
+    "recall.yourLanguage": {
+      "text": "あなたの{language}",
+      "en": "98d5cb21fe46"
+    },
+    "recall.again": {
+      "text": "書き直して、もう一度比べる",
+      "en": "c97750bffa7e"
+    },
+    "pretest.title": {
+      "text": "読む前に",
+      "en": "282c316bbaa1"
+    },
+    "pretest.help": {
+      "text": "このページには何が書いてあると思いますか？どちらの言語でもよいので予想してください。外れてもかまいません。読むときに答えに気づきやすくなります。",
+      "en": "94d101a9c38a"
+    },
+    "pretest.loading": {
+      "text": "質問を準備しています…",
+      "en": "07afe0cee21b"
+    },
+    "pretest.guess": {
+      "text": "あなたの予想",
+      "en": "49054845782f"
+    },
+    "pretest.start": {
+      "text": "読み始める",
+      "en": "79f199280c52"
+    },
+    "pretest.skip": {
+      "text": "スキップ",
+      "en": "28d03596d24e"
+    },
+    "pretest.failed": {
+      "text": "今回は質問を用意できませんでした：{reason}",
+      "en": "7977c93e3b1f"
+    },
+    "keys.closeBook": {
+      "text": "学習モードでページを表示中：本を閉じて、覚えていることを書く",
+      "en": "698c410519ac"
+    },
+    "keys.recallSubmit": {
+      "text": "本を閉じた画面で ⌘（または Ctrl）を押しながら：書いた内容をページと比べる",
+      "en": "efeae0601721"
+    },
+    "study.pretest": {
+      "text": "読む前に2〜3問出す",
+      "en": "313f677fddc1"
+    },
+    "study.pretestHelp": {
+      "text": "先に予想すると答えに気づきやすくなります。注釈エンジンをページごとに1回使います。",
+      "en": "ff6808d1758f"
+    },
+    "say.noSpeechApp": {
+      "text": "このシステムは読み上げに対応していません。Linuxの場合は、speech-dispatcherとお使いの言語の声をインストールしてから、DunneLearnを再起動してください。",
+      "en": "ab2e66938a38"
+    },
+    "say.noVoiceWindows": {
+      "text": "{language}の声がインストールされていないため、正しく聞こえない場合があります。設定 → 時刻と言語 → 音声認識 → 音声の追加 → {language}で追加し、DunneLearnを再起動してください。",
+      "en": "956115f0c854"
+    },
+    "say.noVoiceLinux": {
+      "text": "{language}の声がインストールされていないため、正しく聞こえない場合があります。speech-dispatcher用の{language}の声（espeak-ngや、ソフトウェアセンターのより高品質な声など）をインストールしてから、DunneLearnを再起動してください。",
+      "en": "382a0c43b61f"
+    },
+    "set.version": {
+      "text": "DunneLearn {version}",
+      "en": "2b1eb9ba6fa8"
+    }
+  }
+}

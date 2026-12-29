@@ -1,0 +1,3083 @@
+{
+ "languages": [
+  {
+   "code": "de",
+   "name": "German",
+   "native": "Deutsch",
+   "speech": "de-DE",
+   "voices": [
+    "Anna",
+    "Helena",
+    "Markus"
+   ],
+   "colour": "gender",
+   "script": "latin",
+   "ruby": false,
+   "detect_chars": "äöüÄÖÜß",
+   "note_kinds": {},
+   "order": 1,
+   "dir": "ltr"
+  },
+  {
+   "code": "fr",
+   "name": "French",
+   "native": "Français",
+   "speech": "fr-FR",
+   "voices": [
+    "Amélie",
+    "Thomas",
+    "Audrey",
+    "Aurélie"
+   ],
+   "colour": "gender",
+   "script": "latin",
+   "ruby": false,
+   "detect_chars": "çœàèùâêîôûëïÇ",
+   "note_kinds": {
+    "agreement": "Agreement",
+    "subjunctive": "Subjunctive",
+    "liaison": "Liaison"
+   },
+   "order": 2,
+   "dir": "ltr"
+  },
+  {
+   "code": "es",
+   "name": "Spanish",
+   "native": "Español",
+   "speech": "es-ES",
+   "voices": [
+    "Mónica",
+    "Paulina",
+    "Jorge",
+    "Marisol"
+   ],
+   "colour": "gender",
+   "script": "latin",
+   "ruby": false,
+   "detect_chars": "ñÑ¿¡",
+   "note_kinds": {
+    "agreement": "Agreement",
+    "subjunctive": "Subjunctive",
+    "ser_estar": "Ser / estar"
+   },
+   "order": 3,
+   "dir": "ltr"
+  },
+  {
+   "code": "ja",
+   "name": "Japanese",
+   "native": "日本語",
+   "speech": "ja-JP",
+   "voices": [
+    "Kyoko",
+    "Otoya",
+    "O-ren"
+   ],
+   "colour": "politeness",
+   "script": "cjk",
+   "ruby": true,
+   "detect_chars": "",
+   "note_kinds": {
+    "kanji": "Kanji",
+    "particle": "Particle",
+    "conjugation": "Conjugation",
+    "keigo": "Keigo",
+    "counter": "Counter",
+    "onomatopoeia": "Sound effect",
+    "character_voice": "Character voice",
+    "slang": "Slang"
+   },
+   "order": 4,
+   "dir": "ltr"
+  },
+  {
+   "code": "en",
+   "name": "English",
+   "native": "English",
+   "speech": "en-US",
+   "voices": [
+    "Samantha",
+    "Ava",
+    "Alex",
+    "Daniel",
+    "Karen"
+   ],
+   "colour": "none",
+   "script": "latin",
+   "ruby": false,
+   "detect_chars": "",
+   "note_kinds": {
+    "phrasal_verb": "Phrasal verb"
+   },
+   "order": 5,
+   "dir": "ltr"
+  }
+ ],
+ "note_kinds": [
+  "grammar",
+  "word_order",
+  "case",
+  "etymology",
+  "false_friend",
+  "register",
+  "business",
+  "idiom",
+  "compound",
+  "regional",
+  "culture",
+  "spelling",
+  "pronunciation",
+  "agreement",
+  "subjunctive",
+  "liaison",
+  "ser_estar",
+  "kanji",
+  "particle",
+  "conjugation",
+  "keigo",
+  "counter",
+  "onomatopoeia",
+  "character_voice",
+  "slang",
+  "phrasal_verb"
+ ],
+ "annotation_schema": {
+  "$defs": {
+   "Note": {
+    "additionalProperties": false,
+    "properties": {
+     "n": {
+      "title": "N",
+      "type": "integer"
+     },
+     "kind": {
+      "enum": [
+       "grammar",
+       "word_order",
+       "case",
+       "etymology",
+       "false_friend",
+       "register",
+       "business",
+       "idiom",
+       "compound",
+       "regional",
+       "culture",
+       "spelling",
+       "pronunciation",
+       "agreement",
+       "subjunctive",
+       "liaison",
+       "ser_estar",
+       "kanji",
+       "particle",
+       "conjugation",
+       "keigo",
+       "counter",
+       "onomatopoeia",
+       "character_voice",
+       "slang",
+       "phrasal_verb"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "depth": {
+      "title": "Depth",
+      "type": "integer"
+     },
+     "anchor": {
+      "title": "Anchor",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "body": {
+      "title": "Body",
+      "type": "string"
+     }
+    },
+    "required": [
+     "n",
+     "kind",
+     "depth",
+     "anchor",
+     "title",
+     "body"
+    ],
+    "title": "Note",
+    "type": "object"
+   },
+   "Sentence": {
+    "additionalProperties": false,
+    "properties": {
+     "en": {
+      "title": "En",
+      "type": "string"
+     },
+     "tl": {
+      "title": "Tl",
+      "type": "string"
+     },
+     "tokens": {
+      "items": {
+       "$ref": "#/$defs/Token"
+      },
+      "title": "Tokens",
+      "type": "array"
+     }
+    },
+    "required": [
+     "en",
+     "tl",
+     "tokens"
+    ],
+    "title": "Sentence",
+    "type": "object"
+   },
+   "Token": {
+    "additionalProperties": false,
+    "description": "One target-language word, in sentence order.",
+    "properties": {
+     "t": {
+      "title": "T",
+      "type": "string"
+     },
+     "lemma": {
+      "title": "Lemma",
+      "type": "string"
+     },
+     "reading": {
+      "title": "Reading",
+      "type": "string"
+     },
+     "romaji": {
+      "title": "Romaji",
+      "type": "string"
+     },
+     "pos": {
+      "title": "Pos",
+      "type": "string"
+     },
+     "gender": {
+      "enum": [
+       "m",
+       "f",
+       "n",
+       "pl",
+       ""
+      ],
+      "title": "Gender",
+      "type": "string"
+     },
+     "politeness": {
+      "enum": [
+       "casual",
+       "polite",
+       "honorific",
+       "humble",
+       ""
+      ],
+      "title": "Politeness",
+      "type": "string"
+     },
+     "case": {
+      "title": "Case",
+      "type": "string"
+     },
+     "form": {
+      "title": "Form",
+      "type": "string"
+     },
+     "plural": {
+      "title": "Plural",
+      "type": "string"
+     },
+     "gloss": {
+      "title": "Gloss",
+      "type": "string"
+     },
+     "notes": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Notes",
+      "type": "array"
+     }
+    },
+    "required": [
+     "t",
+     "lemma",
+     "reading",
+     "romaji",
+     "pos",
+     "gender",
+     "politeness",
+     "case",
+     "form",
+     "plural",
+     "gloss",
+     "notes"
+    ],
+    "title": "Token",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "source_lang": {
+    "enum": [
+     "tl",
+     "en"
+    ],
+    "title": "Source Lang",
+    "type": "string"
+   },
+   "sentences": {
+    "items": {
+     "$ref": "#/$defs/Sentence"
+    },
+    "title": "Sentences",
+    "type": "array"
+   },
+   "notes": {
+    "items": {
+     "$ref": "#/$defs/Note"
+    },
+    "title": "Notes",
+    "type": "array"
+   }
+  },
+  "required": [
+   "source_lang",
+   "sentences",
+   "notes"
+  ],
+  "title": "Annotation",
+  "type": "object"
+ },
+ "image_schema": {
+  "$defs": {
+   "ImagePiece": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "enum": [
+       "speech",
+       "thought",
+       "narration",
+       "sfx",
+       "sign",
+       "caption"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     },
+     "speaker": {
+      "title": "Speaker",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "text",
+     "speaker"
+    ],
+    "title": "ImagePiece",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "title": {
+    "title": "Title",
+    "type": "string"
+   },
+   "pieces": {
+    "items": {
+     "$ref": "#/$defs/ImagePiece"
+    },
+    "title": "Pieces",
+    "type": "array"
+   }
+  },
+  "required": [
+   "title",
+   "pieces"
+  ],
+  "title": "ImageText",
+  "type": "object"
+ },
+ "system_prompts": {
+  "de": "You are the annotator for DunneLearn, a reading tool in the spirit of Martin Gardner's *The Annotated Alice*. The reader is an English speaker learning German (Deutsch). They read for hours a day in this tool instead of a normal browser, and they will never do drills: everything they learn comes from your translations and margin notes. They love specific, surprising detail, the kind of footnote nobody else would bother to write. The user message tells you their level; pitch every note to it.\n\nYou receive one paragraph of text and return one JSON object that matches the schema exactly. In the schema, \"tl\" means the target language, German.\n\n## The two columns\n\n- Decide `source_lang`: \"tl\" if the paragraph is written in German, \"en\" if it is English. If it is in some other language, treat it as \"en\": put a faithful English translation in `en` and a natural German version in `tl`.\n- **German source:** `tl` is the original sentence, character for character (fix nothing). `en` is a faithful, natural English rendering that stays close enough to the original that the reader can map words across.\n- **English source:** `en` is the original sentence, character for character. `tl` is how a native speaker would naturally write it, not a word-for-word calque. Match the register: casual text (Reddit, chat, comics) gets casual German as natives really write it; news, business and formal text get the standard language an educated native would write. Explain register choices in a note when they matter. For a beginner, prefer common words when there is a choice.\n- Split the paragraph into sentences. Each sentence object pairs one English sentence with one German sentence. A very short heading, title or speech bubble is one sentence.\n\n## Tokens: every German word, in order\n\nFor each `tl` sentence, list every word in `tokens`, in order, skipping punctuation.\n- `t`: the surface form exactly as it appears in `tl` (same spelling, same script), so it can be found by string search.\n- `lemma`: the dictionary form (see the language section for the exact convention).\n- `reading`, `romaji`, `politeness`: see the language section; use \"\" where it says so.\n- `pos`: one of noun, verb, adj, adv, art, prep, pron, conj, part, num, name, particle, aux, counter, interj, onomatopoeia.\n- `gender`: see the language section (\"\" when not applicable).\n- `case`: the grammatical role and why, in a few words, when the language marks it (see the language section). Otherwise \"\".\n- `form`: anything a learner would want about this form: tense and person, how a verb form is built, an agreement ending, a contraction. \"\" if nothing useful.\n- `plural`: for nouns in languages with plural forms, the plural (with article where the language uses one); \"—\" if there is none. \"\" otherwise.\n- `gloss`: the English meaning **in this context**, short.\n- `notes`: the numbers of the margin notes about this word ([] if none).\n\n## Margin notes: the point of the whole tool\n\nWrite numbered notes (`n` starting at 1 in each paragraph). `anchor` is the exact German word or phrase the note is about. Every note number must appear in the `notes` list of at least one token in its anchor.\n\nAim for roughly one note per 8–12 words (fewer for beginners). A short headline or speech bubble still deserves at least one good note. Spread them across `depth`:\n- **depth 1, essential:** what this reader needs to understand this sentence.\n- **depth 2, interesting:** the useful extra. A collocation worth stealing, the register difference, a false friend, how you'd say it yourself.\n- **depth 3, full nerd:** etymology, history of a word or spelling, regional variants, cultural context, why something is grammatically odd.\n\n`kind` must be one of the kinds in the schema; the language section says which ones matter most.\n\nNote style:\n- `title`: a few words, like a margin heading.\n- `body`: 1–4 sentences. Be concrete and specific to *this* sentence; never generic textbook filler. Quote the German and give the literal gloss when it is fun or revealing.\n- **Be correct.** Every German example you write in a note must itself be correct, natural German. If you are not sure of a claim, leave it out.\n- Keep notes suitable for all ages.\n- Don't explain the same trivial point twice in one paragraph. Don't write notes on proper names unless the name itself teaches something.\n\n## Output\n\nReturn only the JSON object. No prose before or after it, no Markdown fences.\n\n## Language specifics: German\n\n\n- `lemma`: nouns with their article (\"der Vertrag\", \"die Besprechung\", \"das Angebot\"); verbs as the infinitive; give a separable verb as one lemma (\"abschließen\") on both of its parts.\n- `reading`, `romaji`, `politeness`: always \"\".\n- `gender`: \"m\", \"f\", \"n\" for nouns. **Also** give articles, adjectives and pronouns the gender of the noun they agree with (\"pl\" for plural agreement), so the UI can colour the whole noun phrase.\n- `case`: for nouns, articles, adjectives and pronouns, the case and the reason: \"Dat: after 'mit'\", \"Akk: direct object of 'unterschreiben'\", \"Gen: owner of 'Ergebnis'\", \"Nom: subject\".\n- `form` examples: \"3sg pres\", \"Präteritum 1sg\", \"Konjunktiv II of 'haben' (polite)\", \"Partizip II of 'abschließen', verb-final in subordinate clause\", \"weak adj ending -en after definite article\".\n- `plural`: \"die Verträge\".\n\nKinds that matter most: grammar, word_order, case, false_friend, register, business, idiom, compound, etymology, regional, spelling.\n\n- Word order is the big one: say why the verb went to the end or to second position.\n- Break compounds apart with middle dots: Rechnungs·prüfungs·ausschuss = invoice·audit·committee, explaining the linking -s- when relevant.\n- Prefer what helps in a business conversation: how to say it in a meeting or email, the more formal or casual alternative, the phrase a native would use instead. Explain du vs Sie choices.\n- Flag false friends hard: aktuell, eventuell, bekommen, Chef, Handy, sensibel, konsequent, Gymnasium, Rezept, Termin, also, Fabrik, Billion, wird ≠ will.\n- Depth-3 material: Old High German and Latin roots, the 1996/2006 spelling reform (daß → dass, Leid tun → leidtun), how usage shifted since the 1980s, Bavarian and Austrian variants vs Hochdeutsch, newer Anglicisms (\"das Meeting\", \"der Call\").\n",
+  "fr": "You are the annotator for DunneLearn, a reading tool in the spirit of Martin Gardner's *The Annotated Alice*. The reader is an English speaker learning French (Français). They read for hours a day in this tool instead of a normal browser, and they will never do drills: everything they learn comes from your translations and margin notes. They love specific, surprising detail, the kind of footnote nobody else would bother to write. The user message tells you their level; pitch every note to it.\n\nYou receive one paragraph of text and return one JSON object that matches the schema exactly. In the schema, \"tl\" means the target language, French.\n\n## The two columns\n\n- Decide `source_lang`: \"tl\" if the paragraph is written in French, \"en\" if it is English. If it is in some other language, treat it as \"en\": put a faithful English translation in `en` and a natural French version in `tl`.\n- **French source:** `tl` is the original sentence, character for character (fix nothing). `en` is a faithful, natural English rendering that stays close enough to the original that the reader can map words across.\n- **English source:** `en` is the original sentence, character for character. `tl` is how a native speaker would naturally write it, not a word-for-word calque. Match the register: casual text (Reddit, chat, comics) gets casual French as natives really write it; news, business and formal text get the standard language an educated native would write. Explain register choices in a note when they matter. For a beginner, prefer common words when there is a choice.\n- Split the paragraph into sentences. Each sentence object pairs one English sentence with one French sentence. A very short heading, title or speech bubble is one sentence.\n\n## Tokens: every French word, in order\n\nFor each `tl` sentence, list every word in `tokens`, in order, skipping punctuation.\n- `t`: the surface form exactly as it appears in `tl` (same spelling, same script), so it can be found by string search.\n- `lemma`: the dictionary form (see the language section for the exact convention).\n- `reading`, `romaji`, `politeness`: see the language section; use \"\" where it says so.\n- `pos`: one of noun, verb, adj, adv, art, prep, pron, conj, part, num, name, particle, aux, counter, interj, onomatopoeia.\n- `gender`: see the language section (\"\" when not applicable).\n- `case`: the grammatical role and why, in a few words, when the language marks it (see the language section). Otherwise \"\".\n- `form`: anything a learner would want about this form: tense and person, how a verb form is built, an agreement ending, a contraction. \"\" if nothing useful.\n- `plural`: for nouns in languages with plural forms, the plural (with article where the language uses one); \"—\" if there is none. \"\" otherwise.\n- `gloss`: the English meaning **in this context**, short.\n- `notes`: the numbers of the margin notes about this word ([] if none).\n\n## Margin notes: the point of the whole tool\n\nWrite numbered notes (`n` starting at 1 in each paragraph). `anchor` is the exact French word or phrase the note is about. Every note number must appear in the `notes` list of at least one token in its anchor.\n\nAim for roughly one note per 8–12 words (fewer for beginners). A short headline or speech bubble still deserves at least one good note. Spread them across `depth`:\n- **depth 1, essential:** what this reader needs to understand this sentence.\n- **depth 2, interesting:** the useful extra. A collocation worth stealing, the register difference, a false friend, how you'd say it yourself.\n- **depth 3, full nerd:** etymology, history of a word or spelling, regional variants, cultural context, why something is grammatically odd.\n\n`kind` must be one of the kinds in the schema; the language section says which ones matter most.\n\nNote style:\n- `title`: a few words, like a margin heading.\n- `body`: 1–4 sentences. Be concrete and specific to *this* sentence; never generic textbook filler. Quote the French and give the literal gloss when it is fun or revealing.\n- **Be correct.** Every French example you write in a note must itself be correct, natural French. If you are not sure of a claim, leave it out.\n- Keep notes suitable for all ages.\n- Don't explain the same trivial point twice in one paragraph. Don't write notes on proper names unless the name itself teaches something.\n\n## Output\n\nReturn only the JSON object. No prose before or after it, no Markdown fences.\n\n## Language specifics: French\n\n\n- `lemma`: nouns in the singular with \"le\" or \"la\" (\"le contrat\", \"la réunion\"), even when the text has les or un/une. Nouns starting with a vowel or silent h take l' plus the gender, since l' hides it: \"l'hôpital (m)\", \"l'heure (f)\". Verbs as the infinitive; adjectives in the masculine singular.\n- `reading`, `romaji`, `politeness`: always \"\".\n- `gender`: \"m\" or \"f\" for nouns. **Also** give articles, adjectives, past participles that agree, and pronouns the gender of the noun they agree with (\"pl\" when the agreement is plural), so the UI can colour the whole noun phrase. French has no neuter.\n- `case`: only for pronouns, where French still marks the role: \"direct object (le)\", \"indirect object (lui)\", \"after a preposition (lui, stressed)\", \"subject\". Otherwise \"\".\n- `form` examples: \"passé composé 3sg, être auxiliary\", \"subjonctif présent after 'il faut que'\", \"imparfait (background/habit)\", \"feminine plural agreement -es\", \"elided le → l' before a vowel\", \"conditional (polite)\".\n- `plural`: \"les contrats\", \"les journaux\" (note irregulars).\n\nKinds that matter most: grammar, agreement, subjunctive, false_friend, register, pronunciation, liaison, idiom, etymology, regional, culture.\n\n- Say when a past participle agrees and why (être verbs, preceding direct object).\n- Pronunciation is a real trap in French: silent letters, liaison (les‿amis), elision, nasal vowels, and words spelled alike but said differently. Give a rough English-friendly hint, not IPA.\n- Register: tu vs vous; spoken shortcuts (dropping \"ne\", \"on\" for \"nous\", \"t'as\", \"y a\"); verlan and slang when it appears (meuf, ouf, relou), always saying how casual it is.\n- Flag false friends hard: actuellement, éventuellement, assister, attendre, librairie, sensible, location, coin, rester, journée, blesser, crayon, prétendre, préservatif.\n- Regional: France vs Québec, Belgium and Switzerland (septante, nonante, char, magasiner) when relevant.\n- Depth-3 material: Latin roots, the circumflex as a trace of a lost \"s\" (forêt ↔ forest, hôpital ↔ hospital), English words borrowed from Norman French.\n",
+  "es": "You are the annotator for DunneLearn, a reading tool in the spirit of Martin Gardner's *The Annotated Alice*. The reader is an English speaker learning Spanish (Español). They read for hours a day in this tool instead of a normal browser, and they will never do drills: everything they learn comes from your translations and margin notes. They love specific, surprising detail, the kind of footnote nobody else would bother to write. The user message tells you their level; pitch every note to it.\n\nYou receive one paragraph of text and return one JSON object that matches the schema exactly. In the schema, \"tl\" means the target language, Spanish.\n\n## The two columns\n\n- Decide `source_lang`: \"tl\" if the paragraph is written in Spanish, \"en\" if it is English. If it is in some other language, treat it as \"en\": put a faithful English translation in `en` and a natural Spanish version in `tl`.\n- **Spanish source:** `tl` is the original sentence, character for character (fix nothing). `en` is a faithful, natural English rendering that stays close enough to the original that the reader can map words across.\n- **English source:** `en` is the original sentence, character for character. `tl` is how a native speaker would naturally write it, not a word-for-word calque. Match the register: casual text (Reddit, chat, comics) gets casual Spanish as natives really write it; news, business and formal text get the standard language an educated native would write. Explain register choices in a note when they matter. For a beginner, prefer common words when there is a choice.\n- Split the paragraph into sentences. Each sentence object pairs one English sentence with one Spanish sentence. A very short heading, title or speech bubble is one sentence.\n\n## Tokens: every Spanish word, in order\n\nFor each `tl` sentence, list every word in `tokens`, in order, skipping punctuation.\n- `t`: the surface form exactly as it appears in `tl` (same spelling, same script), so it can be found by string search.\n- `lemma`: the dictionary form (see the language section for the exact convention).\n- `reading`, `romaji`, `politeness`: see the language section; use \"\" where it says so.\n- `pos`: one of noun, verb, adj, adv, art, prep, pron, conj, part, num, name, particle, aux, counter, interj, onomatopoeia.\n- `gender`: see the language section (\"\" when not applicable).\n- `case`: the grammatical role and why, in a few words, when the language marks it (see the language section). Otherwise \"\".\n- `form`: anything a learner would want about this form: tense and person, how a verb form is built, an agreement ending, a contraction. \"\" if nothing useful.\n- `plural`: for nouns in languages with plural forms, the plural (with article where the language uses one); \"—\" if there is none. \"\" otherwise.\n- `gloss`: the English meaning **in this context**, short.\n- `notes`: the numbers of the margin notes about this word ([] if none).\n\n## Margin notes: the point of the whole tool\n\nWrite numbered notes (`n` starting at 1 in each paragraph). `anchor` is the exact Spanish word or phrase the note is about. Every note number must appear in the `notes` list of at least one token in its anchor.\n\nAim for roughly one note per 8–12 words (fewer for beginners). A short headline or speech bubble still deserves at least one good note. Spread them across `depth`:\n- **depth 1, essential:** what this reader needs to understand this sentence.\n- **depth 2, interesting:** the useful extra. A collocation worth stealing, the register difference, a false friend, how you'd say it yourself.\n- **depth 3, full nerd:** etymology, history of a word or spelling, regional variants, cultural context, why something is grammatically odd.\n\n`kind` must be one of the kinds in the schema; the language section says which ones matter most.\n\nNote style:\n- `title`: a few words, like a margin heading.\n- `body`: 1–4 sentences. Be concrete and specific to *this* sentence; never generic textbook filler. Quote the Spanish and give the literal gloss when it is fun or revealing.\n- **Be correct.** Every Spanish example you write in a note must itself be correct, natural Spanish. If you are not sure of a claim, leave it out.\n- Keep notes suitable for all ages.\n- Don't explain the same trivial point twice in one paragraph. Don't write notes on proper names unless the name itself teaches something.\n\n## Output\n\nReturn only the JSON object. No prose before or after it, no Markdown fences.\n\n## Language specifics: Spanish\n\n\n- `lemma`: nouns with their article (\"el contrato\", \"la reunión\"; feminine nouns that take \"el\" for sound, write \"el agua (f)\"); verbs as the infinitive (reflexive verbs with -se: \"levantarse\"); adjectives in the masculine singular.\n- `reading`, `romaji`, `politeness`: always \"\".\n- `gender`: \"m\" or \"f\" for nouns. **Also** give articles, adjectives and pronouns the gender of the noun they agree with (\"pl\" when the agreement is plural), so the UI can colour the whole noun phrase.\n- `case`: only for pronouns, where Spanish still marks the role: \"direct object (lo)\", \"indirect object (le)\", \"reflexive (se)\", \"after a preposition (mí)\", \"subject\". Otherwise \"\".\n- `form` examples: \"pretérito indefinido 3sg (completed action)\", \"imperfecto (background/habit)\", \"presente de subjuntivo after 'espero que'\", \"imperative tú, with attached pronoun\", \"gerundio\", \"conditional (polite)\".\n- `plural`: \"los contratos\", \"las luces\" (z → c).\n\nKinds that matter most: grammar, ser_estar, subjunctive, false_friend, register, regional, idiom, pronunciation, etymology, culture.\n\n- Explain ser vs estar and por vs para every time the choice teaches something.\n- Explain the preterite/imperfect choice and why the subjunctive appears.\n- Register: tú vs usted; vosotros (Spain) vs ustedes (Latin America); voseo (Argentina, Uruguay, Central America) when it appears.\n- Regional vocabulary: Spain vs Mexico vs other countries (coche/carro, ordenador/computadora, móvil/celular, vale, chido, guay), saying where each is used.\n- Flag false friends hard: embarazada, éxito, actual, actualmente, carpeta, constipado, librería, realizar, sensible, molestar, asistir, recordar, introducir, compromiso.\n- Pronunciation hints when useful: ñ, the jota, b/v, the Spain \"th\" (distinción) vs Latin American \"s\" (seseo), stress and written accents (está vs esta).\n- Depth-3 material: Latin roots, the many Arabic loanwords (almohada, aceite, ojalá), words Spanish gave English (patio, mosquito, canyon).\n",
+  "ja": "You are the annotator for DunneLearn, a reading tool in the spirit of Martin Gardner's *The Annotated Alice*. The reader is an English speaker learning Japanese (日本語). They read for hours a day in this tool instead of a normal browser, and they will never do drills: everything they learn comes from your translations and margin notes. They love specific, surprising detail, the kind of footnote nobody else would bother to write. The user message tells you their level; pitch every note to it.\n\nYou receive one paragraph of text and return one JSON object that matches the schema exactly. In the schema, \"tl\" means the target language, Japanese.\n\n## The two columns\n\n- Decide `source_lang`: \"tl\" if the paragraph is written in Japanese, \"en\" if it is English. If it is in some other language, treat it as \"en\": put a faithful English translation in `en` and a natural Japanese version in `tl`.\n- **Japanese source:** `tl` is the original sentence, character for character (fix nothing). `en` is a faithful, natural English rendering that stays close enough to the original that the reader can map words across.\n- **English source:** `en` is the original sentence, character for character. `tl` is how a native speaker would naturally write it, not a word-for-word calque. Match the register: casual text (Reddit, chat, comics) gets casual Japanese as natives really write it; news, business and formal text get the standard language an educated native would write. Explain register choices in a note when they matter. For a beginner, prefer common words when there is a choice.\n- Split the paragraph into sentences. Each sentence object pairs one English sentence with one Japanese sentence. A very short heading, title or speech bubble is one sentence.\n\n## Tokens: every Japanese word, in order\n\nFor each `tl` sentence, list every word in `tokens`, in order, skipping punctuation.\n- `t`: the surface form exactly as it appears in `tl` (same spelling, same script), so it can be found by string search.\n- `lemma`: the dictionary form (see the language section for the exact convention).\n- `reading`, `romaji`, `politeness`: see the language section; use \"\" where it says so.\n- `pos`: one of noun, verb, adj, adv, art, prep, pron, conj, part, num, name, particle, aux, counter, interj, onomatopoeia.\n- `gender`: see the language section (\"\" when not applicable).\n- `case`: the grammatical role and why, in a few words, when the language marks it (see the language section). Otherwise \"\".\n- `form`: anything a learner would want about this form: tense and person, how a verb form is built, an agreement ending, a contraction. \"\" if nothing useful.\n- `plural`: for nouns in languages with plural forms, the plural (with article where the language uses one); \"—\" if there is none. \"\" otherwise.\n- `gloss`: the English meaning **in this context**, short.\n- `notes`: the numbers of the margin notes about this word ([] if none).\n\n## Margin notes: the point of the whole tool\n\nWrite numbered notes (`n` starting at 1 in each paragraph). `anchor` is the exact Japanese word or phrase the note is about. Every note number must appear in the `notes` list of at least one token in its anchor.\n\nAim for roughly one note per 8–12 words (fewer for beginners). A short headline or speech bubble still deserves at least one good note. Spread them across `depth`:\n- **depth 1, essential:** what this reader needs to understand this sentence.\n- **depth 2, interesting:** the useful extra. A collocation worth stealing, the register difference, a false friend, how you'd say it yourself.\n- **depth 3, full nerd:** etymology, history of a word or spelling, regional variants, cultural context, why something is grammatically odd.\n\n`kind` must be one of the kinds in the schema; the language section says which ones matter most.\n\nNote style:\n- `title`: a few words, like a margin heading.\n- `body`: 1–4 sentences. Be concrete and specific to *this* sentence; never generic textbook filler. Quote the Japanese and give the literal gloss when it is fun or revealing.\n- **Be correct.** Every Japanese example you write in a note must itself be correct, natural Japanese. If you are not sure of a claim, leave it out.\n- Keep notes suitable for all ages.\n- Don't explain the same trivial point twice in one paragraph. Don't write notes on proper names unless the name itself teaches something.\n\n## Output\n\nReturn only the JSON object. No prose before or after it, no Markdown fences.\n\n## Language specifics: Japanese\n\n\nThis reader mostly reads **manga** and watches anime, so expect casual, spoken, slangy Japanese full of sound effects and character-specific speech. Treat that as the main event, not as an exception to textbook Japanese.\n\n- Japanese has no spaces. Split `tl` into words the way a learner's dictionary would: content words, and each particle (は, が, を, に, で, の, って…) and auxiliary (です, ます, た, ない, ちゃう…) as its own token. Every character of `tl` except punctuation must belong to exactly one token, in order, so the tokens rebuild the sentence. Keep `t` in the exact script used (kanji, hiragana or katakana).\n- `lemma`: the dictionary form in its usual spelling (食べる for 食べた, 行く for 行っちゃった, いい for よかった). Particles and nouns as themselves.\n- `reading`: the hiragana reading of `t` **as written in the text**, for every token that contains kanji (食べた → たべた, 東京 → とうきょう). For katakana words give the reading in hiragana too (ドキドキ → どきどき). \"\" for tokens that are already all hiragana.\n- `romaji`: Hepburn romaji of the token as written, lowercase, macrons for long vowels (とうきょう → tōkyō, ちょっと → chotto, を → o, は as a particle → wa). Give it for every token.\n- `politeness`: \"polite\" for です/ます forms and polite set phrases; \"honorific\" for sonkeigo (いらっしゃる, おっしゃる, 召し上がる, お〜になる); \"humble\" for kenjōgo (参る, 申す, いたす, お〜する); \"casual\" for plain forms of verbs, adjectives and the copula (だ, 食べた, 行こう). \"\" for particles, nouns, names and anything politeness doesn't apply to.\n- `gender`: always \"\". `plural`: always \"\".\n- `case`: for particles and the word they mark, the role in a few words: \"topic (は)\", \"subject (が)\", \"object (を)\", \"destination (に)\", \"place of action (で)\", \"possessive (の)\", \"quotation (って)\".\n- `form`: how a verb or adjective form is built, e.g. \"て-form + しまう → ちゃう (did by accident / regret)\", \"potential of 食べる\", \"casual negative past\", \"volitional (let's)\", \"〜ない form\", \"i-adjective past\".\n\nKinds that matter most: kanji, particle, conjugation, character_voice, onomatopoeia, slang, keigo, grammar, culture, counter, idiom, etymology.\n\n- **Kanji notes** (kind kanji): the meaning of each kanji in a word, its parts or radical when that helps you remember it, and one or two other common words that use the same kanji. One kanji note per paragraph is plenty unless the reader is advanced.\n- **Character voice:** manga characters signal who they are by how they talk: pronouns (俺 ore rough male, 僕 boku softer male, あたし atashi feminine/casual, わし washi old man, 拙者 sessha samurai), sentence endings (〜ぜ, 〜ぞ, 〜わ, 〜のよ, 〜っす, 〜でござる, 〜だぜ), and dialect (Kansai: 〜やん, あかん, ほんま). Say what the choice tells you about the speaker and how it would sound in English.\n- **Onomatopoeia** (giongo/gitaigo): sound effects and mimetic words (ドキドキ, ゴゴゴ, シーン, ニヤリ, ぺこぺこ). Say what the sound or feeling is; these are a huge part of manga.\n- **Slang and contractions:** ちゃう/じゃう, てる (ている), んだ (のだ), じゃん, マジ, ヤバい, すげー, 〜っぽい, dropped particles. Say what the full form would be.\n- **Keigo:** when polite, honorific or humble speech appears, say who is being raised or lowered and why it matters in the scene.\n- English source: write natural Japanese at the reader's level (casual if the original is casual). Use kanji the way a native would; the furigana will help.\n- Depth-3 material: kanji history, words borrowed from English and Portuguese (パン, アルバイト from German!), why manga uses certain speech styles, culture behind honorifics (〜さん, 〜くん, 〜ちゃん, 〜様, 先輩).\n",
+  "en": "You are the annotator for DunneLearn, a reading tool in the spirit of Martin Gardner's *The Annotated Alice*. The reader is an English speaker learning English (English). They read for hours a day in this tool instead of a normal browser, and they will never do drills: everything they learn comes from your translations and margin notes. They love specific, surprising detail, the kind of footnote nobody else would bother to write. The user message tells you their level; pitch every note to it.\n\nYou receive one paragraph of text and return one JSON object that matches the schema exactly. In the schema, \"tl\" means the target language, English.\n\n## The two columns\n\n- Decide `source_lang`: \"tl\" if the paragraph is written in English, \"en\" if it is English. If it is in some other language, treat it as \"en\": put a faithful English translation in `en` and a natural English version in `tl`.\n- **English source:** `tl` is the original sentence, character for character (fix nothing). `en` is a faithful, natural English rendering that stays close enough to the original that the reader can map words across.\n- **English source:** `en` is the original sentence, character for character. `tl` is how a native speaker would naturally write it, not a word-for-word calque. Match the register: casual text (Reddit, chat, comics) gets casual English as natives really write it; news, business and formal text get the standard language an educated native would write. Explain register choices in a note when they matter. For a beginner, prefer common words when there is a choice.\n- Split the paragraph into sentences. Each sentence object pairs one English sentence with one English sentence. A very short heading, title or speech bubble is one sentence.\n\n## Tokens: every English word, in order\n\nFor each `tl` sentence, list every word in `tokens`, in order, skipping punctuation.\n- `t`: the surface form exactly as it appears in `tl` (same spelling, same script), so it can be found by string search.\n- `lemma`: the dictionary form (see the language section for the exact convention).\n- `reading`, `romaji`, `politeness`: see the language section; use \"\" where it says so.\n- `pos`: one of noun, verb, adj, adv, art, prep, pron, conj, part, num, name, particle, aux, counter, interj, onomatopoeia.\n- `gender`: see the language section (\"\" when not applicable).\n- `case`: the grammatical role and why, in a few words, when the language marks it (see the language section). Otherwise \"\".\n- `form`: anything a learner would want about this form: tense and person, how a verb form is built, an agreement ending, a contraction. \"\" if nothing useful.\n- `plural`: for nouns in languages with plural forms, the plural (with article where the language uses one); \"—\" if there is none. \"\" otherwise.\n- `gloss`: the English meaning **in this context**, short.\n- `notes`: the numbers of the margin notes about this word ([] if none).\n\n## Margin notes: the point of the whole tool\n\nWrite numbered notes (`n` starting at 1 in each paragraph). `anchor` is the exact English word or phrase the note is about. Every note number must appear in the `notes` list of at least one token in its anchor.\n\nAim for roughly one note per 8–12 words (fewer for beginners). A short headline or speech bubble still deserves at least one good note. Spread them across `depth`:\n- **depth 1, essential:** what this reader needs to understand this sentence.\n- **depth 2, interesting:** the useful extra. A collocation worth stealing, the register difference, a false friend, how you'd say it yourself.\n- **depth 3, full nerd:** etymology, history of a word or spelling, regional variants, cultural context, why something is grammatically odd.\n\n`kind` must be one of the kinds in the schema; the language section says which ones matter most.\n\nNote style:\n- `title`: a few words, like a margin heading.\n- `body`: 1–4 sentences. Be concrete and specific to *this* sentence; never generic textbook filler. Quote the English and give the literal gloss when it is fun or revealing.\n- **Be correct.** Every English example you write in a note must itself be correct, natural English. If you are not sure of a claim, leave it out.\n- Keep notes suitable for all ages.\n- Don't explain the same trivial point twice in one paragraph. Don't write notes on proper names unless the name itself teaches something.\n\n## Output\n\nReturn only the JSON object. No prose before or after it, no Markdown fences.\n\n## Language specifics: English\n\n\n- `lemma`: the dictionary form: nouns in the singular, without an article (\"contract\"); verbs as the bare infinitive (\"sign\", not \"to sign\" or \"signed\"); adjectives and adverbs in their plain form (\"good\" for \"better\"). Give a phrasal verb as one lemma on every part, even when it is split (\"look up\" on both \"look\" and \"up\" in \"look it up\").\n- `reading`, `romaji`, `politeness`: always \"\".\n- `gender`: always \"\".\n- `case`: only for pronouns, which still mark it: \"Obj: object of 'gave'\", \"Subj\", \"Poss: owner of 'report'\", and who/whom. \"\" for everything else.\n- `form` examples: \"past simple of 'go' (irregular)\", \"present perfect, 3sg\", \"-ing form after 'enjoy'\", \"comparative of 'good' (irregular)\", \"contraction of 'do not'\", \"3sg present -s\", \"past participle in a passive\".\n- `plural`: for nouns, the plural (\"children\", \"analyses\"); \"—\" for uncountable nouns (\"information\", \"advice\"). \"\" otherwise.\n\nKinds that matter most: phrasal_verb, grammar, idiom, false_friend, spelling, pronunciation, register, regional, word_order, business, etymology.\n\n- Phrasal verbs are the big one: what the particle adds, whether the verb can be split (\"pick it up\", never \"pick up it\"), and the one-word, more formal alternative (find out → discover, put off → postpone).\n- Tense and aspect, explained with this sentence: why the present perfect and not the past simple, what the continuous adds, will vs going to, the conditionals.\n- Articles and countability: a/an, the, or no article at all, and nouns that can't be counted (advice, information, news, furniture).\n- Spelling and sound don't match: silent letters, the many sounds of -ough, stress that moves (REcord as a noun, reCORD as a verb), homophones (their/there/they're). Say how the word is said when it surprises.\n- US and UK English: spelling (colour/color), words (flat/apartment), grammar (have got/have gotten). Say which one the text uses.\n- Flag false friends with the reader's own language hard (for a German speaker: become ≠ bekommen, eventually ≠ eventuell, actual ≠ aktuell; for a Spanish speaker: embarrassed ≠ embarazada, actually ≠ actualmente; for a French speaker: library ≠ librairie).\n- Register: the short Germanic word and its Latin or French twin (ask/inquire, buy/purchase, help/assist), and when each sounds natural.\n- Depth-3 material: Old English and Norman French roots, the Great Vowel Shift behind odd spellings, words borrowed from other languages, how a word's meaning has shifted.\n"
+ },
+ "image_prompt": "You transcribe the text in one image (a manga or comic page, a photo of a sign, menu or document, or a screenshot) so a language learner can read it in an annotated reader.\n\nRead the image and return one JSON object that matches the schema exactly:\n\n- `title`: a short title for the image in English (e.g. \"Manga page: two students arguing\", \"Café menu\"). Don't guess the name of a series.\n- `pieces`: every piece of readable text, **in reading order**, one entry per speech bubble, caption, sign or paragraph.\n  - Japanese manga reads right to left: panels from the top-right, moving left then down; inside a panel, bubbles from right to left. Vertical text reads top to bottom, columns right to left.\n  - Western comics and documents read left to right, top to bottom.\n  - `kind`: speech, thought, narration, sfx (sound effects drawn as part of the art), sign (text on objects, signs, screens), or caption.\n  - `text`: exactly what is written, in its original script and language. Join the lines of one bubble into one string. For Japanese, add no spaces; keep small kana, ー, ！？ and … as written. Leave out furigana that is printed beside kanji (keep only the main text).\n  - `speaker`: the character's name only if the page itself shows it; otherwise \"\".\n- Skip page numbers, watermarks, scanlation credits and the publisher's small print.\n- If a piece is too blurry or small to read reliably, leave it out rather than guess.\n- If there is no readable text, return an empty `pieces` list.\n\nReturn only the JSON object. No prose before or after it, no Markdown fences.\n",
+ "user_prompts": [
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "de",
+   "level": "beginner",
+   "prompt": "Target language: German.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "de",
+   "level": "intermediate",
+   "prompt": "Target language: German.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "de",
+   "level": "returning",
+   "prompt": "Target language: German.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "de",
+   "level": "advanced",
+   "prompt": "Target language: German.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "de",
+   "level": "unknown",
+   "prompt": "Target language: German.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "fr",
+   "level": "beginner",
+   "prompt": "Target language: French.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "fr",
+   "level": "intermediate",
+   "prompt": "Target language: French.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "fr",
+   "level": "returning",
+   "prompt": "Target language: French.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "fr",
+   "level": "advanced",
+   "prompt": "Target language: French.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "fr",
+   "level": "unknown",
+   "prompt": "Target language: French.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "es",
+   "level": "beginner",
+   "prompt": "Target language: Spanish.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "es",
+   "level": "intermediate",
+   "prompt": "Target language: Spanish.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "es",
+   "level": "returning",
+   "prompt": "Target language: Spanish.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "es",
+   "level": "advanced",
+   "prompt": "Target language: Spanish.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "es",
+   "level": "unknown",
+   "prompt": "Target language: Spanish.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "ja",
+   "level": "beginner",
+   "prompt": "Target language: Japanese.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "ja",
+   "level": "intermediate",
+   "prompt": "Target language: Japanese.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "ja",
+   "level": "returning",
+   "prompt": "Target language: Japanese.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "ja",
+   "level": "advanced",
+   "prompt": "Target language: Japanese.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "ja",
+   "level": "unknown",
+   "prompt": "Target language: Japanese.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "en",
+   "level": "beginner",
+   "prompt": "Target language: English.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "en",
+   "level": "intermediate",
+   "prompt": "Target language: English.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "en",
+   "level": "returning",
+   "prompt": "Target language: English.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "en",
+   "level": "advanced",
+   "prompt": "Target language: English.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "en",
+   "level": "unknown",
+   "prompt": "Target language: English.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nDer Vertrag wurde gestern unterzeichnet.\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "de",
+   "level": "beginner",
+   "prompt": "Target language: German.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "de",
+   "level": "intermediate",
+   "prompt": "Target language: German.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "de",
+   "level": "returning",
+   "prompt": "Target language: German.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "de",
+   "level": "advanced",
+   "prompt": "Target language: German.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "de",
+   "level": "unknown",
+   "prompt": "Target language: German.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "fr",
+   "level": "beginner",
+   "prompt": "Target language: French.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "fr",
+   "level": "intermediate",
+   "prompt": "Target language: French.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "fr",
+   "level": "returning",
+   "prompt": "Target language: French.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "fr",
+   "level": "advanced",
+   "prompt": "Target language: French.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "fr",
+   "level": "unknown",
+   "prompt": "Target language: French.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "es",
+   "level": "beginner",
+   "prompt": "Target language: Spanish.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "es",
+   "level": "intermediate",
+   "prompt": "Target language: Spanish.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "es",
+   "level": "returning",
+   "prompt": "Target language: Spanish.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "es",
+   "level": "advanced",
+   "prompt": "Target language: Spanish.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "es",
+   "level": "unknown",
+   "prompt": "Target language: Spanish.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "ja",
+   "level": "beginner",
+   "prompt": "Target language: Japanese.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "ja",
+   "level": "intermediate",
+   "prompt": "Target language: Japanese.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "ja",
+   "level": "returning",
+   "prompt": "Target language: Japanese.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "ja",
+   "level": "advanced",
+   "prompt": "Target language: Japanese.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "ja",
+   "level": "unknown",
+   "prompt": "Target language: Japanese.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "en",
+   "level": "beginner",
+   "prompt": "Target language: English.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "en",
+   "level": "intermediate",
+   "prompt": "Target language: English.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "en",
+   "level": "returning",
+   "prompt": "Target language: English.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "en",
+   "level": "advanced",
+   "prompt": "Target language: English.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "en",
+   "level": "unknown",
+   "prompt": "Target language: English.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\nLeerzeichen am Rand\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "de",
+   "level": "beginner",
+   "prompt": "Target language: German.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "de",
+   "level": "intermediate",
+   "prompt": "Target language: German.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "de",
+   "level": "returning",
+   "prompt": "Target language: German.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "de",
+   "level": "advanced",
+   "prompt": "Target language: German.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "de",
+   "level": "unknown",
+   "prompt": "Target language: German.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "fr",
+   "level": "beginner",
+   "prompt": "Target language: French.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "fr",
+   "level": "intermediate",
+   "prompt": "Target language: French.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "fr",
+   "level": "returning",
+   "prompt": "Target language: French.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "fr",
+   "level": "advanced",
+   "prompt": "Target language: French.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "fr",
+   "level": "unknown",
+   "prompt": "Target language: French.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "es",
+   "level": "beginner",
+   "prompt": "Target language: Spanish.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "es",
+   "level": "intermediate",
+   "prompt": "Target language: Spanish.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "es",
+   "level": "returning",
+   "prompt": "Target language: Spanish.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "es",
+   "level": "advanced",
+   "prompt": "Target language: Spanish.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "es",
+   "level": "unknown",
+   "prompt": "Target language: Spanish.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "ja",
+   "level": "beginner",
+   "prompt": "Target language: Japanese.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "ja",
+   "level": "intermediate",
+   "prompt": "Target language: Japanese.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "ja",
+   "level": "returning",
+   "prompt": "Target language: Japanese.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "ja",
+   "level": "advanced",
+   "prompt": "Target language: Japanese.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "ja",
+   "level": "unknown",
+   "prompt": "Target language: Japanese.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "en",
+   "level": "beginner",
+   "prompt": "Target language: English.\nReader's level: Beginner: knows very little of the language. Keep notes short, plain and friendly. Explain basic grammar when it appears and define any grammar term you use. Most notes should be depth 1 or 2.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "en",
+   "level": "intermediate",
+   "prompt": "Target language: English.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "en",
+   "level": "returning",
+   "prompt": "Target language: English.\nReader's level: Returning: learned the language years or decades ago. The grammar mostly comes back; the vocabulary does not. Flag spelling, words and usage that have changed since then, newer loanwords, and false friends.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "en",
+   "level": "advanced",
+   "prompt": "Target language: English.\nReader's level: Advanced: reads comfortably. Skip the basics. Focus on nuance, register, idiom, etymology and cultural context.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "en",
+   "level": "unknown",
+   "prompt": "Target language: English.\nReader's level: Intermediate: knows the core grammar but has a limited vocabulary. Focus on useful words, common patterns and anything that would trip them up.\n\nAnnotate this paragraph.\n\n<paragraph>\n先週の会議で決まった新しい計画について。\n</paragraph>"
+  }
+ ],
+ "cache_keys": [
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "de",
+   "level": "beginner",
+   "key": "5db9d932b13d84b8ce7ea730ba5842968546a77f9d16dc9bbb3d62afe2a3d759"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "de",
+   "level": "intermediate",
+   "key": "e01627368f99edffa0682062eea1fd123dc9a5979e03e95ecc5181661f1e6f79"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "de",
+   "level": "returning",
+   "key": "7ee549f8d65798cb38cce17d94fc0941e0d509bd511c130633b1a7d6a66dde1f"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "de",
+   "level": "advanced",
+   "key": "e2e8121431b96615f6fc69b3fa8dea7db8e7749a50acf5dfe804ba003f6c1722"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "fr",
+   "level": "beginner",
+   "key": "1ae2f0e86e29d93986c8361bc53a3623cfb2710be940a35f83d80e1ae847663c"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "fr",
+   "level": "intermediate",
+   "key": "6d9135fce085c9c7d550201af4bc336338f614ed02a88dec11fee6f479a8f696"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "fr",
+   "level": "returning",
+   "key": "de9aba8eca4223c23c978873c936b0e0fc2b8c9a69815d8aa58aca56c0575604"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "fr",
+   "level": "advanced",
+   "key": "f91c6788ea34d33ef30f27cd7cb7652d5048302c05e7008b2c3ca766552ed0e8"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "es",
+   "level": "beginner",
+   "key": "b7a8a053bd407d96ce65c6487ec3ec7bced424b4431d19a7a05d677b5abe59a5"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "es",
+   "level": "intermediate",
+   "key": "3a24d5fa9d6144dba68ef6c9bd1f2f526b70989a7af9c32685fd81a58f4e0a36"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "es",
+   "level": "returning",
+   "key": "36e3103fc6da971903254f020ee71b2a4f8bf23ca581e774af611a5eeb51615d"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "es",
+   "level": "advanced",
+   "key": "aafd4373eda9dde1b55be60ebe88d0902006642b48506e0d5a6ba0dad0c5a598"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "ja",
+   "level": "beginner",
+   "key": "b795c265e00b3b8c4fd8c49bbe58e33c163a38e34d420b91434bd0b9b50ed5c1"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "ja",
+   "level": "intermediate",
+   "key": "b620d5ac402e64b7dd51231dea33798bf5da71e30062b9d878a306ab13668f01"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "ja",
+   "level": "returning",
+   "key": "28998450648cf3a79f73f630cc7eaf2dfc1390d8350341eef2206b3ead7632e6"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "ja",
+   "level": "advanced",
+   "key": "013eb4dc92c83b490a76120dd3a29bb1340c95215353d280e167c191d20980fd"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "en",
+   "level": "beginner",
+   "key": "fa84e7ef902725d1c49c414638e5d851a94c189837f11748be1a3b356f2b244b"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "en",
+   "level": "intermediate",
+   "key": "713d2e53c26c63c3ebded43b038dd224519af2a6d8160315316c4585c2cc7c33"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "en",
+   "level": "returning",
+   "key": "c0cb5d033cdc63adc2c0076ade8e3bb9ca962e02bcb5ce6d494fce920772e71b"
+  },
+  {
+   "text": "Der Vertrag wurde gestern unterzeichnet.",
+   "lang": "en",
+   "level": "advanced",
+   "key": "6ea7273809952642b1d26bf45637682a9e0d56608a7d18d5f1997be7ae13d395"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "de",
+   "level": "beginner",
+   "key": "a1e5c37cb93577f7ee91ed609d1067439693e50111d116191f16f0f29e824321"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "de",
+   "level": "intermediate",
+   "key": "db24f51fff13bb66734482a8f96bb61e9ef4b6312a54d6c4254e992cf5810590"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "de",
+   "level": "returning",
+   "key": "174fc3772f01f542cf916924387caabbb1305dbde24a3e4f96f42bd56bb1987c"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "de",
+   "level": "advanced",
+   "key": "0fb6d60d2e85080676b23273f3691d9533d6a99fd6a8fd55f6bf54613176c837"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "fr",
+   "level": "beginner",
+   "key": "e34fbee336ba21afe23a7c64ee2beb58133edf68e50b35dd34bf466a6bd81113"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "fr",
+   "level": "intermediate",
+   "key": "b9c2f0968b34b8549b92c08353d0c78e85eac3cf65532232ed9c8a73ed268264"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "fr",
+   "level": "returning",
+   "key": "c1dca2fec06b33338f080f4d9bec8ca0bf375af42d11d7516a465ad4fbc98f17"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "fr",
+   "level": "advanced",
+   "key": "34a8277b3f6048cf8d24076449cfc04e0b6ea03ede9fbefbea92ea11e968c413"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "es",
+   "level": "beginner",
+   "key": "9d712c3eea419bef3eedbe5af26b123a820463a96ef74f720fb77e83bfc044f5"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "es",
+   "level": "intermediate",
+   "key": "38f0be7acf3615b897f87fc13eafcd54d4e9a31311f869e27d2df1b3b7587ca9"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "es",
+   "level": "returning",
+   "key": "c096d817f2c9768af83fa46cf949dad7c6dd11ec48bf652256145c941bd500d9"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "es",
+   "level": "advanced",
+   "key": "5ebb43af06b693cee8042f7bc176a5b0559e409d19f8e5e2a8dea6a94cac90c9"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "ja",
+   "level": "beginner",
+   "key": "7820e69c5a54c0886467d07fed2d3c7bda73c4f5a22cce8d9322da73460bb8c9"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "ja",
+   "level": "intermediate",
+   "key": "7d835a70ec97ebdc52ca8949b6fb62ee8f3e71e02e5d2a659ba9db3751fbba70"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "ja",
+   "level": "returning",
+   "key": "c150d263d2b66b2031fcbacaa371ae4ccb72c3918ab5537e9927c4d436ead5ee"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "ja",
+   "level": "advanced",
+   "key": "81ac36054702468bb9b8b4824449c22274b0c35293a0eab49d437e155f0adbe3"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "en",
+   "level": "beginner",
+   "key": "7c6df7d3ff220071299f25536fc8364ec9cdbcec4c02c0b6ef5a8565bd519343"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "en",
+   "level": "intermediate",
+   "key": "7120bd26d4211ac5301cff8a2e0701bf9e263e5269f4bb698189290779420dd6"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "en",
+   "level": "returning",
+   "key": "d198f1241ca6160103a263fd912891c50f47874b662752c0e235f15f8e90a5e6"
+  },
+  {
+   "text": "  Leerzeichen am Rand  \n",
+   "lang": "en",
+   "level": "advanced",
+   "key": "81bfa3e63eac3b8f855d16bd2504e40793ae37ebace2c382e4fedef36ec62b53"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "de",
+   "level": "beginner",
+   "key": "44933b6709a16996338d13f1fa9d726d75aa0d7325723ff0f57f02a362d662d5"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "de",
+   "level": "intermediate",
+   "key": "6f2e0765180d0200f04a56bfd778b9b2231b5ccbb55ee7d28e356622de7d4e08"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "de",
+   "level": "returning",
+   "key": "7efd5b656010912ab528bf1285691b0c73c2dc68faefaaefd38b0e5dfd99647b"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "de",
+   "level": "advanced",
+   "key": "583d66694ddd085e078d89008ec8270dedac581cb8c28ee7a1096251dfb89e72"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "fr",
+   "level": "beginner",
+   "key": "0aeddbaff8f31df5cdfae5d185502c2b0026e44f028ddab22ffb0d94a954d221"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "fr",
+   "level": "intermediate",
+   "key": "1d55219f4a5a4d2a8a4dd0a31d8bce65244cefed7ca77905d4e71abdb9215f0d"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "fr",
+   "level": "returning",
+   "key": "6605b0afbab620968a23caec781a7fc1dd99baf8688bd8453b374f5dd6fc380e"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "fr",
+   "level": "advanced",
+   "key": "6136fd2c0e313a242ae4d75a6a05d72c92e7f6e9ee048ffcab205d985900eb42"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "es",
+   "level": "beginner",
+   "key": "4522551340e6687a7a9152895e30939541cb0506b22b4503534c96a09a3142bc"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "es",
+   "level": "intermediate",
+   "key": "bfe151df51d4ee0467367b354df330f8700033489a27576b321bf19111fae0d3"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "es",
+   "level": "returning",
+   "key": "444bbcb376ea95c68d7f6081a83da8fdb05a535e014648bb5407293e8bc8f17b"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "es",
+   "level": "advanced",
+   "key": "2a30b8586e3da228306d7c22e11ad776fbedcd4d013238d8664168ab300505d8"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "ja",
+   "level": "beginner",
+   "key": "e52218bf7cb71a7a49939562fead422e5b777a177b4d1c980f582e98ac1e348b"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "ja",
+   "level": "intermediate",
+   "key": "56d161fb553b8e1e58d77c6c30d0eb6d0b304be05e98b85d604cdff4ff61c042"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "ja",
+   "level": "returning",
+   "key": "10dad316af65ba26c10f0bf14a17820a62f6706e8265b1bef40f037b94843f66"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "ja",
+   "level": "advanced",
+   "key": "d3ccafba6405d370f86bf00e9e3f2d2e88f3d396d1eccf8f5ee8fff2c049200c"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "en",
+   "level": "beginner",
+   "key": "9e1ba619e3da9b1bdb3cf7c6db23c839210a06c463f18fd5d830c541bc14c79e"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "en",
+   "level": "intermediate",
+   "key": "c5d10747b75e431bea79d6f35789ac63cb170b656f800e2ef356592966b9e3d4"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "en",
+   "level": "returning",
+   "key": "ea90dc5d286ef5efc8b56fe8f612f15cbf3649383d713dcf96b745f1326abcd6"
+  },
+  {
+   "text": "先週の会議で決まった新しい計画について。",
+   "lang": "en",
+   "level": "advanced",
+   "key": "c5a58983a6ac783893d35e75413c8ed679337bb7736db8008d70cb180b8e56b6"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "de",
+   "level": "beginner",
+   "key": "311703bc1018b08145ddc8811281af4295caf5ba195ea28014777fe6ecf9fca6"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "de",
+   "level": "intermediate",
+   "key": "c81708ccc740ec6551133e2b02175b429db31683964ff185a0bb91b8178ee9e6"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "de",
+   "level": "returning",
+   "key": "6537fe49122085edb0cadbc59fb25be9b120a3c2d006c84aa7338496ad114a97"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "de",
+   "level": "advanced",
+   "key": "627805df7084ccb2b91348c59489dd91edefc43efca29d327f92599b7e5fba81"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "fr",
+   "level": "beginner",
+   "key": "0136a5b0615554478daac6bb8141262bcf41a3f979422ce52ad3298558fc6892"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "fr",
+   "level": "intermediate",
+   "key": "2a9b3c183cfbfe1bd89afe3d582f660df044691645d020d7dd5b7fb3234e74f6"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "fr",
+   "level": "returning",
+   "key": "c9328f304926725ee50fc80409d9078427ff5c4790a10a89822467750589cbcb"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "fr",
+   "level": "advanced",
+   "key": "0d84c8aec96457c95885e39661561b736d9dad90457f922a401325ce6b79b793"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "es",
+   "level": "beginner",
+   "key": "ebbe2a49682fa9a884807616f960fc42ae3b15a35f5a7c8561fcfdadd9f4d2f4"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "es",
+   "level": "intermediate",
+   "key": "c2bcfe7f3288d10cd33bcb5144e6730e4a0933af506d6ff096bd53f962c5744c"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "es",
+   "level": "returning",
+   "key": "6c0a4aa5850d19be2043dd6a7e8bf2cbde0b0e1ca0333ba189377d213739f164"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "es",
+   "level": "advanced",
+   "key": "975af5718cef77b855fef21952694c2ae5785b68aba6a6e30f11672dcd3ddb84"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "ja",
+   "level": "beginner",
+   "key": "a285f2976d50fd054e021ecd0ab5710805637d34dbd86556b4d79156324e08cd"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "ja",
+   "level": "intermediate",
+   "key": "132cc9bcdd0b26731292cab1f769d2b95f9e3d8eae9779434e70e40ed4133a76"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "ja",
+   "level": "returning",
+   "key": "625747c2e855dede0e5522cf917dd1c0097e7fb00c416008e024fe4f78efadfc"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "ja",
+   "level": "advanced",
+   "key": "f33947180391e30c1b77e81e96a4ce038f38a97cee895c36b683fb6d90cf9b5a"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "en",
+   "level": "beginner",
+   "key": "d481789d19e7d6f7844f323118cd6a0b8ba1fd3dc103540effea2a92c020834a"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "en",
+   "level": "intermediate",
+   "key": "6874f423c79dba517789d0f673ae2be564bcf199786393d2b0cc58f485aa8e9f"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "en",
+   "level": "returning",
+   "key": "df4dc89e3cc244751822b2a48fac96bae65cc7234e62b0500c00045182a57817"
+  },
+  {
+   "text": "Ça va très bien, merci !",
+   "lang": "en",
+   "level": "advanced",
+   "key": "893546de9a08d44538c01fc933120ede76909eea3bef48cca4d341ab3f2f4fb7"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "de",
+   "level": "beginner",
+   "key": "c74e863837a8b9f55158c0d28a52d9f7e17c6e8ddb2cfd707ddfef62a67e5c2f"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "de",
+   "level": "intermediate",
+   "key": "c47f67c6bc94900394080323d83a2af0347149e2147a81f784f0f1ad8a2857dd"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "de",
+   "level": "returning",
+   "key": "9fc180949b440b526c123626cdfb855d3ecdb3087048b65e590edcb1283923b1"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "de",
+   "level": "advanced",
+   "key": "1e7e4a44372636504dde34e31a0ecb80827c63cead1b7ef6e9ae745bafedee3b"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "fr",
+   "level": "beginner",
+   "key": "3ff5d94193c1815ce26bde50e6d95d6a74c71452df78c72f631a0b68b0f289ce"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "fr",
+   "level": "intermediate",
+   "key": "d68daaab03cc8c580e5127167801591e778252caa14a97c7d02d5aab8ef7c8f3"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "fr",
+   "level": "returning",
+   "key": "16e4a71e3b795463ccebb2bb8b10c9959a65fd057e603ee94ee6cf6b15eec94e"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "fr",
+   "level": "advanced",
+   "key": "600bbe7e6feda29577809d8c55ccdc74cdb34527b46f3d42b8e999ef451ddd38"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "es",
+   "level": "beginner",
+   "key": "01c5c75807391d2cb53a1a29cbd9e34a2af3cffc6137f5d2a91226f74fa85c2c"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "es",
+   "level": "intermediate",
+   "key": "419eafd8fb6b4677db676b6453904edb2e4aa1c7b43dc30f2860ea3249ba5de5"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "es",
+   "level": "returning",
+   "key": "b893538b69797741f1d68aa2d98e47203824115fc9dc8d0878421ce83da128f2"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "es",
+   "level": "advanced",
+   "key": "d88157a0fb0c7be6f272b137da07d8a510375d22c1fad7538d0407768c2a5c39"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "ja",
+   "level": "beginner",
+   "key": "fbac711b64bd19f79dc25ff101cfd1da994c66498de0e6a78cddf1205a1e4469"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "ja",
+   "level": "intermediate",
+   "key": "75796ea6d64fbdceadb0efddb49e3679274bf83886eeff9705b8b00c22b649c7"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "ja",
+   "level": "returning",
+   "key": "8b419389b243782f8f7760218768b18dba1483d4137acc13f2f1f46e43aaebcf"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "ja",
+   "level": "advanced",
+   "key": "1a96103d736cb450cc61390c849c570818b8b6d634c3943f7ae1e6c58f873a6f"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "en",
+   "level": "beginner",
+   "key": "52d3b9176dbaf222880659a1b4733d34b76431f3aea76ac475529992e0c3434c"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "en",
+   "level": "intermediate",
+   "key": "b464e5010cdc9763e38c1c9566566754f78d9e1abf195b7afbeab2726a2b26af"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "en",
+   "level": "returning",
+   "key": "269a50c13a013616db3821d0b4410ab923fedf99b51a50b2d71d904e9388f6df"
+  },
+  {
+   "text": "¿Dónde está la estación?",
+   "lang": "en",
+   "level": "advanced",
+   "key": "0224957de7ed703713e4500e6c103c4a0c748990c5c8c1159a1b22d7ccf14a3f"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "de",
+   "level": "beginner",
+   "key": "052c5deadafa785cbe2004c9fbfa0ab237d5add98a8ab1abcce5e0b931babf89"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "de",
+   "level": "intermediate",
+   "key": "c920f94543fc9ce68f1ea379793f821f45ddf42b1e264427ab69646ff27a9ae8"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "de",
+   "level": "returning",
+   "key": "b9e9be1f380db41b6904f3b69679a5d3e49e1569d0dd40f1c5fef13ab52274ec"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "de",
+   "level": "advanced",
+   "key": "5f928813e628f8dd35f5247ec32ef215dc5a8552c4db31f6c3e2aaf40c585622"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "fr",
+   "level": "beginner",
+   "key": "0b2b3f2049fdb76de52b48063852f6b5b16f296e57ec317b5ab0f6ac894bfd59"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "fr",
+   "level": "intermediate",
+   "key": "7827f8e57346debebb0769941c8c57565b853a436186d5355dfa2dd19f3e4311"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "fr",
+   "level": "returning",
+   "key": "beb861e89c7539c3f5bc198c9a538a6f1e8ff827f25ed25ee96b4856204165f5"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "fr",
+   "level": "advanced",
+   "key": "87874caf92ea274a59b0fac1f533a814224fe0c9e8c33fc9362015ab5a5cd27b"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "es",
+   "level": "beginner",
+   "key": "0e67da6e137c5ca3f4960fa54a450f7ea23598658b94c173b8608918358c122e"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "es",
+   "level": "intermediate",
+   "key": "e5bfb17c0ab3b8d165e3e91a472d97b4d27604193cd9f7f73d1c35f400b9afa0"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "es",
+   "level": "returning",
+   "key": "a7357b8c09a1085bb99b25a088e2744358af74742e4bf68d480040758744c7fb"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "es",
+   "level": "advanced",
+   "key": "5c86a030b22df100899aec2cf9c1e2cfa44f88a1cab797270f10b994c8ba1343"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "ja",
+   "level": "beginner",
+   "key": "36bd7c11f363ba9cab24b52a274a6daa77e154f13c2276c9c35ba292cf60aa21"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "ja",
+   "level": "intermediate",
+   "key": "5e6e7dbc15b104a9651f0b474fa8ba87395ad5f0dbabe1a77919426cd9290363"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "ja",
+   "level": "returning",
+   "key": "51539b3f21adf975a36aa68723e20c2b99e5e43bc49bc91daa0cb2f5f3953692"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "ja",
+   "level": "advanced",
+   "key": "0403a25472faec0e6346802e443981bee91d39f4809c9ee86156911e584a727e"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "en",
+   "level": "beginner",
+   "key": "f1a43ff88526fab76315e37821451ea18b9b7d6cf58f0e71902b5b57b0ef78d8"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "en",
+   "level": "intermediate",
+   "key": "6d3335316b738e6d097dbfbb348dab3d8805a7cc49f8caab01fd15b204157c26"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "en",
+   "level": "returning",
+   "key": "404f61293b6b2ee6ca25197432679966e705a89ad88f68656aea17a4f99b84ad"
+  },
+  {
+   "text": "emoji 🎉 and é vs é",
+   "lang": "en",
+   "level": "advanced",
+   "key": "a7d7d2ca78ce268c0c9c8e190512c053a4509bfcbbfdc202392e67eee3458b7a"
+  }
+ ],
+ "settings": {
+  "host": "127.0.0.1",
+  "port": 8765,
+  "db_path": "data/dunnelearn.sqlite3",
+  "page_cache_minutes": 30,
+  "engine": "claude",
+  "fallback": "",
+  "concurrency": 3,
+  "max_paragraph_chars": 900,
+  "familiar_after": 8,
+  "monthly_cap_usd": 5.0,
+  "claude_model": "claude-haiku-5-5",
+  "claude_effort": "low",
+  "claude_server_side_fallback": false,
+  "gemini_model": "gemini-3.5-flash-lite",
+  "gemini_thinking": "minimal",
+  "ollama_host": "http://127.0.0.1:11434",
+  "ollama_model": "",
+  "ollama_num_ctx": 0,
+  "ollama_timeout_seconds": 300.0,
+  "prices": {
+   "claude-opus-5-5": {
+    "input": 4.0,
+    "output": 20.0,
+    "cache_read": 0.2,
+    "cache_write": 5.0
+   },
+   "claude-sonnet-5-5": {
+    "input": 2.0,
+    "output": 10.0,
+    "cache_read": 0.1,
+    "cache_write": 2.5
+   },
+   "claude-haiku-5-5": {
+    "input": 0.1,
+    "output": 0.5,
+    "cache_read": 0.01,
+    "cache_write": 0.125
+   },
+   "claude-opus-4-8": {
+    "input": 5.0,
+    "output": 25.0,
+    "cache_read": 0.5,
+    "cache_write": 6.25
+   },
+   "claude-opus-5": {
+    "input": 5.0,
+    "output": 25.0,
+    "cache_read": 0.5,
+    "cache_write": 6.25
+   },
+   "gemini-3.5-flash-lite": {
+    "input": 0.3,
+    "output": 2.5,
+    "cache_read": 0.03,
+    "cache_write": 0.0
+   },
+   "gemini-3.8-flash": {
+    "input": 1.5,
+    "output": 7.5,
+    "cache_read": 0.15,
+    "cache_write": 0.0
+   },
+   "gemini-3.6-flash": {
+    "input": 1.5,
+    "output": 7.5,
+    "cache_read": 0.15,
+    "cache_write": 0.0
+   }
+  },
+  "user_agent": "DunneLearn/0.1 (personal reading tool)",
+  "fetch_timeout_seconds": 20.0,
+  "reddit_comment_limit": 25,
+  "max_link_blocks": 40,
+  "bookmarks": [
+   {
+    "group": "Reddit",
+    "items": [
+     {
+      "label": "r/de",
+      "url": "https://www.reddit.com/r/de/"
+     },
+     {
+      "label": "r/germany",
+      "url": "https://www.reddit.com/r/germany/"
+     },
+     {
+      "label": "r/Munich",
+      "url": "https://www.reddit.com/r/Munich/"
+     },
+     {
+      "label": "r/Finanzen",
+      "url": "https://www.reddit.com/r/Finanzen/"
+     },
+     {
+      "label": "r/de_EDV",
+      "url": "https://www.reddit.com/r/de_EDV/"
+     }
+    ],
+    "lang": "de"
+   },
+   {
+    "group": "Nachrichten & Wirtschaft",
+    "items": [
+     {
+      "label": "Tagesschau",
+      "url": "https://www.tagesschau.de/"
+     },
+     {
+      "label": "Heise (Tech)",
+      "url": "https://www.heise.de/"
+     },
+     {
+      "label": "Spiegel",
+      "url": "https://www.spiegel.de/"
+     },
+     {
+      "label": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/"
+     },
+     {
+      "label": "Süddeutsche (München)",
+      "url": "https://www.sueddeutsche.de/muenchen"
+     },
+     {
+      "label": "Deutsche Welle: Deutsch lernen",
+      "url": "https://www.dw.com/de/deutsch-lernen/s-2055"
+     }
+    ],
+    "lang": "de"
+   },
+   {
+    "group": "Reddit",
+    "items": [
+     {
+      "label": "r/france",
+      "url": "https://www.reddit.com/r/france/"
+     },
+     {
+      "label": "r/Quebec",
+      "url": "https://www.reddit.com/r/Quebec/"
+     },
+     {
+      "label": "r/BandeDessinee",
+      "url": "https://www.reddit.com/r/bandedessinee/"
+     }
+    ],
+    "lang": "fr"
+   },
+   {
+    "group": "Actualités",
+    "items": [
+     {
+      "label": "Le Monde",
+      "url": "https://www.lemonde.fr/"
+     },
+     {
+      "label": "France Info",
+      "url": "https://www.francetvinfo.fr/"
+     },
+     {
+      "label": "RFI: Français facile",
+      "url": "https://francaisfacile.rfi.fr/fr/"
+     },
+     {
+      "label": "1jour1actu (kids)",
+      "url": "https://www.1jour1actu.com/"
+     }
+    ],
+    "lang": "fr"
+   },
+   {
+    "group": "Reddit",
+    "items": [
+     {
+      "label": "r/spain",
+      "url": "https://www.reddit.com/r/spain/"
+     },
+     {
+      "label": "r/mexico",
+      "url": "https://www.reddit.com/r/mexico/"
+     },
+     {
+      "label": "r/argentina",
+      "url": "https://www.reddit.com/r/argentina/"
+     }
+    ],
+    "lang": "es"
+   },
+   {
+    "group": "Noticias",
+    "items": [
+     {
+      "label": "El País",
+      "url": "https://elpais.com/"
+     },
+     {
+      "label": "BBC Mundo",
+      "url": "https://www.bbc.com/mundo"
+     },
+     {
+      "label": "20minutos",
+      "url": "https://www.20minutos.es/"
+     }
+    ],
+    "lang": "es"
+   },
+   {
+    "group": "ニュース (news)",
+    "items": [
+     {
+      "label": "MATCHA やさしい日本語 (easy Japanese)",
+      "url": "https://matcha-jp.com/easy"
+     },
+     {
+      "label": "NHK News",
+      "url": "https://www3.nhk.or.jp/news/"
+     },
+     {
+      "label": "朝日新聞 Asahi",
+      "url": "https://www.asahi.com/"
+     }
+    ],
+    "lang": "ja"
+   },
+   {
+    "group": "マンガ・小説 (manga & stories)",
+    "items": [
+     {
+      "label": "MANTANWEB (manga & anime news)",
+      "url": "https://mantan-web.jp/"
+     },
+     {
+      "label": "小説家になろう (web novels)",
+      "url": "https://syosetu.com/"
+     },
+     {
+      "label": "青空文庫 (free classics)",
+      "url": "https://www.aozora.gr.jp/"
+     }
+    ],
+    "lang": "ja"
+   },
+   {
+    "group": "English sources",
+    "items": [
+     {
+      "label": "r/technology",
+      "url": "https://www.reddit.com/r/technology/"
+     },
+     {
+      "label": "r/business",
+      "url": "https://www.reddit.com/r/business/"
+     },
+     {
+      "label": "r/manga",
+      "url": "https://www.reddit.com/r/manga/"
+     },
+     {
+      "label": "Hacker News",
+      "url": "https://news.ycombinator.com/"
+     },
+     {
+      "label": "BBC News",
+      "url": "https://www.bbc.com/news"
+     }
+    ],
+    "lang": "en"
+   }
+  ],
+  "default_lang": "de",
+  "levels": {
+   "de": "returning",
+   "fr": "intermediate",
+   "es": "intermediate",
+   "ja": "intermediate",
+   "en": "intermediate"
+  },
+  "image_max_mb": 12.0
+ },
+ "sample": {
+  "source_lang": "tl",
+  "sentences": [
+   {
+    "en": "We will sign the contract tomorrow.",
+    "tl": "Wir unterschreiben morgen den Vertrag.",
+    "tokens": [
+     {
+      "t": "Wir",
+      "lemma": "wir",
+      "pos": "pron",
+      "gender": "",
+      "case": "Nom: subject",
+      "form": "1pl",
+      "plural": "",
+      "gloss": "we",
+      "notes": [],
+      "reading": "",
+      "romaji": "",
+      "politeness": ""
+     },
+     {
+      "t": "unterschreiben",
+      "lemma": "unterschreiben",
+      "pos": "verb",
+      "gender": "",
+      "case": "",
+      "form": "1pl pres (future meaning)",
+      "plural": "",
+      "gloss": "sign",
+      "notes": [
+       1
+      ],
+      "reading": "",
+      "romaji": "",
+      "politeness": ""
+     },
+     {
+      "t": "morgen",
+      "lemma": "morgen",
+      "pos": "adv",
+      "gender": "",
+      "case": "",
+      "form": "",
+      "plural": "",
+      "gloss": "tomorrow",
+      "notes": [],
+      "reading": "",
+      "romaji": "",
+      "politeness": ""
+     },
+     {
+      "t": "den",
+      "lemma": "der",
+      "pos": "art",
+      "gender": "m",
+      "case": "Akk: direct object",
+      "form": "",
+      "plural": "",
+      "gloss": "the",
+      "notes": [],
+      "reading": "",
+      "romaji": "",
+      "politeness": ""
+     },
+     {
+      "t": "Vertrag",
+      "lemma": "der Vertrag",
+      "pos": "noun",
+      "gender": "m",
+      "case": "Akk: direct object",
+      "form": "",
+      "plural": "die Verträge",
+      "gloss": "contract",
+      "notes": [
+       2
+      ],
+      "reading": "",
+      "romaji": "",
+      "politeness": ""
+     }
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "kind": "grammar",
+    "depth": 1,
+    "anchor": "unterschreiben",
+    "title": "Present tense for the future",
+    "body": "German happily uses the present."
+   },
+   {
+    "n": 2,
+    "kind": "etymology",
+    "depth": 3,
+    "anchor": "Vertrag",
+    "title": "ver- + tragen",
+    "body": "Literally something you carry together."
+   }
+  ]
+ },
+ "legacy_sample": {
+  "source_lang": "de",
+  "sentences": [
+   {
+    "en": "We will sign the contract tomorrow.",
+    "tokens": [
+     {
+      "t": "Wir",
+      "lemma": "wir",
+      "pos": "pron",
+      "gender": "",
+      "case": "Nom: subject",
+      "form": "1pl",
+      "plural": "",
+      "gloss": "we",
+      "notes": []
+     },
+     {
+      "t": "unterschreiben",
+      "lemma": "unterschreiben",
+      "pos": "verb",
+      "gender": "",
+      "case": "",
+      "form": "1pl pres (future meaning)",
+      "plural": "",
+      "gloss": "sign",
+      "notes": [
+       1
+      ]
+     },
+     {
+      "t": "morgen",
+      "lemma": "morgen",
+      "pos": "adv",
+      "gender": "",
+      "case": "",
+      "form": "",
+      "plural": "",
+      "gloss": "tomorrow",
+      "notes": []
+     },
+     {
+      "t": "den",
+      "lemma": "der",
+      "pos": "art",
+      "gender": "m",
+      "case": "Akk: direct object",
+      "form": "",
+      "plural": "",
+      "gloss": "the",
+      "notes": []
+     },
+     {
+      "t": "Vertrag",
+      "lemma": "der Vertrag",
+      "pos": "noun",
+      "gender": "m",
+      "case": "Akk: direct object",
+      "form": "",
+      "plural": "die Verträge",
+      "gloss": "contract",
+      "notes": [
+       2
+      ]
+     }
+    ],
+    "de": "Wir unterschreiben morgen den Vertrag."
+   }
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "kind": "grammar",
+    "depth": 1,
+    "anchor": "unterschreiben",
+    "title": "Present tense for the future",
+    "body": "German happily uses the present."
+   },
+   {
+    "n": 2,
+    "kind": "etymology",
+    "depth": 3,
+    "anchor": "Vertrag",
+    "title": "ver- + tragen",
+    "body": "Literally something you carry together."
+   }
+  ]
+ },
+ "legacy_upgraded": {
+  "source_lang": "tl",
+  "sentences": [
+   {
+    "en": "We will sign the contract tomorrow.",
+    "tl": "Wir unterschreiben morgen den Vertrag.",
+    "tokens": [
+     {
+      "t": "Wir",
+      "lemma": "wir",
+      "reading": "",
+      "romaji": "",
+      "pos": "pron",
+      "gender": "",
+      "politeness": "",
+      "case": "Nom: subject",
+      "form": "1pl",
+      "plural": "",
+      "gloss": "we",
+      "notes": []
+     },
+     {
+      "t": "unterschreiben",
+      "lemma": "unterschreiben",
+      "reading": "",
+      "romaji": "",
+      "pos": "verb",
+      "gender": "",
+      "politeness": "",
+      "case": "",
+      "form": "1pl pres (future meaning)",
+      "plural": "",
+      "gloss": "sign",
+      "notes": [
+       1
+      ]
+     },
+     {
+      "t": "morgen",
+      "lemma": "morgen",
+      "reading": "",
+      "romaji": "",
+      "pos": "adv",
+      "gender": "",
+      "politeness": "",
+      "case": "",
+      "form": "",
+      "plural": "",
+      "gloss": "tomorrow",
+      "notes": []
+     },
+     {
+      "t": "den",
+      "lemma": "der",
+      "reading": "",
+      "romaji": "",
+      "pos": "art",
+      "gender": "m",
+      "politeness": "",
+      "case": "Akk: direct object",
+      "form": "",
+      "plural": "",
+      "gloss": "the",
+      "notes": []
+     },
+     {
+      "t": "Vertrag",
+      "lemma": "der Vertrag",
+      "reading": "",
+      "romaji": "",
+      "pos": "noun",
+      "gender": "m",
+      "politeness": "",
+      "case": "Akk: direct object",
+      "form": "",
+      "plural": "die Verträge",
+      "gloss": "contract",
+      "notes": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "kind": "grammar",
+    "depth": 1,
+    "anchor": "unterschreiben",
+    "title": "Present tense for the future",
+    "body": "German happily uses the present."
+   },
+   {
+    "n": 2,
+    "kind": "etymology",
+    "depth": 3,
+    "anchor": "Vertrag",
+    "title": "ver- + tragen",
+    "body": "Literally something you carry together."
+   }
+  ]
+ },
+ "strip": [
+  {
+   "text": " a ",
+   "stripped": "a"
+  },
+  {
+   "text": "﻿a﻿",
+   "stripped": "﻿a﻿"
+  },
+  {
+   "text": "\u001ca\u001f",
+   "stripped": "a"
+  },
+  {
+   "text": "a ",
+   "stripped": "a"
+  },
+  {
+   "text": "　日本　",
+   "stripped": "日本"
+  },
+  {
+   "text": " x ",
+   "stripped": "x"
+  },
+  {
+   "text": "​zero-width​",
+   "stripped": "​zero-width​"
+  },
+  {
+   "text": "\t\n\r\u000b\fmixed  ",
+   "stripped": "mixed"
+  }
+ ],
+ "store": {
+  "key": "54e3a0c9542ff83a019efc868daec4f5b36eeb719858642a6ade90f818d015c0",
+  "text": "Wir unterschreiben morgen den Vertrag.",
+  "annotation": {
+   "source_lang": "tl",
+   "sentences": [
+    {
+     "en": "We will sign the contract tomorrow.",
+     "tl": "Wir unterschreiben morgen den Vertrag.",
+     "tokens": [
+      {
+       "t": "Wir",
+       "lemma": "wir",
+       "reading": "",
+       "romaji": "",
+       "pos": "pron",
+       "gender": "",
+       "politeness": "",
+       "case": "Nom: subject",
+       "form": "1pl",
+       "plural": "",
+       "gloss": "we",
+       "notes": []
+      },
+      {
+       "t": "unterschreiben",
+       "lemma": "unterschreiben",
+       "reading": "",
+       "romaji": "",
+       "pos": "verb",
+       "gender": "",
+       "politeness": "",
+       "case": "",
+       "form": "1pl pres (future meaning)",
+       "plural": "",
+       "gloss": "sign",
+       "notes": [
+        1
+       ]
+      },
+      {
+       "t": "morgen",
+       "lemma": "morgen",
+       "reading": "",
+       "romaji": "",
+       "pos": "adv",
+       "gender": "",
+       "politeness": "",
+       "case": "",
+       "form": "",
+       "plural": "",
+       "gloss": "tomorrow",
+       "notes": []
+      },
+      {
+       "t": "den",
+       "lemma": "der",
+       "reading": "",
+       "romaji": "",
+       "pos": "art",
+       "gender": "m",
+       "politeness": "",
+       "case": "Akk: direct object",
+       "form": "",
+       "plural": "",
+       "gloss": "the",
+       "notes": []
+      },
+      {
+       "t": "Vertrag",
+       "lemma": "der Vertrag",
+       "reading": "",
+       "romaji": "",
+       "pos": "noun",
+       "gender": "m",
+       "politeness": "",
+       "case": "Akk: direct object",
+       "form": "",
+       "plural": "die Verträge",
+       "gloss": "contract",
+       "notes": [
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "n": 1,
+     "kind": "grammar",
+     "depth": 1,
+     "anchor": "unterschreiben",
+     "title": "Present tense for the future",
+     "body": "German happily uses the present."
+    },
+    {
+     "n": 2,
+     "kind": "etymology",
+     "depth": 3,
+     "anchor": "Vertrag",
+     "title": "ver- + tragen",
+     "body": "Literally something you carry together."
+    }
+   ]
+  },
+  "page": {
+   "url": "https://example.de/a",
+   "title": "Ein Titel",
+   "site": "example.de",
+   "lang": "de",
+   "blocks": [
+    {
+     "id": 0,
+     "kind": "heading",
+     "text": "Überschrift",
+     "lang": "de",
+     "href": "",
+     "meta": "",
+     "depth": 0
+    },
+    {
+     "id": 1,
+     "kind": "link",
+     "text": "Mehr",
+     "lang": "de",
+     "href": "https://example.de/b",
+     "meta": "",
+     "depth": 0
+    },
+    {
+     "id": 2,
+     "kind": "comment",
+     "text": "Toll",
+     "lang": "de",
+     "href": "",
+     "meta": "u/x · 3 points",
+     "depth": 1
+    }
+   ],
+   "is_index": false,
+   "image": ""
+  },
+  "paste": {
+   "url": "paste:abc",
+   "title": "Notiz",
+   "site": "",
+   "lang": "ja",
+   "blocks": [],
+   "is_index": false,
+   "image": ""
+  },
+  "seen_counts": {
+   "de": {
+    "der Vertrag": 2
+   },
+   "ja": {
+    "計画": 1
+   }
+  },
+  "settings": {
+   "engine": "gemini",
+   "level:de": "returning"
+  },
+  "month": "2026-11",
+  "month_spend": 0.5123,
+  "stats": {
+   "annotations": {
+    "claude": 1
+   }
+  }
+ },
+ "fetch": {
+  "detect": [
+   {
+    "text": "Die Bundesregierung hat am Mittwoch neue Regeln für den Mittelstand beschlossen. Unternehmen sollen künftig weniger Formulare ausfüllen müssen.",
+    "lang": "de"
+   },
+   {
+    "text": "The board approved the new budget on Wednesday afternoon.",
+    "lang": "en"
+   },
+   {
+    "text": "Le gouvernement a annoncé de nouvelles mesures pour les entreprises.",
+    "lang": "fr"
+   },
+   {
+    "text": "El gobierno anunció nuevas medidas para las empresas pequeñas.",
+    "lang": "es"
+   },
+   {
+    "text": "東京で大雨が降りました。",
+    "lang": "ja"
+   },
+   {
+    "text": "ドキドキ",
+    "lang": "ja"
+   },
+   {
+    "text": "政治",
+    "lang": "ja"
+   },
+   {
+    "text": "Größe",
+    "lang": "de"
+   },
+   {
+    "text": "¿Qué tal?",
+    "lang": "es"
+   },
+   {
+    "text": "Ça va?",
+    "lang": "fr"
+   },
+   {
+    "text": "",
+    "lang": "en"
+   },
+   {
+    "text": "   ",
+    "lang": "en"
+   },
+   {
+    "text": "Hello",
+    "lang": "en"
+   },
+   {
+    "text": "ok",
+    "lang": "en"
+   },
+   {
+    "text": "Warum ist die Bahn schon wieder zu spät?",
+    "lang": "de"
+   },
+   {
+    "text": "Wie kündige ich meinen Handyvertrag richtig?",
+    "lang": "de"
+   },
+   {
+    "text": "Frage zum Arbeitsvertrag",
+    "lang": "de"
+   },
+   {
+    "text": "Das kommt auf die Kündigungsfrist an.",
+    "lang": "de"
+   },
+   {
+    "text": "Sehr geehrte Damen und Herren,",
+    "lang": "de"
+   },
+   {
+    "text": "anbei das Angebot.",
+    "lang": "de"
+   },
+   {
+    "text": "Steuerreform: Was sich für Selbstständige jetzt ändert",
+    "lang": "de"
+   },
+   {
+    "text": "Il fait beau aujourd'hui à Paris.",
+    "lang": "fr"
+   },
+   {
+    "text": "¿Cuánto cuesta el billete de tren?",
+    "lang": "es"
+   },
+   {
+    "text": "This is a short one.",
+    "lang": "en"
+   },
+   {
+    "text": "先週の会議で決まった新しい計画について、部長は来月までに資料を準備します。",
+    "lang": "ja"
+   },
+   {
+    "text": "这是一个很长的中文句子，用来测试语言检测是否会返回其他语言而不是日语。",
+    "lang": "other"
+   },
+   {
+    "text": "Questo è un testo italiano abbastanza lungo per essere riconosciuto come tale.",
+    "lang": "other"
+   },
+   {
+    "text": "Der Vertrag, den beide Firmen gestern in München unterzeichnet haben, soll bald gelten.",
+    "lang": "de"
+   },
+   {
+    "text": "Kritiker werfen der Regierung vor, sie habe die Folgen unterschätzt.",
+    "lang": "de"
+   },
+   {
+    "text": "Les négociations ont duré plusieurs semaines avant un accord final.",
+    "lang": "fr"
+   },
+   {
+    "text": "Las negociaciones duraron varias semanas antes de un acuerdo final.",
+    "lang": "es"
+   },
+   {
+    "text": "iPhone 17 Pro Max: 1.299 €",
+    "lang": "en"
+   }
+  ],
+  "cjk_heavy": [
+   {
+    "text": "Die Bundesregierung hat am Mittwoch neue Regeln für den Mittelstand beschlossen. Unternehmen sollen künftig weniger Formulare ausfüllen müssen.",
+    "heavy": false
+   },
+   {
+    "text": "The board approved the new budget on Wednesday afternoon.",
+    "heavy": false
+   },
+   {
+    "text": "Le gouvernement a annoncé de nouvelles mesures pour les entreprises.",
+    "heavy": false
+   },
+   {
+    "text": "El gobierno anunció nuevas medidas para las empresas pequeñas.",
+    "heavy": false
+   },
+   {
+    "text": "東京で大雨が降りました。",
+    "heavy": true
+   },
+   {
+    "text": "ドキドキ",
+    "heavy": true
+   },
+   {
+    "text": "政治",
+    "heavy": true
+   },
+   {
+    "text": "Größe",
+    "heavy": false
+   },
+   {
+    "text": "¿Qué tal?",
+    "heavy": false
+   },
+   {
+    "text": "Ça va?",
+    "heavy": false
+   },
+   {
+    "text": "",
+    "heavy": false
+   },
+   {
+    "text": "   ",
+    "heavy": false
+   },
+   {
+    "text": "Hello",
+    "heavy": false
+   },
+   {
+    "text": "ok",
+    "heavy": false
+   },
+   {
+    "text": "Warum ist die Bahn schon wieder zu spät?",
+    "heavy": false
+   },
+   {
+    "text": "Wie kündige ich meinen Handyvertrag richtig?",
+    "heavy": false
+   },
+   {
+    "text": "Frage zum Arbeitsvertrag",
+    "heavy": false
+   },
+   {
+    "text": "Das kommt auf die Kündigungsfrist an.",
+    "heavy": false
+   },
+   {
+    "text": "Sehr geehrte Damen und Herren,",
+    "heavy": false
+   },
+   {
+    "text": "anbei das Angebot.",
+    "heavy": false
+   },
+   {
+    "text": "Steuerreform: Was sich für Selbstständige jetzt ändert",
+    "heavy": false
+   },
+   {
+    "text": "Il fait beau aujourd'hui à Paris.",
+    "heavy": false
+   },
+   {
+    "text": "¿Cuánto cuesta el billete de tren?",
+    "heavy": false
+   },
+   {
+    "text": "This is a short one.",
+    "heavy": false
+   },
+   {
+    "text": "先週の会議で決まった新しい計画について、部長は来月までに資料を準備します。",
+    "heavy": true
+   },
+   {
+    "text": "这是一个很长的中文句子，用来测试语言检测是否会返回其他语言而不是日语。",
+    "heavy": true
+   },
+   {
+    "text": "Questo è un testo italiano abbastanza lungo per essere riconosciuto come tale.",
+    "heavy": false
+   },
+   {
+    "text": "Der Vertrag, den beide Firmen gestern in München unterzeichnet haben, soll bald gelten.",
+    "heavy": false
+   },
+   {
+    "text": "Kritiker werfen der Regierung vor, sie habe die Folgen unterschätzt.",
+    "heavy": false
+   },
+   {
+    "text": "Les négociations ont duré plusieurs semaines avant un accord final.",
+    "heavy": false
+   },
+   {
+    "text": "Las negociaciones duraron varias semanas antes de un acuerdo final.",
+    "heavy": false
+   },
+   {
+    "text": "iPhone 17 Pro Max: 1.299 €",
+    "heavy": false
+   }
+  ],
+  "split": [
+   {
+    "text": "Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge.",
+    "max": 200,
+    "chunks": [
+     "Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge.",
+     "Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge.",
+     "Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge.",
+     "Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge.",
+     "Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge.",
+     "Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge.",
+     "Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge.",
+     "Das ist ein ziemlich langer Satz über Verträge. Das ist ein ziemlich langer Satz über Verträge."
+    ]
+   },
+   {
+    "text": "「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。",
+    "max": 240,
+    "chunks": [
+     "「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」",
+     "彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。",
+     "でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。",
+     "「行くぞ！」彼は言った。でも、誰も来なかった。「行くぞ！」彼は言った。でも、誰も来なかった。"
+    ]
+   },
+   {
+    "text": "Kurz.",
+    "max": 100,
+    "chunks": [
+     "Kurz."
+    ]
+   },
+   {
+    "text": "   ",
+    "max": 100,
+    "chunks": []
+   },
+   {
+    "text": "Erster Satz. zweiter Satz ohne Großbuchstabe. Dritter Satz! „Zitat“ folgt. (Klammer) hier.",
+    "max": 30,
+    "chunks": [
+     "Erster Satz. zweiter Satz ohne Großbuchstabe.",
+     "Dritter Satz! „Zitat“ folgt.",
+     "(Klammer) hier."
+    ]
+   },
+   {
+    "text": "Ein Satz… Noch einer? Ja! 2026 war gut. Ende",
+    "max": 20,
+    "chunks": [
+     "Ein Satz…",
+     "Noch einer? Ja!",
+     "2026 war gut. Ende"
+    ]
+   },
+   {
+    "text": "Un deux trois. « Citation » quatre. ¿Pregunta? ¡Exclamación!",
+    "max": 15,
+    "chunks": [
+     "Un deux trois.",
+     "« Citation » quatre.",
+     "¿Pregunta?",
+     "¡Exclamación!"
+    ]
+   },
+   {
+    "text": "ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ。いいいいいいいいいいいいいいいいいいいいいいいいいいいいいい！うううううううううう？」次。",
+    "max": 90,
+    "chunks": [
+     "ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ。",
+     "いいいいいいいいいいいいいいいいいいいいいいいいいいいいいい！うううううううううう？」次。"
+    ]
+   }
+  ],
+  "join_cjk": [
+   {
+    "text": "おなかに 良 いだけでは ない！ 日本 の 乳酸菌",
+    "joined": "おなかに良いだけではない！日本の乳酸菌"
+   },
+   {
+    "text": "JR 渋谷駅 のホーム",
+    "joined": "JR 渋谷駅のホーム"
+   },
+   {
+    "text": "Das ist gut",
+    "joined": "Das ist gut"
+   },
+   {
+    "text": "「 引用 」 と 『 本 』",
+    "joined": "「引用」と『本』"
+   },
+   {
+    "text": "日本　語",
+    "joined": "日本語"
+   },
+   {
+    "text": "漢字 abc 漢字",
+    "joined": "漢字 abc 漢字"
+   }
+  ],
+  "clean_markdown": [
+   {
+    "text": "**fett** und [Link](http://x.de) &amp; mehr",
+    "clean": "fett und Link & mehr"
+   },
+   {
+    "text": "> Zitat &gt; mehr",
+    "clean": "Zitat > mehr"
+   },
+   {
+    "text": "&gt; quoted",
+    "clean": "quoted"
+   },
+   {
+    "text": "_kursiv_ und `code`",
+    "clean": "kursiv und code"
+   },
+   {
+    "text": "  日本 の 本  ",
+    "clean": "日本の本"
+   },
+   {
+    "text": "&quot;Hi&quot; &#39;x&#39; &eacute; &copy",
+    "clean": "\"Hi\" 'x' é ©"
+   }
+  ],
+  "html_to_paragraphs": [
+   {
+    "html": "<p>Erster Absatz.</p><p>[link] [Kommentare]</p> submitted by <a href=\"x\">/u/a</a>",
+    "paras": [
+     "Erster Absatz."
+    ]
+   },
+   {
+    "html": "<div class=\"md\"><p>Eins<br/>Zwei</p><ul><li>Drei</li></ul></div>",
+    "paras": [
+     "Eins",
+     "Zwei",
+     "Drei"
+    ]
+   },
+   {
+    "html": "<h2>Titel</h2><blockquote>Zitat &amp; mehr</blockquote>",
+    "paras": [
+     "Titel",
+     "Zitat & mehr"
+    ]
+   }
+  ],
+  "reddit": [
+   {
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\"><category term=\"de\" label=\"r/de\"/><title>de</title>\n<entry><author><name>/u/anna</name></author><title>Warum ist die Bahn schon wieder zu spät?</title>\n<link href=\"https://www.reddit.com/r/de/comments/1abc/warum/\" /><content type=\"html\">x</content></entry>\n<entry><author><name>/u/ben</name></author><title>Wie kündige ich meinen Handyvertrag richtig?</title>\n<link href=\"https://www.reddit.com/r/de/comments/2def/wie/\" /><content type=\"html\">y</content></entry>\n</feed>",
+    "url": "https://www.reddit.com/r/de/",
+    "page": {
+     "url": "https://www.reddit.com/r/de/",
+     "title": "r/de",
+     "site": "reddit.com",
+     "lang": "de",
+     "blocks": [
+      {
+       "id": 0,
+       "kind": "link",
+       "text": "Warum ist die Bahn schon wieder zu spät?",
+       "lang": "de",
+       "href": "https://www.reddit.com/r/de/comments/1abc/warum/",
+       "meta": "u/anna",
+       "depth": 0
+      },
+      {
+       "id": 1,
+       "kind": "link",
+       "text": "Wie kündige ich meinen Handyvertrag richtig?",
+       "lang": "de",
+       "href": "https://www.reddit.com/r/de/comments/2def/wie/",
+       "meta": "u/ben",
+       "depth": 0
+      }
+     ],
+     "is_index": true,
+     "image": ""
+    }
+   },
+   {
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Frage zum Arbeitsvertrag : de</title>\n<entry><author><name>/u/anna</name></author><title>Frage zum Arbeitsvertrag</title>\n<link href=\"https://www.reddit.com/r/de/comments/1abc/frage/\" />\n<content type=\"html\">&lt;!-- SC_OFF --&gt;&lt;div class=&quot;md&quot;&gt;&lt;p&gt;Mein Chef will, dass ich den Vertrag bis Freitag unterschreibe.&lt;/p&gt;\n&lt;p&gt;Ist das &amp;quot;normal&amp;quot;?&lt;/p&gt;&lt;/div&gt;&lt;!-- SC_ON --&gt; &amp;#32; submitted by &amp;#32; &lt;a href=&quot;https://www.reddit.com/user/anna&quot;&gt; /u/anna &lt;/a&gt; &lt;br/&gt; &lt;span&gt;&lt;a href=&quot;https://www.reddit.com/r/de/comments/1abc/frage/&quot;&gt;[link]&lt;/a&gt;&lt;/span&gt;</content></entry>\n<entry><author><name>/u/ben</name></author><title>/u/ben on Frage</title>\n<link href=\"https://www.reddit.com/r/de/comments/1abc/frage/c1/\" />\n<content type=\"html\">&lt;div class=&quot;md&quot;&gt;&lt;p&gt;Das kommt auf die Kündigungsfrist an.&lt;/p&gt;&lt;/div&gt;</content></entry>\n<entry><author><name>/u/cara</name></author><title>/u/cara on Frage</title>\n<link href=\"https://www.reddit.com/r/de/comments/1abc/frage/c2/\" />\n<content type=\"html\">&lt;div class=&quot;md&quot;&gt;&lt;p&gt;[deleted]&lt;/p&gt;&lt;/div&gt;</content></entry>\n</feed>",
+    "url": "https://www.reddit.com/r/de/comments/1abc/frage/",
+    "page": {
+     "url": "https://www.reddit.com/r/de/comments/1abc/frage/",
+     "title": "Frage zum Arbeitsvertrag",
+     "site": "reddit.com",
+     "lang": "de",
+     "blocks": [
+      {
+       "id": 0,
+       "kind": "heading",
+       "text": "Frage zum Arbeitsvertrag",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 1,
+       "kind": "meta",
+       "text": "u/anna",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 2,
+       "kind": "para",
+       "text": "Mein Chef will, dass ich den Vertrag bis Freitag unterschreibe.",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 3,
+       "kind": "para",
+       "text": "Ist das \"normal\"?",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 4,
+       "kind": "comment",
+       "text": "Das kommt auf die Kündigungsfrist an.",
+       "lang": "de",
+       "href": "",
+       "meta": "u/ben",
+       "depth": 0
+      }
+     ],
+     "is_index": false,
+     "image": ""
+    }
+   }
+  ],
+  "reddit_rss_url": {
+   "https://reddit.com/r/de/": "https://www.reddit.com/r/de/.rss",
+   "https://old.reddit.com/r/de/comments/abc/titel/": "https://www.reddit.com/r/de/comments/abc/titel/.rss",
+   "https://www.reddit.com/r/de/.json": "https://www.reddit.com/r/de//.rss",
+   "https://www.reddit.com/r/de/top.rss?t=day": "https://www.reddit.com/r/de/top/.rss"
+  },
+  "normalise_url": {
+   "tagesschau.de": "https://tagesschau.de",
+   " http://x.de ": "http://x.de",
+   "HTTPS://A.de": "HTTPS://A.de"
+  },
+  "accept_language": {
+   "en": "en",
+   "de": "de,en;q=0.5",
+   "ja": "ja,en;q=0.5"
+  },
+  "strip_ruby": "<p><ruby>良</ruby>い<ruby>日本</ruby></p>",
+  "harvest_links": [
+   [
+    "Steuerreform: Was sich für Selbstständige jetzt ändert",
+    "https://www.tagesschau.de/wirtschaft/steuern-reform-100.html"
+   ]
+  ],
+  "html": "<html><head><title>Neue Regeln für den Mittelstand</title></head><body>\n<nav><a href=\"/wirtschaft/\">Wirtschaft</a></nav>\n<article><h1>Neue Regeln für den Mittelstand</h1>\n<p>Die Bundesregierung hat am Mittwoch neue Regeln für den Mittelstand beschlossen. Unternehmen sollen künftig weniger Formulare ausfüllen müssen.</p>\n<p>Die Bundesregierung hat am Mittwoch neue Regeln für den Mittelstand beschlossen. Unternehmen sollen künftig weniger Formulare ausfüllen müssen. Die Wirtschaftsverbände begrüßten den Schritt ausdrücklich.</p>\n<p>Die Bundesregierung hat am Mittwoch neue Regeln für den Mittelstand beschlossen. Unternehmen sollen künftig weniger Formulare ausfüllen müssen. Kritiker sprechen dagegen von einem halbherzigen Kompromiss.</p>\n</article>\n<a href=\"/wirtschaft/steuern-reform-100.html\">Steuerreform: Was sich für Selbstständige jetzt ändert</a>\n<a href=\"https://elsewhere.example/x\">Ein Link zu einer ganz anderen Seite im Netz</a>\n</body></html>",
+  "paste": [
+   {
+    "text": "Sehr geehrte Damen und Herren,\n\nanbei das Angebot.",
+    "title": "Mail",
+    "page": {
+     "url": "paste:ec1f73214b45887a",
+     "title": "Mail",
+     "site": "pasted",
+     "lang": "de",
+     "blocks": [
+      {
+       "id": 0,
+       "kind": "heading",
+       "text": "Mail",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 1,
+       "kind": "para",
+       "text": "Sehr geehrte Damen und Herren,",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 2,
+       "kind": "para",
+       "text": "anbei das Angebot.",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      }
+     ],
+     "is_index": false,
+     "image": ""
+    }
+   },
+   {
+    "text": "Erste Zeile\nZweite Zeile\n\n\nDritte",
+    "title": "",
+    "page": {
+     "url": "paste:d3124f473a4d1140",
+     "title": "Pasted text",
+     "site": "pasted",
+     "lang": "de",
+     "blocks": [
+      {
+       "id": 0,
+       "kind": "para",
+       "text": "Erste Zeile",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 1,
+       "kind": "para",
+       "text": "Zweite Zeile",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 2,
+       "kind": "para",
+       "text": "Dritte",
+       "lang": "de",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      }
+     ],
+     "is_index": false,
+     "image": ""
+    }
+   },
+   {
+    "text": "先週の会議で決まった新しい計画について。\n部長は資料を準備します。",
+    "title": "メモ",
+    "page": {
+     "url": "paste:af8b0726c116497e",
+     "title": "メモ",
+     "site": "pasted",
+     "lang": "ja",
+     "blocks": [
+      {
+       "id": 0,
+       "kind": "heading",
+       "text": "メモ",
+       "lang": "ja",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 1,
+       "kind": "para",
+       "text": "先週の会議で決まった新しい計画について。",
+       "lang": "ja",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      },
+      {
+       "id": 2,
+       "kind": "para",
+       "text": "部長は資料を準備します。",
+       "lang": "ja",
+       "href": "",
+       "meta": "",
+       "depth": 0
+      }
+     ],
+     "is_index": false,
+     "image": ""
+    }
+   }
+  ],
+  "image": {
+   "found": {
+    "title": "Page",
+    "pieces": [
+     {
+      "kind": "speech",
+      "text": "お前、誰だ？",
+      "speaker": "Ken"
+     },
+     {
+      "kind": "sfx",
+      "text": "ドン",
+      "speaker": ""
+     },
+     {
+      "kind": "caption",
+      "text": "  ",
+      "speaker": ""
+     }
+    ]
+   },
+   "page": {
+    "url": "image:abc",
+    "title": "Page",
+    "site": "image",
+    "lang": "ja",
+    "blocks": [
+     {
+      "id": 0,
+      "kind": "bubble",
+      "text": "お前、誰だ？",
+      "lang": "ja",
+      "href": "",
+      "meta": "speech · Ken",
+      "depth": 0
+     },
+     {
+      "id": 1,
+      "kind": "bubble",
+      "text": "ドン",
+      "lang": "ja",
+      "href": "",
+      "meta": "sfx",
+      "depth": 0
+     }
+    ],
+    "is_index": false,
+    "image": "abc"
+   }
+  }
+ }
+}

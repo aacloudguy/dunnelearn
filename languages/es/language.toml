@@ -1,0 +1,16 @@
+code = "es"
+order = 3  # position in the language picker
+name = "Spanish"
+native = "Español"
+dir = "ltr"
+speech = "es-ES"
+voices = ["Mónica", "Paulina", "Jorge", "Marisol"]
+colour = "gender"
+script = "latin"
+ruby = false
+detect_chars = "ñÑ¿¡"
+
+[note_kinds]
+agreement = "Agreement"
+subjunctive = "Subjunctive"
+ser_estar = "Ser / estar"

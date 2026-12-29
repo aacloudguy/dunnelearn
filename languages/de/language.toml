@@ -1,0 +1,16 @@
+# German. To add a language, copy this folder, rename it to the language's
+# ISO 639-1 code, and edit both files. See reader/languages.py for every key.
+code = "de"
+order = 1  # position in the language picker
+name = "German"
+native = "Deutsch"
+dir = "ltr"
+speech = "de-DE"
+voices = ["Anna", "Helena", "Markus"]
+colour = "gender"
+script = "latin"
+ruby = false
+detect_chars = "äöüÄÖÜß"
+
+# Note kinds this language adds to the shared ones (English label shown in the margin).
+[note_kinds]

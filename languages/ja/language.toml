@@ -1,0 +1,21 @@
+code = "ja"
+order = 4  # position in the language picker
+name = "Japanese"
+native = "日本語"
+dir = "ltr"
+speech = "ja-JP"
+voices = ["Kyoko", "Otoya", "O-ren"]
+colour = "politeness"
+script = "cjk"
+ruby = true
+detect_chars = ""
+
+[note_kinds]
+kanji = "Kanji"
+particle = "Particle"
+conjugation = "Conjugation"
+keigo = "Keigo"
+counter = "Counter"
+onomatopoeia = "Sound effect"
+character_voice = "Character voice"
+slang = "Slang"

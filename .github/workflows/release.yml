@@ -1,0 +1,96 @@
+# On a version tag (v0.9.0 …): the Windows and Linux installers, with SHA256SUMS, in a
+# DRAFT GitHub Release. Nothing is public until someone publishes the draft. The Mac
+# installer is signed and notarised on a Mac (tools/release/mac.sh), not here.
+name: Release builds
+
+on:
+  push:
+    tags: ["v*"]
+  # By hand: the same builds as workflow artifacts only (no release), to try a branch.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows
+            os: windows-latest
+            bundles: nsis
+            files: target/release/bundle/nsis/*-setup.exe
+          - name: linux
+            # The oldest supported Ubuntu, so the AppImage runs on older systems too.
+            os: ubuntu-22.04
+            bundles: appimage,deb
+            files: |
+              target/release/bundle/appimage/*.AppImage
+              target/release/bundle/deb/*.deb
+    runs-on: ${{ matrix.os }}
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+      - name: Linux packages for the Tauri shell
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev librsvg2-dev libdbus-1-dev pkg-config patchelf
+      - run: npm ci
+      - name: The tag matches the app's version
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME but version $v"; exit 1; }
+      - run: npm test
+      - run: npm run app:bundle -- --bundles ${{ matrix.bundles }}
+      - name: No private paths in the built program
+        shell: bash
+        run: |
+          app=target/release/dunnelearn
+          [ -f "$app" ] || app="$app.exe"
+          bash tools/release/check-built.sh "$app"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  draft:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - name: One folder, and SHA256SUMS
+        # Artifacts keep their folders (appimage/, deb/): flatten them first.
+        run: |
+          find dist -mindepth 2 -type f -exec mv {} dist/ \;
+          find dist -mindepth 1 -type d -empty -delete
+          cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        with:
+          draft: true
+          name: DunneLearn ${{ github.ref_name }}
+          body: |
+            Download DunneLearn at https://dunnecorp.com/download (signed Mac installer, Windows and Linux).
+            Windows and Linux files are also attached here, with SHA256SUMS.
+          files: dist/*

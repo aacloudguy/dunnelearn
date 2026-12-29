@@ -1,0 +1,18 @@
+# English, as a language to learn (for readers whose own language is another one; a reader
+# never learns their own language, so English readers don't see it). See
+# reader/languages.py for every key.
+code = "en"
+order = 5  # position in the language picker
+name = "English"
+native = "English"
+dir = "ltr"
+speech = "en-US"
+voices = ["Samantha", "Ava", "Alex", "Daniel", "Karen"]
+colour = "none"  # English nouns have no gender to colour
+script = "latin"
+ruby = false
+detect_chars = ""
+
+# Note kinds this language adds to the shared ones (English label shown in the margin).
+[note_kinds]
+phrasal_verb = "Phrasal verb"

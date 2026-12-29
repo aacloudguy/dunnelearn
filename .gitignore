@@ -1,0 +1,20 @@
+data/
+
+# macOS Finder metadata
+.DS_Store
+# Local secrets / per-user settings (never commit)
+.env
+.env.*
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+# Claude Code's local settings and tools
+.claude/
+
+# Node
+node_modules
+
+# Desktop app build output; the Rust target/ lives on the internal disk
+dist-app/
+src-tauri/target/

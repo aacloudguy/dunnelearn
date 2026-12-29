@@ -1,0 +1,4 @@
+{
+  "$note": "Pairs allowed to miss their contrast bar, each with the reason docs/ACCESSIBILITY.md repeats. An entry that no longer fails is an error. Keep this empty if you can.",
+  "entries": []
+}

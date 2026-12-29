@@ -1,0 +1,16 @@
+code = "fr"
+order = 2  # position in the language picker
+name = "French"
+native = "Français"
+dir = "ltr"
+speech = "fr-FR"
+voices = ["Amélie", "Thomas", "Audrey", "Aurélie"]
+colour = "gender"
+script = "latin"
+ruby = false
+detect_chars = "çœàèùâêîôûëïÇ"
+
+[note_kinds]
+agreement = "Agreement"
+subjunctive = "Subjunctive"
+liaison = "Liaison"

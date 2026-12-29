@@ -1,0 +1,67 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "main-window-mobile",
+  "description": "The reader on iPad and iPhone: the same, without window dragging or the import (each device starts its own library).",
+  "windows": [
+    "main"
+  ],
+  "platforms": [
+    "iOS",
+    "android"
+  ],
+  "permissions": [
+    "core:default",
+    "allow-db-open",
+    "allow-db-exec",
+    "allow-db-run",
+    "allow-db-all",
+    "allow-db-close",
+    "allow-secret-status",
+    "allow-secret-get",
+    "allow-secret-set",
+    "allow-secret-delete",
+    "allow-memory-bytes",
+    "allow-dev-log",
+    "allow-startup-stage",
+    "allow-startup-done",
+    "allow-startup-failed",
+    "fs:allow-read-text-file",
+    "fs:allow-read-file",
+    "fs:allow-write-file",
+    "fs:allow-exists",
+    "fs:allow-rename",
+    "fs:allow-read-dir",
+    "fs:allow-mkdir",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        {
+          "path": "$RESOURCE/**"
+        },
+        {
+          "path": "$APPDATA"
+        },
+        {
+          "path": "$APPDATA/**"
+        }
+      ]
+    },
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "http://*"
+        },
+        {
+          "url": "https://*"
+        },
+        {
+          "url": "http://*:*"
+        },
+        {
+          "url": "https://*:*"
+        }
+      ]
+    }
+  ]
+}

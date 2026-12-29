@@ -1,0 +1,2510 @@
+{
+  "_about": "AI translation of en.json. Don't edit it: put fixes in es.override.json, which always wins. Remake with: node tools/i18n/translate.ts es",
+  "_made_by": "Claude Opus 5.5 (claude-opus-5-5), in a Claude Code session, 2026-11-28",
+  "messages": {
+    "skip": {
+      "text": "Ir a la página",
+      "en": "c1da0f1587b7"
+    },
+    "brand.by": {
+      "text": "by DunneCorp",
+      "en": "6e7da9a1ec12"
+    },
+    "band.back": {
+      "text": "Atrás",
+      "en": "76900f1bfd16"
+    },
+    "band.forward": {
+      "text": "Adelante",
+      "en": "f1c65e14817e"
+    },
+    "band.reload": {
+      "text": "Recargar",
+      "en": "bdc090ec61e3"
+    },
+    "band.home": {
+      "text": "Inicio",
+      "en": "d0b3b9edd263"
+    },
+    "band.pages": {
+      "text": "Páginas",
+      "en": "9046da16aea9"
+    },
+    "band.learning": {
+      "text": "Idioma que aprendes",
+      "en": "a1cfe479403b"
+    },
+    "band.address": {
+      "text": "Dirección web",
+      "en": "45099c558849"
+    },
+    "band.addressExamples": {
+      "text": "Escribe una dirección: {examples}, …",
+      "en": "c84654bc7936"
+    },
+    "band.addressPlain": {
+      "text": "Escribe una dirección…",
+      "en": "484463bc8817"
+    },
+    "band.slashHint": {
+      "text": "Pulsa / para saltar aquí",
+      "en": "d99da27fe4f8"
+    },
+    "band.view": {
+      "text": "Vista",
+      "en": "dcc839a4015c"
+    },
+    "band.viewTitle": {
+      "text": "Notas, columna en {own}, furigana",
+      "en": "4baef7a9e235"
+    },
+    "band.vocab": {
+      "text": "Vocabulario",
+      "en": "eebd90a046c6"
+    },
+    "band.vocabTitle": {
+      "text": "Tu vocabulario: todas las palabras que has consultado",
+      "en": "9aa66f1468a2"
+    },
+    "band.look": {
+      "text": "Aspecto y tamaño del texto",
+      "en": "122e4855d538"
+    },
+    "band.viewLook": {
+      "text": "Vista, aspecto y tamaño del texto",
+      "en": "be5d31379bf5"
+    },
+    "band.settings": {
+      "text": "Ajustes",
+      "en": "74a883a037bc"
+    },
+    "band.read": {
+      "text": "Leer",
+      "en": "9b9a8d05a7ec"
+    },
+    "band.readTitle": {
+      "text": "Leer (abrir esta dirección)",
+      "en": "9aeb4e9a83ed"
+    },
+    "view.notes": {
+      "text": "Notas",
+      "en": "8a7525b1492f"
+    },
+    "view.notesTitle": {
+      "text": "Cuántas notas al margen mostrar",
+      "en": "c6211e0a13a8"
+    },
+    "view.density.1": {
+      "text": "Esencial",
+      "en": "9c7d888055fb"
+    },
+    "view.density.2": {
+      "text": "Interesante",
+      "en": "048dbf862f19"
+    },
+    "view.density.3": {
+      "text": "A fondo",
+      "en": "d8efcd6227fb"
+    },
+    "view.english": {
+      "text": "{Own}",
+      "en": "0c206a23c467"
+    },
+    "view.englishTitle": {
+      "text": "Dónde va la traducción al {own}: en su propia columna o plegada bajo el texto",
+      "en": "904651c62a36"
+    },
+    "view.englishBeside": {
+      "text": "al lado",
+      "en": "5bcaffed4d27"
+    },
+    "view.englishUnder": {
+      "text": "debajo",
+      "en": "d767748a6037"
+    },
+    "view.furiganaTitle": {
+      "text": "Mostrar u ocultar el furigana (lecturas sobre los kanji)",
+      "en": "74b7894ddd79"
+    },
+    "look.head": {
+      "text": "Aspecto",
+      "en": "a0de5719f595"
+    },
+    "look.size": {
+      "text": "Tamaño del texto",
+      "en": "d68761cc1eb2"
+    },
+    "look.moreContrast": {
+      "text": "Más contraste",
+      "en": "0e20f694d5af"
+    },
+    "look.system": {
+      "text": "Sistema",
+      "en": "6725e7bbcd28"
+    },
+    "look.systemLong": {
+      "text": "Sistema (Papel de día, Noche de noche)",
+      "en": "2d94f622720a"
+    },
+    "look.paper": {
+      "text": "Papel",
+      "en": "35045eff549e"
+    },
+    "look.day": {
+      "text": "Día",
+      "en": "8f2364e11b8b"
+    },
+    "look.night": {
+      "text": "Noche",
+      "en": "4e9f8db8242b"
+    },
+    "look.sepia": {
+      "text": "Sepia",
+      "en": "7464e26f3870"
+    },
+    "size.standard": {
+      "text": "Normal",
+      "en": "ef6691545d2c"
+    },
+    "size.large": {
+      "text": "Grande",
+      "en": "ab80540d98d2"
+    },
+    "size.larger": {
+      "text": "Más grande",
+      "en": "b05e2520a37f"
+    },
+    "common.close": {
+      "text": "Cerrar",
+      "en": "7d9eb7acb13e"
+    },
+    "common.dismiss": {
+      "text": "Descartar",
+      "en": "48845bff334a"
+    },
+    "ws.filter": {
+      "text": "Filtrar…",
+      "en": "be331aa8d869"
+    },
+    "ws.filterLabel": {
+      "text": "Filtrar palabras",
+      "en": "57f3fcaf1883"
+    },
+    "ws.sort": {
+      "text": "Ordenar",
+      "en": "bec69036aa27"
+    },
+    "ws.sortRecent": {
+      "text": "Recientes",
+      "en": "690dbe9dc099"
+    },
+    "ws.sortCount": {
+      "text": "Más vistas",
+      "en": "cb45a62b76fb"
+    },
+    "ws.sortAlpha": {
+      "text": "A–Z",
+      "en": "f9f6c8502eb0"
+    },
+    "ws.hint": {
+      "text": "Cada palabra sobre la que dejas el puntero un rato se anota aquí en silencio, con una lista por idioma. Sin exámenes.",
+      "en": "16baef48a535"
+    },
+    "ws.hintTouch": {
+      "text": "Cada palabra que tocas se anota aquí en silencio, con una lista por idioma. Sin exámenes.",
+      "en": "2a681a148f08"
+    },
+    "ws.count.one": {
+      "text": "{count} palabra",
+      "en": "1f505cfa9d49"
+    },
+    "ws.count.other": {
+      "text": "{count} palabras",
+      "en": "caab29393482"
+    },
+    "ws.empty": {
+      "text": "Todavía nada. Pasa el puntero sobre palabras en {language} mientras lees.",
+      "en": "50110db3efa5"
+    },
+    "ws.emptyTouch": {
+      "text": "Todavía nada. Toca palabras en {language} mientras lees.",
+      "en": "474fa262fd55"
+    },
+    "set.level": {
+      "text": "Tu nivel",
+      "en": "5f0a4073704d"
+    },
+    "set.levelHelp": {
+      "text": "Las notas se escriben para este nivel. Al cambiarlo se anotan de nuevo los párrafos nuevos; las páginas ya leídas conservan sus notas.",
+      "en": "9ed470b1b309"
+    },
+    "set.ownSet": {
+      "text": "Ahora las traducciones y las notas se escriben en {language}.",
+      "en": "7b2169a25084"
+    },
+    "set.ownHelp": {
+      "text": "Las páginas ya leídas conservan su idioma hasta que vuelvas a leerlas, y tu vocabulario conserva sus significados. Tu propio idioma no se ofrece entre los idiomas para aprender.",
+      "en": "91f9c50b2280"
+    },
+    "set.ownLabel": {
+      "text": "Traducciones, significados y notas en",
+      "en": "8b5932901c29"
+    },
+    "set.own": {
+      "text": "Tu idioma",
+      "en": "beed0d967596"
+    },
+    "level.beginner": {
+      "text": "Principiante",
+      "en": "c865ebb3052c"
+    },
+    "level.intermediate": {
+      "text": "Intermedio",
+      "en": "3b1cfa63d7d9"
+    },
+    "level.returning": {
+      "text": "Retomándolo (lo aprendí hace tiempo)",
+      "en": "1efc3e2e624a"
+    },
+    "level.advanced": {
+      "text": "Avanzado",
+      "en": "9f088dbebd6c"
+    },
+    "level.set": {
+      "text": "Nivel de {language}: {level}. Los párrafos nuevos se anotarán para este nivel.",
+      "en": "db206ed7ab01"
+    },
+    "set.engine": {
+      "text": "Motor de anotación",
+      "en": "ea3a8923feb6"
+    },
+    "set.fallback": {
+      "text": "Si llega a un límite de uso, cambiar a",
+      "en": "74d6df9f3f19"
+    },
+    "set.fallbackNone": {
+      "text": "nada (parar y avisar)",
+      "en": "744b7e86acee"
+    },
+    "set.noModel": {
+      "text": "ningún modelo elegido",
+      "en": "b4927b2af79d"
+    },
+    "set.local": {
+      "text": "gratis, en este ordenador",
+      "en": "5c2be9bc21dd"
+    },
+    "set.paid": {
+      "text": "pago por uso",
+      "en": "abb2318ea6e4"
+    },
+    "set.ollama": {
+      "text": "Ollama",
+      "en": "eb82ef897693"
+    },
+    "set.ollamaHost": {
+      "text": "Dirección",
+      "en": "56ef8f20955f"
+    },
+    "set.ollamaLook": {
+      "text": "Buscar modelos",
+      "en": "3c9d15903284"
+    },
+    "set.ollamaModel": {
+      "text": "Modelo",
+      "en": "5e2c614c23f0"
+    },
+    "set.ollamaChoose": {
+      "text": "Elige un modelo",
+      "en": "78a7ab5e314a"
+    },
+    "set.ollamaOn": {
+      "text": "gratis, en {host}",
+      "en": "a728633a81ab"
+    },
+    "set.ollamaUnreachable": {
+      "text": "No se puede conectar con Ollama en {host}. ¿Está abierto en ese ordenador?",
+      "en": "c9e2663feae7"
+    },
+    "set.ollamaFound.one": {
+      "text": "Se encontró {count} modelo.",
+      "en": "44e758f5050f"
+    },
+    "set.ollamaFound.other": {
+      "text": "Se encontraron {count} modelos.",
+      "en": "9524a1e5dee0"
+    },
+    "set.ollamaNone": {
+      "text": "Ollama responde, pero aún no tiene modelos. En ese ordenador, ejecuta: ollama pull qwen3",
+      "en": "da7e4fcf44ed"
+    },
+    "set.ollamaHelp": {
+      "text": "Ollama puede funcionar en este ordenador o en otro de tu red doméstica. Para otro ordenador, escribe su dirección, por ejemplo 192.168.1.20. Ollama debe estar configurado allí para aceptar conexiones de tu red.",
+      "en": "715d95ec1bd8"
+    },
+    "set.engineChosen": {
+      "text": "Motor: {engine}",
+      "en": "076ba36271d8"
+    },
+    "set.spend": {
+      "text": "Motores de pago este mes:",
+      "en": "d0c66d211d16"
+    },
+    "set.spendHelp": {
+      "text": "El límite es {setting} en {where}, compartido por Claude y Gemini. Al llegar al límite se detienen; las páginas guardadas y los motores locales siguen funcionando.",
+      "en": "b2717fc90a2c"
+    },
+    "set.capWhereApp": {
+      "text": "settings.toml en la carpeta de datos de DunneLearn",
+      "en": "5764356daaf1"
+    },
+    "set.keys": {
+      "text": "Claves de API",
+      "en": "98aae8972102"
+    },
+    "set.keysHelp": {
+      "text": "Las claves se guardan en el llavero de este ordenador y no se vuelven a mostrar. Solo se envían a Anthropic o a Google.",
+      "en": "e33bc36670e4"
+    },
+    "key.stored": {
+      "text": "clave guardada",
+      "en": "ffa2533a3b26"
+    },
+    "key.none": {
+      "text": "sin clave",
+      "en": "a199dc8cce54"
+    },
+    "key.getOne": {
+      "text": "conseguir una",
+      "en": "1c23d6dadf7e"
+    },
+    "key.pasteNew": {
+      "text": "Pega una clave nueva",
+      "en": "73e7440f7d75"
+    },
+    "key.paste": {
+      "text": "Pega tu clave",
+      "en": "e3c28a4d426d"
+    },
+    "key.label": {
+      "text": "Clave de API de {engine}",
+      "en": "b9793c5c4bd4"
+    },
+    "key.save": {
+      "text": "Guardar",
+      "en": "1509f561f241"
+    },
+    "key.remove": {
+      "text": "Quitar",
+      "en": "c3812fc4acb8"
+    },
+    "set.history": {
+      "text": "Historial de lectura",
+      "en": "faf3288d5b9f"
+    },
+    "set.import": {
+      "text": "Copiar desde una carpeta de DunneLearn…",
+      "en": "53abab805f14"
+    },
+    "set.importHelp": {
+      "text": "Copia el historial, el vocabulario y las imágenes de la carpeta de datos de un DunneLearn anterior. Esa carpeta solo se lee, nunca se modifica.",
+      "en": "2098ace5de1f"
+    },
+    "set.importStarted": {
+      "text": "Elige tu carpeta de DunneLearn; copiar puede tardar un minuto si hay muchas imágenes…",
+      "en": "6b42f4453d98"
+    },
+    "set.look": {
+      "text": "Aspecto",
+      "en": "a0de5719f595"
+    },
+    "set.contrast": {
+      "text": "Contraste",
+      "en": "08795ba031bc"
+    },
+    "contrast.auto": {
+      "text": "Según el sistema",
+      "en": "936d0e6d9ddf"
+    },
+    "contrast.more": {
+      "text": "Más contraste",
+      "en": "0e20f694d5af"
+    },
+    "contrast.normal": {
+      "text": "Normal",
+      "en": "ef6691545d2c"
+    },
+    "set.textSize": {
+      "text": "Tamaño del texto",
+      "en": "d68761cc1eb2"
+    },
+    "set.motion": {
+      "text": "Movimiento",
+      "en": "8ca344247c18"
+    },
+    "motion.system": {
+      "text": "Según el sistema",
+      "en": "936d0e6d9ddf"
+    },
+    "motion.reduce": {
+      "text": "Reducir movimiento",
+      "en": "297ef4c79b4b"
+    },
+    "set.colours": {
+      "text": "Colores",
+      "en": "88f20221cac1"
+    },
+    "set.ui": {
+      "text": "Idioma de la interfaz",
+      "en": "8027f432a7fb"
+    },
+    "set.uiAuto": {
+      "text": "El de este ordenador ({language})",
+      "en": "c08f2ab0579e"
+    },
+    "set.uiFollow": {
+      "text": "El idioma que estoy aprendiendo",
+      "en": "b706953e09e8"
+    },
+    "set.uiHelp": {
+      "text": "Los textos de DunneLearn. Las páginas que lees conservan su propio idioma.",
+      "en": "bc4eeba4dc97"
+    },
+    "set.editWording": {
+      "text": "Editar textos…",
+      "en": "4e5259c6d1ce"
+    },
+    "wording.title": {
+      "text": "Editar textos",
+      "en": "57662ed4cb24"
+    },
+    "wording.search": {
+      "text": "Buscar en los textos…",
+      "en": "5619a2e43d44"
+    },
+    "wording.help": {
+      "text": "Los cambios se aplican al instante y solo se guardan en este dispositivo. Expórtalos para compartir una corrección.",
+      "en": "e718a9584983"
+    },
+    "wording.english": {
+      "text": "Inglés",
+      "en": "ba118bf7fc9c"
+    },
+    "wording.edited": {
+      "text": "editado",
+      "en": "1fb9f4097256"
+    },
+    "wording.reset": {
+      "text": "Restablecer",
+      "en": "daee7606b339"
+    },
+    "wording.none": {
+      "text": "No hay coincidencias.",
+      "en": "32ab4da69c2b"
+    },
+    "wording.placeholders": {
+      "text": "Conserva estos en el texto: {names}",
+      "en": "600cfcd9e081"
+    },
+    "wording.export": {
+      "text": "Exportar",
+      "en": "3664895579f0"
+    },
+    "wording.exportHelp": {
+      "text": "Las correcciones para {language}, listas para static/i18n/{code}.override.json:",
+      "en": "1f8197db0a22"
+    },
+    "wording.copy": {
+      "text": "Copiar",
+      "en": "e21f935f11d7"
+    },
+    "wording.copied": {
+      "text": "Copiado.",
+      "en": "d249818eccab"
+    },
+    "legend.plainWord": {
+      "text": "llano",
+      "en": "a116c9ed46d6"
+    },
+    "legend.casual": {
+      "text": "{example} las palabras coloquiales no van subrayadas;",
+      "en": "fd0c3b2e1504"
+    },
+    "legend.polite": {
+      "text": "cortés",
+      "en": "cad2a80df44e"
+    },
+    "legend.honorific": {
+      "text": "honorífico",
+      "en": "abb5496318f5"
+    },
+    "legend.humble": {
+      "text": "humilde",
+      "en": "851d3fcf9fe6"
+    },
+    "legend.masc": {
+      "text": "masc.",
+      "en": "d4f0ad6994ad"
+    },
+    "legend.fem": {
+      "text": "fem.",
+      "en": "512c0fa7a152"
+    },
+    "legend.neut": {
+      "text": "neutro",
+      "en": "a98eb1203f3e"
+    },
+    "legend.plural": {
+      "text": "plural",
+      "en": "61d58cbe5bad"
+    },
+    "legend.gender": {
+      "text": "subrayado = género",
+      "en": "b6c520f4d043"
+    },
+    "legend.noteNumbers": {
+      "text": "{example} número de color = nota al margen del mismo color; pasa el puntero sobre uno para emparejarlos",
+      "en": "942418815b64"
+    },
+    "legend.noteNumbersTouch": {
+      "text": "{example} número de color = nota al margen del mismo color; toca el número para ir a su nota",
+      "en": "a86479bdd246"
+    },
+    "legend.say": {
+      "text": "{example} pasa el puntero sobre una frase en {language} y haz clic para oírla",
+      "en": "a37b6f35f995"
+    },
+    "legend.sayTouch": {
+      "text": "{example} tócalo junto a una frase en {language} para oírla",
+      "en": "3c14a3a47c80"
+    },
+    "legend.original": {
+      "text": "{example} columna sombreada = el texto original",
+      "en": "0c3708b3f2a2"
+    },
+    "home.englishTo": {
+      "text": "Inglés → {language}",
+      "en": "263bf8667748"
+    },
+    "home.setupTitle": {
+      "text": "Dos pasos antes de empezar",
+      "en": "bf3ef2bb9891"
+    },
+    "home.setupEngineBold": {
+      "text": "Elige un motor de anotación",
+      "en": "6cc300f803ad"
+    },
+    "home.setupEngine": {
+      "text": "{bold} en ⚙ Ajustes: Claude o Gemini (con tu propia clave), u Ollama en este u otro ordenador.",
+      "en": "54748a82399b"
+    },
+    "home.setupNow": {
+      "text": "Ahora: {engine}. {reason}",
+      "en": "b4ff9288edee"
+    },
+    "home.setupLevelBold": {
+      "text": "Indica tu nivel",
+      "en": "661935b5bcab"
+    },
+    "home.setupLevel": {
+      "text": "{bold} de {language}, para que las notas se ajusten a ti.",
+      "en": "266019700916"
+    },
+    "home.openSettings": {
+      "text": "Abrir ajustes",
+      "en": "ca381c1e76e6"
+    },
+    "home.tagline": {
+      "text": "Lee lo que quieras. {Own} a la izquierda, {language} anotado a la derecha, notas al margen.",
+      "en": "07eb5a8f4b93"
+    },
+    "home.image": {
+      "text": "Leer una imagen",
+      "en": "45ec20e9e4f8"
+    },
+    "home.imageHint": {
+      "text": "una página de manga, un cómic o una foto",
+      "en": "2e3ebfd8edfb"
+    },
+    "home.dropBold": {
+      "text": "Suelta una imagen aquí",
+      "en": "fed4ae07777f"
+    },
+    "home.dropTouch": {
+      "text": "Toca para elegir una imagen, o pega una",
+      "en": "7635fb727910"
+    },
+    "home.drop": {
+      "text": "{bold}, pégala ({paste}) o haz clic para elegir una.",
+      "en": "97dfa08faafe"
+    },
+    "home.dropHelp": {
+      "text": "El motor lee los bocadillos en orden (de derecha a izquierda en el manga). Tarda alrededor de un minuto.",
+      "en": "073c38bae72a"
+    },
+    "home.paste": {
+      "text": "Pegar un texto",
+      "en": "9328724b4cf1"
+    },
+    "home.pasteTitle": {
+      "text": "Título (opcional)",
+      "en": "8280fbd6bcff"
+    },
+    "home.pastePlaceholder": {
+      "text": "Pega un texto en {language} o en {own}: un correo, un artículo, un cómic…",
+      "en": "7baf1ba93fa0"
+    },
+    "home.recent": {
+      "text": "Leído recientemente",
+      "en": "4689c7bc0c4f"
+    },
+    "host.image": {
+      "text": "imagen",
+      "en": "6105d6cc76af"
+    },
+    "host.pasted": {
+      "text": "pegado",
+      "en": "88ca6100013c"
+    },
+    "image.readingBold": {
+      "text": "Leyendo la imagen",
+      "en": "c74e396e5ff9"
+    },
+    "image.readingHelp": {
+      "text": "Buscando el texto y poniéndolo en orden de lectura. Tarda alrededor de un minuto.",
+      "en": "294aafa6542b"
+    },
+    "image.fileUnreadable": {
+      "text": "No se pudo leer ese archivo.",
+      "en": "66cc390c1bcf"
+    },
+    "read.loading": {
+      "text": "Cargando",
+      "en": "dc380888c4e2"
+    },
+    "read.failed": {
+      "text": "Algo salió mal.",
+      "en": "d5c59b473d96"
+    },
+    "read.failedTip": {
+      "text": "Consejo: copia el texto y usa “{paste}” en la página de inicio.",
+      "en": "e224d7dd7001"
+    },
+    "read.backHome": {
+      "text": "Volver a la página de inicio",
+      "en": "c3da135ae1e7"
+    },
+    "origin.target": {
+      "text": "Original: {language}",
+      "en": "ef0b12e8f197"
+    },
+    "origin.targetSub": {
+      "text": "· {Own}: una traducción",
+      "en": "4666913c6940"
+    },
+    "origin.targetTitle": {
+      "text": "Escrito en {language}; el {own} es una traducción",
+      "en": "4b4bdd9517fa"
+    },
+    "origin.en": {
+      "text": "Original en {own}",
+      "en": "a9fedf53d4e6"
+    },
+    "origin.enSub": {
+      "text": "· el {language} es una traducción",
+      "en": "b4407cb189e8"
+    },
+    "origin.enTitle": {
+      "text": "Escrito en {own}; el {language} está escrito para ti",
+      "en": "d96fe0e80fc7"
+    },
+    "origin.other": {
+      "text": "Otro idioma",
+      "en": "e901fd851e65"
+    },
+    "origin.otherSub": {
+      "text": "· ambas columnas son traducciones",
+      "en": "6402c6e31816"
+    },
+    "read.enlarge": {
+      "text": "Haz clic para ampliar",
+      "en": "ac169cea45b5"
+    },
+    "read.enlargeTouch": {
+      "text": "Toca para ampliar",
+      "en": "d7c60917ded2"
+    },
+    "read.pictureMissing": {
+      "text": "(falta la imagen)",
+      "en": "586985cbe21c"
+    },
+    "col.english": {
+      "text": "{Own}",
+      "en": "0c206a23c467"
+    },
+    "col.original": {
+      "text": "{column} · Original",
+      "en": "f60dea203022"
+    },
+    "col.notes": {
+      "text": "Notas al margen",
+      "en": "814efd17c7ea"
+    },
+    "read.more": {
+      "text": "Seguir leyendo · más en este sitio",
+      "en": "52a2a87c6aec"
+    },
+    "read.otherLang": {
+      "text": "Esta página está en {other}, pero estás leyendo en {language}.",
+      "en": "e1afde99b508"
+    },
+    "read.switchTo": {
+      "text": "Cambiar a {language}",
+      "en": "e74b4e0cb2ca"
+    },
+    "read.anyway": {
+      "text": "Leerla en {language} de todos modos",
+      "en": "04c74c318ccc"
+    },
+    "read.open": {
+      "text": "leer →",
+      "en": "68422f9089e3"
+    },
+    "read.translating": {
+      "text": "traduciendo",
+      "en": "8f0c5da76a8d"
+    },
+    "prog.queued": {
+      "text": "esperando su turno",
+      "en": "3f7894c9311d"
+    },
+    "prog.loading": {
+      "text": "cargando {model}",
+      "en": "dc475b1e1919"
+    },
+    "prog.loadingOn": {
+      "text": "cargando {model} en {place}",
+      "en": "fdf3b8270fae"
+    },
+    "prog.writing.one": {
+      "text": "{count} token escrito",
+      "en": "f4049b7eaeba"
+    },
+    "prog.writing.other": {
+      "text": "{count} tokens escritos",
+      "en": "3d93a117b99b"
+    },
+    "prog.rate": {
+      "text": "{rate} por segundo",
+      "en": "0597e5d22a76"
+    },
+    "prog.usually": {
+      "text": "normalmente unos {time}",
+      "en": "7c5e41617ab9"
+    },
+    "prog.slower": {
+      "text": "Más lento de lo normal: puede que el ordenador que lo ejecuta esté ocupado o le falte memoria.",
+      "en": "f7c06d61a2a9"
+    },
+    "prog.partial": {
+      "text": "Solo el {pct} % de {model} cabe en la tarjeta gráfica de ese ordenador, así que funciona muy despacio.",
+      "en": "a1e6bf2cff88"
+    },
+    "read.retry": {
+      "text": "reintentar",
+      "en": "06b29bb31881"
+    },
+    "read.usageLimit": {
+      "text": "{engine} ha llegado a un límite de uso. {message}",
+      "en": "99ad43450a85"
+    },
+    "read.theEngine": {
+      "text": "El motor",
+      "en": "daf077533cdd"
+    },
+    "read.useInstead": {
+      "text": "Usar {engine} por ahora",
+      "en": "738aea8215f5"
+    },
+    "read.capCached": {
+      "text": "{message} Las páginas guardadas siguen funcionando.",
+      "en": "c20cf705f3cb"
+    },
+    "read.fallbackNote": {
+      "text": "{from} ha llegado a un límite de uso. Usando {to} por ahora.",
+      "en": "54b5ae962f2b"
+    },
+    "read.say": {
+      "text": "Escuchar",
+      "en": "0791ec684798"
+    },
+    "read.sayLabel": {
+      "text": "Leer esta frase en voz alta",
+      "en": "eb343c64a73f"
+    },
+    "read.depth": {
+      "text": "profundidad",
+      "en": "ded32129b05b"
+    },
+    "read.depthTip": {
+      "text": "Profundidad: ●○○ esencial, ●●○ interesante, ●●● para frikis",
+      "en": "df38df82e95a"
+    },
+    "trust.title": {
+      "text": "Escrito por {model}, un modelo más pequeño. Puede cometer errores gramaticales, así que compruébalo antes de fiarte.",
+      "en": "1585aaad65ef"
+    },
+    "trust.smallerModel": {
+      "text": "un modelo más pequeño",
+      "en": "7ab8b5a1182e"
+    },
+    "trust.tag": {
+      "text": "{model} · compruébalo",
+      "en": "61274e2f00b9"
+    },
+    "trust.local": {
+      "text": "Modelo local",
+      "en": "ea815782df64"
+    },
+    "trust.line": {
+      "text": "Escrito por un modelo más pequeño; puede cometer errores gramaticales.",
+      "en": "40cb1b58f979"
+    },
+    "boot.unreachable": {
+      "text": "No se puede conectar con el servidor: {message}",
+      "en": "2eb63b3b63bf"
+    },
+    "card.reading": {
+      "text": "Lectura",
+      "en": "463816d07097"
+    },
+    "card.romaji": {
+      "text": "Romaji",
+      "en": "736585b6da3b"
+    },
+    "card.politeness": {
+      "text": "Cortesía",
+      "en": "8b8c9512a8d8"
+    },
+    "card.case": {
+      "text": "Caso",
+      "en": "15f86e24ed25"
+    },
+    "card.role": {
+      "text": "Función",
+      "en": "14736a2eb9f4"
+    },
+    "card.form": {
+      "text": "Forma",
+      "en": "2e0e960ab320"
+    },
+    "card.plural": {
+      "text": "Plural",
+      "en": "18fb6be3366c"
+    },
+    "card.pluralNone": {
+      "text": "ninguno",
+      "en": "140bedbf9c3f"
+    },
+    "card.pinned": {
+      "text": "fijada · Esc",
+      "en": "72e39598947f"
+    },
+    "card.pinnedTouch": {
+      "text": "toca en otro sitio para cerrar",
+      "en": "a86f39bf610b"
+    },
+    "card.clickToPin": {
+      "text": "clic para fijar",
+      "en": "1e2343ba115c"
+    },
+    "card.seen": {
+      "text": "Vista {count}×",
+      "en": "84f351a03817"
+    },
+    "card.new": {
+      "text": "Palabra nueva",
+      "en": "fa4afe320ab0"
+    },
+    "politeness.casual": {
+      "text": "coloquial (forma llana)",
+      "en": "05d62294d4ab"
+    },
+    "politeness.polite": {
+      "text": "cortés (です/ます)",
+      "en": "a02657bf04cf"
+    },
+    "politeness.honorific": {
+      "text": "honorífico: eleva a la otra persona",
+      "en": "f70b0dc38dc0"
+    },
+    "politeness.humble": {
+      "text": "humilde: rebaja a quien habla",
+      "en": "b697fea8931d"
+    },
+    "pos.noun": {
+      "text": "sustantivo",
+      "en": "1351d52cee6c"
+    },
+    "pos.verb": {
+      "text": "verbo",
+      "en": "6806f86a17f0"
+    },
+    "pos.adj": {
+      "text": "adjetivo",
+      "en": "2f2473fd837c"
+    },
+    "pos.adv": {
+      "text": "adverbio",
+      "en": "cf1fd59bdb95"
+    },
+    "pos.art": {
+      "text": "artículo",
+      "en": "84393add8c48"
+    },
+    "pos.prep": {
+      "text": "preposición",
+      "en": "9aeb4569988b"
+    },
+    "pos.pron": {
+      "text": "pronombre",
+      "en": "d890b4d72827"
+    },
+    "pos.conj": {
+      "text": "conjunción",
+      "en": "12abd6fbac0f"
+    },
+    "pos.part": {
+      "text": "partícula",
+      "en": "1d1d155e7584"
+    },
+    "pos.num": {
+      "text": "número",
+      "en": "12886f9d0005"
+    },
+    "pos.name": {
+      "text": "nombre propio",
+      "en": "82a3537ff0db"
+    },
+    "pos.particle": {
+      "text": "partícula",
+      "en": "1d1d155e7584"
+    },
+    "pos.aux": {
+      "text": "auxiliar",
+      "en": "49143cc866b6"
+    },
+    "pos.counter": {
+      "text": "contador",
+      "en": "efe899c74558"
+    },
+    "pos.interj": {
+      "text": "interjección",
+      "en": "516d940fda36"
+    },
+    "pos.onomatopoeia": {
+      "text": "onomatopeya",
+      "en": "e615658895cf"
+    },
+    "kind.grammar": {
+      "text": "Gramática",
+      "en": "1325f21d338c"
+    },
+    "kind.word_order": {
+      "text": "Orden de las palabras",
+      "en": "6cab2d8cd0db"
+    },
+    "kind.case": {
+      "text": "Caso",
+      "en": "15f86e24ed25"
+    },
+    "kind.etymology": {
+      "text": "Etimología",
+      "en": "205245c40ba6"
+    },
+    "kind.false_friend": {
+      "text": "Falso amigo",
+      "en": "2ba796d5b7a9"
+    },
+    "kind.register": {
+      "text": "Registro",
+      "en": "bb7234ec1245"
+    },
+    "kind.business": {
+      "text": "Negocios",
+      "en": "76f68a75f01e"
+    },
+    "kind.idiom": {
+      "text": "Modismo",
+      "en": "fa6ccfd3053c"
+    },
+    "kind.compound": {
+      "text": "Palabra compuesta",
+      "en": "b13b4bbd622c"
+    },
+    "kind.regional": {
+      "text": "Regional",
+      "en": "299a03b1d559"
+    },
+    "kind.culture": {
+      "text": "Cultura",
+      "en": "51d7a2ae4335"
+    },
+    "kind.spelling": {
+      "text": "Ortografía",
+      "en": "3274f5642387"
+    },
+    "kind.pronunciation": {
+      "text": "Pronunciación",
+      "en": "75cb1e131c47"
+    },
+    "kind.phrasal_verb": {
+      "text": "Verbo frasal",
+      "en": "c6ecfcb03a4c"
+    },
+    "kind.agreement": {
+      "text": "Concordancia",
+      "en": "2dff10f6a8b7"
+    },
+    "kind.subjunctive": {
+      "text": "Subjuntivo",
+      "en": "05ba186b1cc6"
+    },
+    "kind.liaison": {
+      "text": "Enlace",
+      "en": "8bc13e79d11c"
+    },
+    "kind.ser_estar": {
+      "text": "Ser / estar",
+      "en": "3e9f747595c6"
+    },
+    "kind.kanji": {
+      "text": "Kanji",
+      "en": "45f62a351dc1"
+    },
+    "kind.particle": {
+      "text": "Partícula",
+      "en": "d84519c5278a"
+    },
+    "kind.conjugation": {
+      "text": "Conjugación",
+      "en": "2c1e80268124"
+    },
+    "kind.keigo": {
+      "text": "Keigo",
+      "en": "2871ae1b3676"
+    },
+    "kind.counter": {
+      "text": "Contador",
+      "en": "a78cfdf4acfc"
+    },
+    "kind.onomatopoeia": {
+      "text": "Efecto de sonido",
+      "en": "862698f838e3"
+    },
+    "kind.character_voice": {
+      "text": "Voz del personaje",
+      "en": "832bcd2a63da"
+    },
+    "kind.slang": {
+      "text": "Argot",
+      "en": "bf5b68779c39"
+    },
+    "say.noSpeech": {
+      "text": "Este navegador no puede hablar. Prueba con Safari o Chrome.",
+      "en": "1b532d52a11b"
+    },
+    "say.noVoice": {
+      "text": "No hay ninguna voz en {language} instalada, así que puede sonar mal. Añade una en Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces → {language} (por ejemplo {voice}).",
+      "en": "87e177c4db10"
+    },
+    "say.noVoiceIos": {
+      "text": "No hay ninguna voz en {language} instalada, así que puede sonar mal. Añade una en Ajustes → Accesibilidad → Contenido leído → Voces → {language} (por ejemplo {voice}).",
+      "en": "1613b1f04743"
+    },
+    "splash.prepare": {
+      "text": "Preparando",
+      "en": "9c508bc48078"
+    },
+    "splash.import": {
+      "text": "Copiando tu historial de lectura",
+      "en": "73eca9226769"
+    },
+    "splash.languages": {
+      "text": "Cargando idiomas",
+      "en": "755a482a4139"
+    },
+    "splash.settings": {
+      "text": "Leyendo ajustes",
+      "en": "8bbdec5fe9eb"
+    },
+    "splash.library": {
+      "text": "Abriendo tu biblioteca",
+      "en": "959f11d85a34"
+    },
+    "splash.engines": {
+      "text": "Comprobando motores",
+      "en": "84b4d458946e"
+    },
+    "splash.active": {
+      "text": "en curso",
+      "en": "dd5ace9e018d"
+    },
+    "splash.done": {
+      "text": "listo",
+      "en": "a4c3ed04a95a"
+    },
+    "splash.error": {
+      "text": "error",
+      "en": "5d28a90f4498"
+    },
+    "err.hint.missing.script": {
+      "text": "Ejecuta set-api-key.command y reinicia.",
+      "en": "ff95fde8606d"
+    },
+    "err.hint.missing.app": {
+      "text": "Guárdala en ⚙ → Claves de API.",
+      "en": "cda9161a8c49"
+    },
+    "err.hint.rejected.script": {
+      "text": "Vuelve a guardarla con set-api-key.command y reinicia DunneLearn.",
+      "en": "704bf8535732"
+    },
+    "err.hint.rejected.app": {
+      "text": "Guarda una nueva en ⚙ → Claves de API.",
+      "en": "a7c4cbc54b5c"
+    },
+    "err.noKey": {
+      "text": "No hay ninguna clave de API de {engine} guardada.",
+      "en": "a628dd719ca4"
+    },
+    "err.refused": {
+      "text": "{engine} ha rechazado hacer esto.",
+      "en": "9257c4b0ae81"
+    },
+    "err.tooLong": {
+      "text": "Demasiado largo para procesarlo de una vez.",
+      "en": "6d2c6a0449d2"
+    },
+    "err.noAnswer": {
+      "text": "{engine} no devolvió ninguna respuesta.",
+      "en": "90766c484c6c"
+    },
+    "err.badShape": {
+      "text": "La respuesta de {engine} no tenía la forma esperada: {message}",
+      "en": "142923c01749"
+    },
+    "err.noStudy": {
+      "text": "{engine} no puede hacer tareas de estudio.",
+      "en": "bbd596661a49"
+    },
+    "err.apiUnreachable": {
+      "text": "No se pudo conectar con la API de {service}.",
+      "en": "deb276cdf6ef"
+    },
+    "err.spendCap": {
+      "text": "Se ha alcanzado el límite de gasto mensual de ${cap}. Si quieres, sube monthly_cap_usd en config.toml.",
+      "en": "3ffd07137006"
+    },
+    "err.claudeKeyRejected": {
+      "text": "Anthropic rechazó la clave de API ({message}).",
+      "en": "dcd05f30544b"
+    },
+    "err.claudeKeyForbidden": {
+      "text": "La clave de API no tiene permiso para esto: {message}",
+      "en": "9acd655c1ff2"
+    },
+    "err.claudeRateLimit": {
+      "text": "Se alcanzó el límite de solicitudes de la API de Anthropic; vuelve a intentarlo en un momento.",
+      "en": "b03c81f1ca12"
+    },
+    "err.claudeCredits": {
+      "text": "Se agotaron los créditos de la API de Anthropic.",
+      "en": "f7c2404bab16"
+    },
+    "err.claudeApiError": {
+      "text": "Error de la API {status}: {message}",
+      "en": "612b02b28d88"
+    },
+    "err.geminiThinking": {
+      "text": "[gemini] thinking = '{value}' no es válido: usa minimal, low, medium o high en config.toml.",
+      "en": "230c2d83353d"
+    },
+    "err.geminiKeyRejected": {
+      "text": "Google rechazó la clave de API de Gemini.",
+      "en": "b8ef779b2632"
+    },
+    "err.geminiBilling": {
+      "text": "La facturación de Gemini necesita atención en Google AI Studio.",
+      "en": "bae6bf69a76b"
+    },
+    "err.geminiRateLimit": {
+      "text": "Se alcanzó el límite de solicitudes o la cuota diaria de Gemini; vuelve a intentarlo más tarde.",
+      "en": "7f16b70655e1"
+    },
+    "err.geminiKeyForbidden": {
+      "text": "La clave de API de Gemini no tiene permiso para esto: {message}",
+      "en": "1cac7a9e7dd3"
+    },
+    "err.geminiModel": {
+      "text": "No se encontró el modelo de Gemini; revisa [gemini] model en config.toml: {message}",
+      "en": "bd000679153a"
+    },
+    "err.geminiApiError": {
+      "text": "Error de la API de Gemini {status}: {message}",
+      "en": "f2a1456f0015"
+    },
+    "err.ollamaNoModelSetup": {
+      "text": "No hay ningún modelo de Ollama elegido. Instala uno (por ejemplo: ollama pull qwen3) y elígelo en Ajustes, en Motores.",
+      "en": "4b749e90ae9d"
+    },
+    "err.ollamaNoModel": {
+      "text": "No hay ningún modelo de Ollama elegido: elige uno en Ajustes, en Motores.",
+      "en": "e6c5fb152a6a"
+    },
+    "err.ollamaNotRunning": {
+      "text": "Ollama no está en marcha en {host}. Abre la app de Ollama o revisa la dirección en Ajustes y vuelve a intentarlo.",
+      "en": "d992b14b8147"
+    },
+    "err.ollamaNotInstalled": {
+      "text": "El modelo {model} no está instalado. Ejecuta: ollama pull {model}",
+      "en": "cd212df51fdf"
+    },
+    "err.ollamaTimeout": {
+      "text": "Ollama tardó más de {seconds} s. Quizá un modelo más pequeño vaya mejor en este equipo.",
+      "en": "649921d1441f"
+    },
+    "err.ollamaUnreachable": {
+      "text": "No se pudo conectar con Ollama en {host}. ¿Está en marcha?",
+      "en": "00979191d07a"
+    },
+    "err.ollamaError": {
+      "text": "Error de Ollama {status}: {message}",
+      "en": "a13e71c42c13"
+    },
+    "err.ollamaContext": {
+      "text": "Demasiado largo para el contexto de este modelo ({numCtx} tokens); sube [ollama] num_ctx, por ejemplo a 32768.",
+      "en": "48e7da7ce385"
+    },
+    "err.ollamaNoVision": {
+      "text": "El modelo de Ollama {model} no puede leer imágenes. Para imágenes, usa un modelo con visión u otro motor.",
+      "en": "2227ec4576fb"
+    },
+    "err.ollamaPartial": {
+      "text": "Solo el {pct} % de {model} cabe en la tarjeta gráfica del ordenador donde funciona Ollama, así que va muy despacio. Un modelo más pequeño será mucho más rápido.",
+      "en": "597c98d743b8"
+    },
+    "err.ollamaStalled": {
+      "text": "Ollama dejó de responder durante {seconds} s. Puede que el ordenador que lo ejecuta esté ocupado, en reposo o sin memoria.",
+      "en": "33e579766023"
+    },
+    "err.ollamaBadHost": {
+      "text": "«{host}» no es una dirección que DunneLearn pueda usar. Escribe algo como 192.168.1.20 o http://192.168.1.20:11434.",
+      "en": "647d16ce325a"
+    },
+    "err.ollamaBadModel": {
+      "text": "«{model}» no es un nombre de modelo de Ollama.",
+      "en": "b532eba66b82"
+    },
+    "err.redditNotFeed": {
+      "text": "Reddit envió algo que no es un feed.",
+      "en": "f680fce00a15"
+    },
+    "err.redditEmpty": {
+      "text": "Aquí no hay nada que leer (subreddit vacío o privado).",
+      "en": "a94082bb9e10"
+    },
+    "err.noText": {
+      "text": "No se encontró texto legible en esta página (puede tener muro de pago o necesitar JavaScript).",
+      "en": "f3d2bb30387b"
+    },
+    "err.pasteEmpty": {
+      "text": "Nada que leer: el texto pegado estaba vacío.",
+      "en": "0b646e67f2fb"
+    },
+    "err.imageEmpty": {
+      "text": "No se encontró texto legible en esa imagen.",
+      "en": "c12327508864"
+    },
+    "err.siteUnreachable": {
+      "text": "No se pudo conectar con el sitio: {cause}",
+      "en": "0ddf96a61d15"
+    },
+    "err.siteTooMany": {
+      "text": "El sitio dice «demasiadas solicitudes». Espera un minuto y pulsa recargar.",
+      "en": "c115efc7ee3f"
+    },
+    "err.siteStatus": {
+      "text": "El sitio respondió {status}.",
+      "en": "161c4596f799"
+    },
+    "err.notHtml": {
+      "text": "No es una página web ({type}).",
+      "en": "07943e39eb7f"
+    },
+    "err.pageTooBig": {
+      "text": "Esta página es demasiado grande para DunneLearn (más de {mb} MB). Puedes copiar la parte que quieras y pegarla en la página de inicio.",
+      "en": "85922972215c"
+    },
+    "err.imageUnreadable": {
+      "text": "No se pudo leer esa imagen.",
+      "en": "473b21eba44f"
+    },
+    "err.imageType": {
+      "text": "Usa una imagen PNG, JPEG, WebP o GIF.",
+      "en": "0fd00a5a98d9"
+    },
+    "err.imageTooBig": {
+      "text": "Imágenes de hasta {mb} MB, por favor.",
+      "en": "d7046a852d6c"
+    },
+    "err.pageGone": {
+      "text": "Ese texto o esa imagen ya no está disponible.",
+      "en": "8f03262ebf73"
+    },
+    "set.sections": {
+      "text": "Secciones de los ajustes",
+      "en": "e26d51d36781"
+    },
+    "set.sec.reading": {
+      "text": "Lectura",
+      "en": "463816d07097"
+    },
+    "set.sec.engines": {
+      "text": "Motores",
+      "en": "b9bf0c84842b"
+    },
+    "set.sec.appearance": {
+      "text": "Apariencia",
+      "en": "3907fa7f8072"
+    },
+    "set.sec.a11y": {
+      "text": "Accesibilidad",
+      "en": "d3368cbffe23"
+    },
+    "set.a11yHelp": {
+      "text": "Lo que DunneLearn garantiza, sus límites conocidos y todas las teclas.",
+      "en": "f1d4de92cb18"
+    },
+    "set.a11yOpen": {
+      "text": "Accesibilidad y teclas",
+      "en": "491946195eab"
+    },
+    "card.enterToPin": {
+      "text": "Intro para fijar",
+      "en": "dcd0eb0ca44e"
+    },
+    "live.progress.one": {
+      "text": "{done} de {count} párrafo traducido",
+      "en": "c3590abcd1ab"
+    },
+    "live.progress.other": {
+      "text": "{done} de {count} párrafos traducidos",
+      "en": "d8d6e21d385f"
+    },
+    "live.done.one": {
+      "text": "El párrafo está traducido",
+      "en": "bc06d0f51ffb"
+    },
+    "live.done.other": {
+      "text": "Los {count} párrafos están traducidos",
+      "en": "c635d5bfed1f"
+    },
+    "a11y.title": {
+      "text": "Accesibilidad",
+      "en": "d3368cbffe23"
+    },
+    "a11y.intro": {
+      "text": "Lo que DunneLearn promete a todas las personas que leen con él, lo que aún no puede prometer y las teclas que funcionan en todas partes.",
+      "en": "93493780f656"
+    },
+    "a11y.guarantees": {
+      "text": "Lo que DunneLearn garantiza",
+      "en": "e84cde31db99"
+    },
+    "a11y.g.contrastHead": {
+      "text": "Contraste comprobado",
+      "en": "ffd61decd1b7"
+    },
+    "a11y.g.contrast": {
+      "text": "Cada par de colores de cada aspecto se comprueba cada vez que se compila DunneLearn. El texto destaca sobre su fondo al menos 4,5 a 1, y al menos 7 a 1 con «Más contraste».",
+      "en": "c95bfe598aab"
+    },
+    "a11y.g.sizeHead": {
+      "text": "Tamaños de texto",
+      "en": "6f19fd8763f3"
+    },
+    "a11y.g.size": {
+      "text": "Normal, Grande y Más grande escalan toda la página, botones y márgenes además de las palabras, para que nada se solape ni se corte.",
+      "en": "d6218029099c"
+    },
+    "a11y.g.motionHead": {
+      "text": "Movimiento",
+      "en": "8ca344247c18"
+    },
+    "a11y.g.motion": {
+      "text": "«Reducir movimiento», aquí o en los ajustes del ordenador, desactiva todas las animaciones. Todo sigue funcionando, solo que sin transición.",
+      "en": "0219db5c522d"
+    },
+    "a11y.g.keyboardHead": {
+      "text": "Teclado",
+      "en": "2316810a5de3"
+    },
+    "a11y.g.keyboard": {
+      "text": "Todo se puede hacer sin ratón. Lo que aparece al señalar algo, como una ficha de palabra o las palabras de una nota, también aparece al llegar con el teclado. Escape cierra lo último que se abrió.",
+      "en": "d7ad61854f81"
+    },
+    "a11y.g.colourHead": {
+      "text": "El color nunca es la única señal",
+      "en": "604e32d519ae"
+    },
+    "a11y.g.colour": {
+      "text": "El género o la cortesía de una palabra también figuran en su ficha, y cada nota muestra su número y nombra su tipo.",
+      "en": "c2e685d2ffe0"
+    },
+    "a11y.g.readerHead": {
+      "text": "Lectores de pantalla",
+      "en": "6afaae5d24b6"
+    },
+    "a11y.g.reader": {
+      "text": "Un enlace de salto lleva directamente a la página. La banda, sus botones de página, la página y cada panel son regiones con nombre. El progreso de la traducción y los avisos se leen sin interrumpir.",
+      "en": "24525a8d73cf"
+    },
+    "a11y.limits": {
+      "text": "Límites conocidos",
+      "en": "021bd19116af"
+    },
+    "a11y.l.fonts": {
+      "text": "El japonés se muestra con la fuente japonesa del ordenador, no con una incluida en DunneLearn, así que su forma y grosor pueden diferir un poco del resto de la página.",
+      "en": "2f01ec8a0b41"
+    },
+    "a11y.l.model": {
+      "text": "Las traducciones, notas y fichas de palabras las escribe un modelo de IA y pueden contener errores. Las notas de modelos pequeños llevan la etiqueta «compruébalo».",
+      "en": "1d6011d625d2"
+    },
+    "a11y.l.voices": {
+      "text": "La lectura en voz alta usa las voces instaladas en el ordenador. Sin una voz para el idioma, queda en silencio o suena mal.",
+      "en": "afd8cf1bda7a"
+    },
+    "a11y.l.touchSelect": {
+      "text": "En una pantalla táctil, el texto que estás aprendiendo no se puede seleccionar ni copiar, así que un toque siempre abre su tarjeta de palabra. El {own} sí se puede seleccionar.",
+      "en": "74de4d92b485"
+    },
+    "a11y.keys": {
+      "text": "Teclas",
+      "en": "f0d66a79c138"
+    },
+    "a11y.keyCol": {
+      "text": "Tecla",
+      "en": "99a52df3ff3d"
+    },
+    "a11y.actionCol": {
+      "text": "Qué hace",
+      "en": "c74ea9dc9cd2"
+    },
+    "a11y.or": {
+      "text": "o",
+      "en": "7175517a370b"
+    },
+    "keys.slash": {
+      "text": "Ir al campo de dirección",
+      "en": "491a56cad82e"
+    },
+    "keys.help": {
+      "text": "Abrir esta página",
+      "en": "5bdf28cd6fac"
+    },
+    "keys.escape": {
+      "text": "Cerrar la ficha de palabra, un menú o un panel, el último abierto primero, y volver a donde estabas. En un repaso: salir",
+      "en": "5bb5847219c0"
+    },
+    "keys.tab": {
+      "text": "Pasar al siguiente botón, campo, nota o párrafo (con Mayús, al anterior)",
+      "en": "a6a63fd2bfc7"
+    },
+    "keys.words": {
+      "text": "En un párrafo: ir de palabra en palabra; la ficha de cada palabra se abre al llegar a ella",
+      "en": "211d73386103"
+    },
+    "keys.ends": {
+      "text": "En un párrafo: la primera o la última palabra",
+      "en": "c32b84caf136"
+    },
+    "keys.pin": {
+      "text": "En una palabra: fijar su ficha para que siga abierta (otra vez para soltarla)",
+      "en": "881daa000f0a"
+    },
+    "keys.activate": {
+      "text": "En una nota, una línea en {own} plegada o un botón: abrirla, cerrarla o hacer lo que indica. Junto al texto, una nota lleva a su palabra.",
+      "en": "e26c3d413f8d"
+    },
+    "key.space": {
+      "text": "Espacio",
+      "en": "20eac5aae274"
+    },
+    "key.enter": {
+      "text": "Intro",
+      "en": "dc8659db6d41"
+    },
+    "key.home": {
+      "text": "Inicio",
+      "en": "3a78695388b3"
+    },
+    "key.end": {
+      "text": "Fin",
+      "en": "f4db1e48476f"
+    },
+    "cols.handle": {
+      "text": "Ancho de las columnas {left} y {right}",
+      "en": "7102017bd802"
+    },
+    "cols.title": {
+      "text": "Arrastra para cambiar el ancho de las columnas. Doble clic para restablecerlo.",
+      "en": "4f47dccd4b22"
+    },
+    "set.colsHelp": {
+      "text": "Para cambiar el ancho de las columnas, arrastra los pequeños tiradores entre los títulos de columna de una página. Se guardan en este dispositivo.",
+      "en": "c78e4fedb67a"
+    },
+    "set.colsReset": {
+      "text": "Restablecer el ancho de las columnas",
+      "en": "992630715d98"
+    },
+    "keys.columns": {
+      "text": "En un tirador de columna: mover el límite entre dos columnas",
+      "en": "d6b8f2afd2bf"
+    },
+    "err.redditClosed": {
+      "text": "Desde noviembre de 2026, Reddit ya no deja que apps como DunneLearn lo lean. Para leer una publicación aquí, copia su texto en el navegador y pégalo en la página de inicio, en «Pegar un texto».",
+      "en": "d684aa7c8e6f"
+    },
+    "home.inBrowser": {
+      "text": "Se abre en el navegador: Reddit ya no deja que las apps lo lean.",
+      "en": "24958f411d69"
+    },
+    "set.sec.study": {
+      "text": "Modo estudio",
+      "en": "6e98b2357fae"
+    },
+    "study.help": {
+      "text": "Práctica opcional con las palabras que tú elijas: un repaso corto cada día, espaciado para que cada palabra vuelva justo antes de que la olvides. Mientras está apagado, DunneLearn es solo un lector.",
+      "en": "4773385dbfa0"
+    },
+    "study.enable": {
+      "text": "Activar el modo estudio",
+      "en": "4a21f19a46d9"
+    },
+    "study.minutes": {
+      "text": "Duración de la sesión",
+      "en": "c0c996d9022f"
+    },
+    "study.minutesN": {
+      "text": "{n} min",
+      "en": "913185ba21fb"
+    },
+    "study.newPerDay": {
+      "text": "Tarjetas nuevas al día",
+      "en": "529017abe79c"
+    },
+    "study.retention": {
+      "text": "Cuánto quieres recordar",
+      "en": "93f4636435f8"
+    },
+    "study.recommended": {
+      "text": "{value} (recomendado)",
+      "en": "ccd71199c8c9"
+    },
+    "study.retentionHelp": {
+      "text": "Cuanto más alto, más repasos cada día. Un 90 % es un buen equilibrio.",
+      "en": "43404205a181"
+    },
+    "study.mixLangs": {
+      "text": "Mezclar todos mis idiomas en una sesión",
+      "en": "431132349f14"
+    },
+    "study.learn": {
+      "text": "Aprender",
+      "en": "ce78afd0e6a2"
+    },
+    "study.learnTitle": {
+      "text": "Añadir a tus tarjetas: escribirás esta palabra en su frase",
+      "en": "e60eac9bca71"
+    },
+    "study.say": {
+      "text": "Decirla",
+      "en": "d08ee9070487"
+    },
+    "study.sayTitle": {
+      "text": "Añadir a tus tarjetas: verás el {own} y escribirás la palabra",
+      "en": "ee691d205789"
+    },
+    "study.inDeck": {
+      "text": "En tus tarjetas",
+      "en": "96c387e26c2b"
+    },
+    "study.added": {
+      "text": "{word} se ha añadido a tus tarjetas.",
+      "en": "e07461edd206"
+    },
+    "study.addedMany.one": {
+      "text": "Se ha añadido {count} palabra a tus tarjetas.",
+      "en": "ed6b7acc79a8"
+    },
+    "study.addedMany.other": {
+      "text": "Se han añadido {count} palabras a tus tarjetas.",
+      "en": "2c35fc796a6e"
+    },
+    "study.noteStar": {
+      "text": "Aprender el porqué: añadir la nota {n} a tus tarjetas",
+      "en": "e411d8736afe"
+    },
+    "study.noteInDeck": {
+      "text": "La nota {n} está en tus tarjetas",
+      "en": "a7196b151b02"
+    },
+    "study.pageWords": {
+      "text": "Palabras que has consultado aquí",
+      "en": "d72a8a870b63"
+    },
+    "study.pageWordsHelp": {
+      "text": "Marca las que valga la pena aprender. Cada una se convierte en una tarjeta con su frase de esta página.",
+      "en": "b97b39d41fd6"
+    },
+    "study.pageWordsEmpty": {
+      "text": "Aquí aparecen las palabras sobre las que pasas el puntero o que fijas.",
+      "en": "331f3f492995"
+    },
+    "study.pageWordsEmptyTouch": {
+      "text": "Aquí aparecen las palabras que tocas.",
+      "en": "063e1bfd8c32"
+    },
+    "study.pageWordsDone": {
+      "text": "Todas las palabras que has consultado aquí ya están en tus tarjetas.",
+      "en": "a6f96578cb0b"
+    },
+    "study.addTicked": {
+      "text": "Añadir las marcadas",
+      "en": "2a7353902cda"
+    },
+    "study.imageNone": {
+      "text": "Todavía no se pueden crear tarjetas a partir de imágenes.",
+      "en": "d8b0ceb8a755"
+    },
+    "keys.learn": {
+      "text": "Modo estudio, en una palabra: añadirla a tus tarjetas para completarla en su frase",
+      "en": "00796b71eecb"
+    },
+    "keys.learnSay": {
+      "text": "Modo estudio, en una palabra: añadirla como tarjeta «Decirla» (del {own} a la palabra)",
+      "en": "d45aab925d9a"
+    },
+    "study.notLearning": {
+      "text": "Elegiste no aprender esta palabra",
+      "en": "8e128045c3b9"
+    },
+    "study.keysHint": {
+      "text": "L: aprender esta palabra · ⇧ L: decirla",
+      "en": "c365647b6281"
+    },
+    "study.review": {
+      "text": "Repasar",
+      "en": "aff0766a5290"
+    },
+    "study.reviewTitle": {
+      "text": "Repasar las tarjetas pendientes",
+      "en": "4bfe0f970fda"
+    },
+    "study.dueCount.one": {
+      "text": "{count} tarjeta pendiente",
+      "en": "7d86f2c24e54"
+    },
+    "study.dueCount.other": {
+      "text": "{count} tarjetas pendientes",
+      "en": "57aeb57f0182"
+    },
+    "study.homeDue.one": {
+      "text": "{count} tarjeta pendiente · unos {minutes} min",
+      "en": "26693a80011b"
+    },
+    "study.homeDue.other": {
+      "text": "{count} tarjetas pendientes · unos {minutes} min",
+      "en": "8bb9f3263c28"
+    },
+    "study.homeNone": {
+      "text": "No hay tarjetas pendientes. Marca palabras con la estrella mientras lees para añadir algunas.",
+      "en": "4ca4497140b8"
+    },
+    "study.openSettings": {
+      "text": "Abrir los ajustes de estudio",
+      "en": "c386a9a058e0"
+    },
+    "review.title": {
+      "text": "Repaso",
+      "en": "aff0766a5290"
+    },
+    "review.loading": {
+      "text": "Preparando tus tarjetas",
+      "en": "ad914aa99a57"
+    },
+    "review.off": {
+      "text": "El modo estudio está apagado. Actívalo en ⚙ → Modo estudio.",
+      "en": "f918cda298b7"
+    },
+    "review.notHere": {
+      "text": "El modo estudio forma parte de la aplicación DunneLearn.",
+      "en": "f16dda3344fb"
+    },
+    "review.empty": {
+      "text": "Ahora no hay nada que repasar. Marca palabras con la estrella mientras lees y volverán aquí cuando toque.",
+      "en": "9729bf75bfdc"
+    },
+    "review.progress": {
+      "text": "{n} de {total}",
+      "en": "3612e1cd7501"
+    },
+    "review.left": {
+      "text": "quedan {time}",
+      "en": "230d17409a04"
+    },
+    "review.leave": {
+      "text": "Salir",
+      "en": "fc6e4a408d56"
+    },
+    "review.kind.cloze": {
+      "text": "Completa con la palabra",
+      "en": "450f7bba368e"
+    },
+    "review.kind.say": {
+      "text": "Dilo en {language}",
+      "en": "d19f5a572d56"
+    },
+    "review.kind.why": {
+      "text": "¿Por qué?",
+      "en": "5d8a995a6fa7"
+    },
+    "review.kind.point": {
+      "text": "Idea clave",
+      "en": "54131fffa7df"
+    },
+    "review.blank": {
+      "text": "hueco",
+      "en": "ff71cf74abb3"
+    },
+    "review.articleHint": {
+      "text": "con su artículo",
+      "en": "7b14683fac70"
+    },
+    "review.whyQ": {
+      "text": "¿Por qué «{word}» aquí?",
+      "en": "e28cc0ca5137"
+    },
+    "review.check": {
+      "text": "Comprobar",
+      "en": "9d60841e0a78"
+    },
+    "review.show": {
+      "text": "Ver la respuesta",
+      "en": "892fbc4ebe40"
+    },
+    "review.right": {
+      "text": "Correcto",
+      "en": "883361d5d682"
+    },
+    "review.almost": {
+      "text": "Casi",
+      "en": "393406c557c4"
+    },
+    "review.wrong": {
+      "text": "No del todo",
+      "en": "fd682cdc1fc5"
+    },
+    "review.reason.accent": {
+      "text": "Solo cambia una tilde.",
+      "en": "5b6c1ad1186a"
+    },
+    "review.reason.typo": {
+      "text": "Falla una letra.",
+      "en": "a70a04927d5f"
+    },
+    "review.reason.capital": {
+      "text": "Los sustantivos alemanes empiezan con mayúscula.",
+      "en": "1aa91d787e2d"
+    },
+    "review.reason.article": {
+      "text": "Añade el artículo: indica el género.",
+      "en": "2df435b02e18"
+    },
+    "review.reason.gender": {
+      "text": "La palabra es correcta, pero el artículo da el género equivocado.",
+      "en": "4d284b7e24c6"
+    },
+    "review.reason.reading": {
+      "text": "La lectura en kana también vale.",
+      "en": "e60c8f43e591"
+    },
+    "review.typed": {
+      "text": "Escribiste",
+      "en": "da0fe48fc8be"
+    },
+    "review.answer": {
+      "text": "Respuesta",
+      "en": "b2a3aa602762"
+    },
+    "review.openPage": {
+      "text": "Abrir la página",
+      "en": "911fa06e14a1"
+    },
+    "review.rateGroup": {
+      "text": "¿Qué tan bien lo sabías?",
+      "en": "4d228a0d2939"
+    },
+    "review.rate.1": {
+      "text": "Otra vez",
+      "en": "f72894d8fbb3"
+    },
+    "review.rate.2": {
+      "text": "Difícil",
+      "en": "9e73f8fa9cb7"
+    },
+    "review.rate.3": {
+      "text": "Bien",
+      "en": "c939327ca16d"
+    },
+    "review.rate.4": {
+      "text": "Fácil",
+      "en": "d6915875decb"
+    },
+    "review.extra": {
+      "text": "práctica extra, aún no toca",
+      "en": "53b003d00837"
+    },
+    "review.leech": {
+      "text": "Esta se te sigue escapando. Puedes marcarla como sabida, dejar de aprenderla o simplemente seguir.",
+      "en": "c0d169579c4a"
+    },
+    "review.againLater": {
+      "text": "Volverá una vez más antes del final.",
+      "en": "4a8509f5835a"
+    },
+    "review.done": {
+      "text": "Listo por ahora",
+      "en": "950bb07940b0"
+    },
+    "review.summaryCount.one": {
+      "text": "{count} tarjeta repasada",
+      "en": "b699692f6c15"
+    },
+    "review.summaryCount.other": {
+      "text": "{count} tarjetas repasadas",
+      "en": "a7730d776a4e"
+    },
+    "review.summaryRight": {
+      "text": "{value} sabidas a la primera",
+      "en": "d63615269869"
+    },
+    "review.timeUp.one": {
+      "text": "Se acabó el tiempo: {count} tarjeta espera a la próxima vez.",
+      "en": "448d80902812"
+    },
+    "review.timeUp.other": {
+      "text": "Se acabó el tiempo: {count} tarjetas esperan a la próxima vez.",
+      "en": "3f6d614fd122"
+    },
+    "review.later.one": {
+      "text": "{count} tarjeta más está pendiente y espera a la próxima sesión.",
+      "en": "227afcd2a5f8"
+    },
+    "review.later.other": {
+      "text": "{count} tarjetas más están pendientes y esperan a la próxima sesión.",
+      "en": "8ed1af0794d3"
+    },
+    "manage.important": {
+      "text": "Importante",
+      "en": "ddca9a57e676"
+    },
+    "manage.importantTitle": {
+      "text": "Las palabras importantes vuelven un poco más a menudo",
+      "en": "bb8817be9737"
+    },
+    "manage.importantOn": {
+      "text": "Marcada como importante.",
+      "en": "bd7e3519e159"
+    },
+    "manage.importantOff": {
+      "text": "Ya no está marcada como importante.",
+      "en": "c2a72b6a0824"
+    },
+    "manage.known": {
+      "text": "Ya la sé",
+      "en": "6d6ea22edab8"
+    },
+    "manage.ignore": {
+      "text": "No aprender",
+      "en": "3fac7888235e"
+    },
+    "manage.restore": {
+      "text": "Volver a aprender",
+      "en": "561178cc5c59"
+    },
+    "manage.knownDone": {
+      "text": "{word}: marcada como sabida. No volverá.",
+      "en": "65d3e80d52e4"
+    },
+    "manage.ignoredDone": {
+      "text": "{word}: no se te volverá a preguntar.",
+      "en": "9fb745c7d204"
+    },
+    "manage.restored": {
+      "text": "{word} vuelve a estar en tus tarjetas.",
+      "en": "c674905b3d2c"
+    },
+    "keys.rate": {
+      "text": "Repaso, cuando se ve la respuesta: Otra vez, Difícil, Bien o Fácil",
+      "en": "5e0be3d668d1"
+    },
+    "keys.reviewEnter": {
+      "text": "Repaso: comprobar la respuesta y seguir con la valoración elegida",
+      "en": "d46431ca913a"
+    },
+    "ws.tabs": {
+      "text": "Mostrar",
+      "en": "0df6f1cad36c"
+    },
+    "ws.tabWords": {
+      "text": "Palabras",
+      "en": "0a8be89a52a8"
+    },
+    "ws.tabDeck": {
+      "text": "Tarjetas",
+      "en": "889eacd6e13f"
+    },
+    "ws.hintStudy": {
+      "text": "Cada palabra sobre la que te detienes lo suficiente se anota aquí en silencio, una lista por idioma. En Tarjetas están las que elegiste practicar.",
+      "en": "039453a4928d"
+    },
+    "ws.hintStudyTouch": {
+      "text": "Cada palabra que tocas se anota aquí en silencio, una lista por idioma. En Tarjetas están las que elegiste practicar.",
+      "en": "7926f7fc2c32"
+    },
+    "deck.searchLabel": {
+      "text": "Filtrar tarjetas",
+      "en": "7ac548abeb5f"
+    },
+    "deck.show": {
+      "text": "Mostrar",
+      "en": "0df6f1cad36c"
+    },
+    "deck.filter.all": {
+      "text": "Todas las tarjetas",
+      "en": "230612091750"
+    },
+    "deck.filter.due": {
+      "text": "Pendientes ahora",
+      "en": "4d6f13b6fbb6"
+    },
+    "deck.filter.important": {
+      "text": "Importantes",
+      "en": "ddca9a57e676"
+    },
+    "deck.filter.leech": {
+      "text": "Se te escapan",
+      "en": "589e41ace676"
+    },
+    "deck.filter.known": {
+      "text": "Sabidas",
+      "en": "19984a437f31"
+    },
+    "deck.filter.ignored": {
+      "text": "Sin aprender",
+      "en": "90a4c540190f"
+    },
+    "deck.count.one": {
+      "text": "{count} tarjeta en este idioma",
+      "en": "04a5e34b3f36"
+    },
+    "deck.count.other": {
+      "text": "{count} tarjetas en este idioma",
+      "en": "6d920a4736eb"
+    },
+    "deck.empty": {
+      "text": "Aún no hay tarjetas. Marca palabras o notas con la estrella mientras lees.",
+      "en": "60871213302b"
+    },
+    "deck.none": {
+      "text": "Ninguna tarjeta coincide.",
+      "en": "3a0553010d92"
+    },
+    "deck.new": {
+      "text": "Nueva",
+      "en": "18fdd549b2ed"
+    },
+    "deck.dueNow": {
+      "text": "Pendiente ahora",
+      "en": "4d6f13b6fbb6"
+    },
+    "deck.dueIn": {
+      "text": "Pendiente en {time}",
+      "en": "996e72a205c0"
+    },
+    "deck.known": {
+      "text": "Sabida",
+      "en": "19984a437f31"
+    },
+    "deck.ignored": {
+      "text": "Sin aprender",
+      "en": "90a4c540190f"
+    },
+    "deck.leech": {
+      "text": "Se te escapa",
+      "en": "589e41ace676"
+    },
+    "progress.title": {
+      "text": "Progreso",
+      "en": "4664827f8e89"
+    },
+    "progress.loading": {
+      "text": "Sumándolo todo",
+      "en": "8790c328b74f"
+    },
+    "progress.today": {
+      "text": "Hoy",
+      "en": "2b065c7c9ce4"
+    },
+    "progress.todayShort": {
+      "text": "hoy",
+      "en": "e0f4f767ac88"
+    },
+    "progress.streak": {
+      "text": "Racha",
+      "en": "41db983fdf4e"
+    },
+    "progress.longest": {
+      "text": "la más larga: {days}",
+      "en": "013bc7b73120"
+    },
+    "progress.daysN.one": {
+      "text": "{count} día",
+      "en": "a4d254870473"
+    },
+    "progress.daysN.other": {
+      "text": "{count} días",
+      "en": "e9f0a85930cc"
+    },
+    "progress.reviewsN.one": {
+      "text": "{count} repaso",
+      "en": "89c49004bc43"
+    },
+    "progress.reviewsN.other": {
+      "text": "{count} repasos",
+      "en": "45738eb25b38"
+    },
+    "progress.learned": {
+      "text": "Palabras aprendidas",
+      "en": "49500fefd1fa"
+    },
+    "progress.ofCards.one": {
+      "text": "de {count} tarjeta",
+      "en": "2248bbc3d8f9"
+    },
+    "progress.ofCards.other": {
+      "text": "de {count} tarjetas",
+      "en": "d0fc16205af2"
+    },
+    "progress.accuracy": {
+      "text": "Aciertos hasta ahora",
+      "en": "aed4f8e781e1"
+    },
+    "progress.activity": {
+      "text": "Actividad, últimas 26 semanas",
+      "en": "148cf91af68c"
+    },
+    "progress.activeDays.one": {
+      "text": "{count} día con repasos hasta ahora.",
+      "en": "ad5815b200c4"
+    },
+    "progress.activeDays.other": {
+      "text": "{count} días con repasos hasta ahora.",
+      "en": "949cb0cd1ef2"
+    },
+    "progress.less": {
+      "text": "Menos",
+      "en": "ae5239ec63f2"
+    },
+    "progress.more": {
+      "text": "Más",
+      "en": "d47d7cb0e4f8"
+    },
+    "progress.day": {
+      "text": "Día",
+      "en": "8f2364e11b8b"
+    },
+    "progress.week": {
+      "text": "Semana del",
+      "en": "e1ec886a7568"
+    },
+    "progress.reviews": {
+      "text": "Repasos",
+      "en": "84cb7871b741"
+    },
+    "progress.minutes": {
+      "text": "Minutos",
+      "en": "4f846a84e7fc"
+    },
+    "progress.states": {
+      "text": "Tus tarjetas ahora",
+      "en": "9b2c3e8095cd"
+    },
+    "progress.state.new": {
+      "text": "Nuevas",
+      "en": "18fdd549b2ed"
+    },
+    "progress.state.learning": {
+      "text": "Aprendiendo",
+      "en": "8b45bb20e077"
+    },
+    "progress.state.young": {
+      "text": "Recientes",
+      "en": "548674f78c8d"
+    },
+    "progress.state.mature": {
+      "text": "Consolidadas",
+      "en": "2cc08418a5a0"
+    },
+    "progress.state.known": {
+      "text": "Sabidas",
+      "en": "19984a437f31"
+    },
+    "progress.statesHelp": {
+      "text": "Las tarjetas recientes vuelven en menos de tres semanas; las consolidadas tardan más. Las sabidas son las que retiraste tú.",
+      "en": "32cb2f210306"
+    },
+    "progress.growth": {
+      "text": "Crecimiento",
+      "en": "52c8c11f7fa2"
+    },
+    "progress.cards": {
+      "text": "Tarjetas",
+      "en": "a52fcbbc3364"
+    },
+    "progress.seen": {
+      "text": "Palabras vistas al leer",
+      "en": "c752c1437065"
+    },
+    "progress.seenLine.one": {
+      "text": "Has visto {count} palabra al leer.",
+      "en": "cd38d15d9734"
+    },
+    "progress.seenLine.other": {
+      "text": "Has visto {count} palabras al leer.",
+      "en": "8b762f29c8ab"
+    },
+    "progress.forecast": {
+      "text": "Próximamente, siguientes 30 días",
+      "en": "b59af66cae1e"
+    },
+    "progress.due": {
+      "text": "Pendientes",
+      "en": "9071738f1459"
+    },
+    "progress.forecastHelp.one": {
+      "text": "{count} repaso pendiente en los próximos 7 días.",
+      "en": "466660601758"
+    },
+    "progress.forecastHelp.other": {
+      "text": "{count} repasos pendientes en los próximos 7 días.",
+      "en": "4e8b4fb11840"
+    },
+    "progress.retention": {
+      "text": "Cuánto recuerdas",
+      "en": "23eac7550f19"
+    },
+    "progress.retentionHelp": {
+      "text": "Tarjetas consolidadas que sabías, semana a semana. La línea discontinua es tu objetivo, {target}.",
+      "en": "2a28ae568eae"
+    },
+    "progress.young": {
+      "text": "Tarjetas recientes",
+      "en": "976101a4ab8d"
+    },
+    "progress.mature": {
+      "text": "Tarjetas consolidadas",
+      "en": "89f6277f8309"
+    },
+    "progress.target": {
+      "text": "Tu objetivo",
+      "en": "d4bf44cd31af"
+    },
+    "progress.early": {
+      "text": "Aún es pronto: son estimaciones aproximadas. Se vuelven fiables tras unas dos semanas de repasos.",
+      "en": "db864ea901c2"
+    },
+    "progress.calibration": {
+      "text": "¿Te encaja el calendario?",
+      "en": "b62cb6e796fb"
+    },
+    "progress.calibrationHelp": {
+      "text": "Cada punto compara la probabilidad de recordar que calculó el planificador con lo que realmente pasó. Si los puntos están cerca de la línea discontinua, te tiene bien medido.",
+      "en": "f401aea64c71"
+    },
+    "progress.calibrationWait": {
+      "text": "Hacen falta unos 100 repasos en dos semanas. Hasta ahora: {reviews} repasos en {days} días.",
+      "en": "8fa1ea438c5f"
+    },
+    "progress.predicted": {
+      "text": "Previsto",
+      "en": "ca99b7f1b14e"
+    },
+    "progress.actual": {
+      "text": "Real",
+      "en": "c406421c2b35"
+    },
+    "progress.hardest": {
+      "text": "Palabras más difíciles",
+      "en": "fdaaa5fa7c65"
+    },
+    "progress.hardestNone": {
+      "text": "Aquí no habrá nada hasta que repases algunas tarjetas.",
+      "en": "446dfcaf5580"
+    },
+    "progress.lapses.one": {
+      "text": "olvidada {count} vez",
+      "en": "5a911a7ca0f7"
+    },
+    "progress.lapses.other": {
+      "text": "olvidada {count} veces",
+      "en": "676cf7030164"
+    },
+    "progress.recall": {
+      "text": "Libro cerrado",
+      "en": "b3046e8bb332"
+    },
+    "progress.recallSessions": {
+      "text": "Veces",
+      "en": "0c0fd31c67d4"
+    },
+    "progress.recallAverage": {
+      "text": "Recordado de media",
+      "en": "f9aefc046b77"
+    },
+    "progress.learnedLine": {
+      "text": "Aprendidas al menos una vez",
+      "en": "cee0da21ef2e"
+    },
+    "err.recallNoText": {
+      "text": "En esta página no hay texto que recordar.",
+      "en": "3ee2c002fba2"
+    },
+    "err.recallEmpty": {
+      "text": "Escribe primero lo que recuerdas, aunque sean unas pocas palabras.",
+      "en": "545b91420d47"
+    },
+    "err.recallTooLong": {
+      "text": "Por favor, no pases de {max} caracteres.",
+      "en": "9f1b098d62be"
+    },
+    "err.recallNoPoints": {
+      "text": "Esta página todavía no tiene ideas clave.",
+      "en": "1c1853e5ed51"
+    },
+    "err.recallNoPoint": {
+      "text": "No existe la idea clave {n}.",
+      "en": "3563d01b2e76"
+    },
+    "recall.close": {
+      "text": "Cerrar el libro",
+      "en": "b3046e8bb332"
+    },
+    "recall.closeTitle": {
+      "text": "Ocultar el texto y escribir lo que recuerdas (B)",
+      "en": "e6a05a0aaaf7"
+    },
+    "recall.endTitle": {
+      "text": "¿Has terminado de leer?",
+      "en": "923235863942"
+    },
+    "recall.endHelp": {
+      "text": "Cierra el libro y escribe lo que recuerdas. Recordarlo por tu cuenta es lo que hace que se quede.",
+      "en": "122138db29ad"
+    },
+    "recall.prompt": {
+      "text": "Escribe lo que recuerdas, en cualquiera de los dos idiomas. Bastan unas pocas palabras.",
+      "en": "f8be1c925eeb"
+    },
+    "recall.count": {
+      "text": "{n} / {max}",
+      "en": "c75f864afbcb"
+    },
+    "keys.recallHint": {
+      "text": "⌘ ↩ o Ctrl+Intro: comparar",
+      "en": "b2a05fd01015"
+    },
+    "recall.privacy": {
+      "text": "Lo que escribas aquí se envía a {engine} para compararlo con la página. DunneLearn solo guarda la puntuación.",
+      "en": "9f56cffef3d1"
+    },
+    "recall.privacyLocal": {
+      "text": "{engine} lo compara en este ordenador; nada de lo que escribes sale de él. DunneLearn solo guarda la puntuación.",
+      "en": "6a63bc0a8054"
+    },
+    "recall.privacyOther": {
+      "text": "Lo que escribas aquí se envía a {engine} en {host} para compararlo con la página. DunneLearn solo guarda la puntuación.",
+      "en": "8b6ed927f836"
+    },
+    "recall.compare": {
+      "text": "Comparar",
+      "en": "e888155d8c7d"
+    },
+    "recall.open": {
+      "text": "Volver a abrir el libro",
+      "en": "8988a285d2a6"
+    },
+    "recall.comparing": {
+      "text": "Comparando con la página…",
+      "en": "d921f9949a41"
+    },
+    "recall.score": {
+      "text": "{covered} recordados · {partly} en parte · {missed} olvidados",
+      "en": "b3f46df8030b"
+    },
+    "recall.points": {
+      "text": "Ideas clave",
+      "en": "c925a0fbcc77"
+    },
+    "recall.result.covered": {
+      "text": "Recordado",
+      "en": "a913983316ad"
+    },
+    "recall.result.partly": {
+      "text": "En parte",
+      "en": "deb0147a950c"
+    },
+    "recall.result.missed": {
+      "text": "Olvidado",
+      "en": "3d86eb082e36"
+    },
+    "recall.pretest.right": {
+      "text": "Correcto",
+      "en": "883361d5d682"
+    },
+    "recall.pretest.partly": {
+      "text": "En parte",
+      "en": "deb0147a950c"
+    },
+    "recall.pretest.wrong": {
+      "text": "No del todo",
+      "en": "fd682cdc1fc5"
+    },
+    "recall.pretest.skipped": {
+      "text": "Omitido",
+      "en": "12698ce1ea5c"
+    },
+    "recall.answer": {
+      "text": "La página dice:",
+      "en": "1006268e60d5"
+    },
+    "recall.show": {
+      "text": "Mostrar en el texto",
+      "en": "99004f6904c4"
+    },
+    "recall.keepOne": {
+      "text": "Guardar",
+      "en": "183f00f483d3"
+    },
+    "recall.keepHelp": {
+      "text": "Guarda las ideas que valga la pena recordar: cada una se convierte en una tarjeta que vuelve en tus repasos.",
+      "en": "65eec648a1c6"
+    },
+    "recall.keep": {
+      "text": "Añadir a mis tarjetas",
+      "en": "5a057c0446b6"
+    },
+    "recall.keepNone": {
+      "text": "Marca primero las ideas que quieres guardar.",
+      "en": "d16dcf883999"
+    },
+    "recall.kept.one": {
+      "text": "Se añadió {count} idea clave a tus tarjetas.",
+      "en": "1aadcf34a40a"
+    },
+    "recall.kept.other": {
+      "text": "Se añadieron {count} ideas clave a tus tarjetas.",
+      "en": "617f3d4f1f98"
+    },
+    "recall.pretestTitle": {
+      "text": "Antes de leer",
+      "en": "282c316bbaa1"
+    },
+    "recall.mistakes": {
+      "text": "No del todo",
+      "en": "fd682cdc1fc5"
+    },
+    "recall.yourLanguage": {
+      "text": "Tu {language}",
+      "en": "98d5cb21fe46"
+    },
+    "recall.again": {
+      "text": "Editar y volver a comparar",
+      "en": "c97750bffa7e"
+    },
+    "pretest.title": {
+      "text": "Antes de leer",
+      "en": "282c316bbaa1"
+    },
+    "pretest.help": {
+      "text": "¿Qué crees que dice la página? Adivina, en cualquiera de los dos idiomas. Equivocarse está bien: te ayuda a fijarte en las respuestas al leer.",
+      "en": "94d101a9c38a"
+    },
+    "pretest.loading": {
+      "text": "Preparando las preguntas…",
+      "en": "07afe0cee21b"
+    },
+    "pretest.guess": {
+      "text": "Tu suposición",
+      "en": "49054845782f"
+    },
+    "pretest.start": {
+      "text": "Empezar a leer",
+      "en": "79f199280c52"
+    },
+    "pretest.skip": {
+      "text": "Omitir",
+      "en": "28d03596d24e"
+    },
+    "pretest.failed": {
+      "text": "Esta vez no hay preguntas: {reason}",
+      "en": "7977c93e3b1f"
+    },
+    "keys.closeBook": {
+      "text": "Modo estudio, en una página: cerrar el libro y escribir lo que recuerdas",
+      "en": "698c410519ac"
+    },
+    "keys.recallSubmit": {
+      "text": "Con el libro cerrado y ⌘ (o Ctrl) pulsada: comparar lo que escribiste con la página",
+      "en": "efeae0601721"
+    },
+    "study.pretest": {
+      "text": "Hacerme 2–3 preguntas antes de leer",
+      "en": "313f677fddc1"
+    },
+    "study.pretestHelp": {
+      "text": "Adivinar primero te ayuda a fijarte en las respuestas. Usa tu motor de anotación, una vez por página.",
+      "en": "ff6808d1758f"
+    },
+    "say.noSpeechApp": {
+      "text": "Este sistema no puede leer en voz alta. En Linux, instala speech-dispatcher y una voz para tu idioma y reinicia DunneLearn.",
+      "en": "ab2e66938a38"
+    },
+    "say.noVoiceWindows": {
+      "text": "No hay ninguna voz en {language} instalada, así que puede sonar mal. Añade una en Configuración → Hora e idioma → Voz → Agregar voces → {language} y reinicia DunneLearn.",
+      "en": "956115f0c854"
+    },
+    "say.noVoiceLinux": {
+      "text": "No hay ninguna voz en {language} instalada, así que puede sonar mal. Instala una voz en {language} para speech-dispatcher (por ejemplo espeak-ng, o una mejor desde tu centro de software) y reinicia DunneLearn.",
+      "en": "382a0c43b61f"
+    },
+    "set.version": {
+      "text": "DunneLearn {version}",
+      "en": "2b1eb9ba6fa8"
+    }
+  }
+}
