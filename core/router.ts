@@ -240,11 +240,13 @@ export class Router {
         const place = e.place ?? "";
         follow?.working({ engine: e.name, model: e.model, place, estimate: await estimate(store, e.name, place, e.model, chars) });
         const began = Date.now();
+        let waited = 0;
         const value = await e.annotate(text, lang, level, (r) => {
           if (r.phase === "loading") loaded = true;
+          waited += r.waited ?? 0;
           follow?.report(r);
         }, own);
-        if (!loaded) await recordTiming(store, e.name, place, e.model, chars, (Date.now() - began) / 1000);
+        if (!loaded) await recordTiming(store, e.name, place, e.model, chars, (Date.now() - began - waited) / 1000);
         return value;
       };
       const { value, engine, note } = await this.withEngines(run);

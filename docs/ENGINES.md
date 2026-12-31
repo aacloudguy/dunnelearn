@@ -19,25 +19,31 @@ details (lemma, gender, case, form) and the notes.
 
 | Engine | Model | Schema OK | Time / paragraph | Cost / paragraph | Notes quality |
 |---|---|---|---|---|---|
-| Claude (API) | claude-haiku-5-5 | yes, 4 of 4 | 27–38 s | about $0.004 | very good |
-| Gemini (API) | gemini-3.5-flash-lite | yes, 4 of 4 | 6–9 s | about $0.010 | good |
+| Claude (API) | claude-haiku-5-5 | yes, 4 of 4 | 24–32 s | about $0.004 | very good |
+| Gemini (API) | gemini-3.5-flash-lite | yes, 4 of 4 | 6–9 s | about $0.011 | good |
 | Ollama (local) | gemma4:12b, RTX 3080 Ti | yes, 4 of 4 with `num_ctx = 32768` | 20–27 s | none (local) | good, with grammar slips |
 
-Runs of 2026-11-28, "intermediate" level, one fresh database per engine.
+Time and cost for Claude and Gemini: runs of 2026-12-31, with version 0.10.0's prompts and the
+`[prices]` in `config.toml`, one fresh database per engine. Notes quality, and Ollama: runs of
+2026-11-28. The three German paragraphs of the two dates are alike in length and grammar, not
+word for word the same.
+
+At these rates an article of 25 full paragraphs costs about 10 US cents with Claude and about
+28 with Gemini. Short paragraphs cost less, and a page already read costs nothing.
 
 **Claude (claude-haiku-5-5).** Natural translations. Notes catch what matters: Konjunktiv I
 in reported speech, the Konjunktiv I passive perfect (`beschlossen worden seien`), separable
 `vorwerfen` with a dative person, てくださる, hearsay そうです, まで vs までに. Small slips:
 an article given the noun's lemma (`der` → "die Regierung"), one lemma without its article.
-Four calls cost $0.016 together.
+Four calls cost $0.015 together (5,400 to 8,300 output tokens each).
 
 **Gemini (gemini-3.5-flash-lite).** By far the fastest. Natural translations and the right
 main points (Konjunktiv I in reported speech, `vorwerfen` with dative and accusative, てくださる,
 hearsay そうです, 決まる as intransitive), with lively notes. Fewer notes on the hardest
 paragraph (5, against Claude's 8), and one muddled note (`worden seien` "instead of `sind`").
-Gives kana words a reading identical to the word, which is harmless. It costs about 2.5× Claude
+Gives kana words a reading identical to the word, which is harmless. It costs about 3× Claude
 Haiku per paragraph at the `[prices]` in `config.toml`, because its output tokens cost five
-times as much. Four calls cost $0.039 together.
+times as much. Four calls cost $0.045 together (3,500 to 4,900 output tokens each).
 
 **Ollama (gemma4:12b).** Translations as good as Claude's. Notes cover the same main points
 (Konjunktiv I, `worden` vs `geworden`, くださる, hearsay そうです) but with more grammar mistakes:

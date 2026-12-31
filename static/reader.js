@@ -144,7 +144,12 @@
     return m ? t("read.fallbackNote", { from: m[1], to: m[2] }) : note;
   };
 
-  async function api(path, opts = {}) {
+  // Calls to an engine: while one is out, watchTurns() says why Ollama's computer makes it wait.
+  const ENGINE_CALLS = ["/api/annotate", "/api/image", "/api/study/questions", "/api/study/recall", "/api/study/keep"];
+  function api(path, opts = {}) {
+    return ENGINE_CALLS.includes(path) ? watchTurns(() => call(path, opts)) : call(path, opts);
+  }
+  async function call(path, opts) {
     if (core) {
       const { status, data } = await core.request(opts.method || "GET", path, opts.body);
       if (status !== 200) {
@@ -189,6 +194,7 @@
   function showBanner(html, actions = [], { page = false } = {}) {
     banner.innerHTML = `<span>${html}</span>`;
     banner.dataset.page = page ? "1" : "";
+    banner.dataset.hold = "";
     for (const a of actions) {
       const b = document.createElement("button");
       b.textContent = a.label;
@@ -719,16 +725,18 @@
     const span = entry.row.querySelector(".pending");
     if (!span) return;
     const secs = p ? p.elapsed : Math.round((Date.now() - entry.started) / 1000);
-    if (secs < 3 && !(p && p.phase === "loading")) return; // quick ones need no story
+    const stands = p && ["turn", "token", "paused"].includes(p.phase); // on a shared computer (watchTurns)
+    if (secs < 3 && !stands && !(p && p.phase === "loading")) return; // quick ones need no story
     const bits = [];
     const where = p ? placeName(p.place) : "";
     if (p && p.phase === "queued") bits.push(t("prog.queued"));
+    else if (stands) bits.push(t(p.phase === "turn" && p.position ? "prog.turnAt" : `prog.${p.phase}`, { place: where || t("turns.here"), position: p.position }));
     else if (p && p.phase === "loading") bits.push(where ? t("prog.loadingOn", { model: p.model, place: where }) : t("prog.loading", { model: p.model }));
     else if (p && p.phase === "writing") {
       bits.push(t("prog.writing", { count: p.tokens }) + (p.rate ? ` (${t("prog.rate", { rate: p.rate })})` : ""));
     }
     bits.push(clock(secs));
-    if (p && p.estimate !== null && p.estimate !== undefined) bits.push(t("prog.usually", { time: clock(Math.max(1, p.estimate)) }));
+    if (p && !stands && p.estimate !== null && p.estimate !== undefined) bits.push(t("prog.usually", { time: clock(Math.max(1, p.estimate)) }));
     let note = "";
     if (p && p.partial !== null && p.partial !== undefined && p.partial < 0.95) {
       const pct = Math.round(p.partial * 100);
@@ -739,7 +747,7 @@
         showBanner(esc(t("err.ollamaPartial", { pct, model: p.model })),
           [{ label: t("home.openSettings"), onClick: () => { openDrawer("settings"); $("#sec-engines").scrollIntoView(); } }]);
       }
-    } else if (p && p.estimate && secs > 2 * p.estimate + 15) {
+    } else if (p && !stands && p.estimate && secs > 2 * p.estimate + 15) {
       note = t("prog.slower");
     }
     let line = span.querySelector(".prog");
@@ -763,6 +771,8 @@
         other ? [{ label: t("read.useInstead", { engine: other.label }), onClick: () => setEngine(other.name) }] : []);
     } else if (err.status === 402) {
       showBanner(esc(t("read.capCached", { message: errText(err) })));
+    } else if (err.code === "turnRefused") {
+      showBanner(esc(errText(err)), [{ label: t("turns.off"), onClick: () => saveTurns({ on: false }) }]);
     }
   }
 
@@ -1476,7 +1486,10 @@
     drawerFrom = from;
     $(`#${id}`).hidden = false;
     (focusEl || $(`#${id} h2`)).focus();
-    if (id === "settings") lookForModels();
+    if (id === "settings") {
+      turnsError = "";
+      lookForModels();
+    }
   }
 
   async function openWortschatz() {
@@ -2150,7 +2163,7 @@
 
   function promptHtml(c) {
     const p = c.payload;
-    const lang = c.lang;
+    const lang = esc(c.lang);
     if (c.kind === "cloze" && c.cloze) {
       return `<p class="rv-prompt" id="rvPrompt" lang="${lang}">${esc(c.cloze.before)}<span class="rv-gap" aria-label="${esc(t("review.blank"))}">${" ".repeat(3)}</span>${esc(c.cloze.after)}</p>
         <p class="rv-en" lang="${state.own}">${esc(p.sentence.en)}</p>`;
@@ -2190,7 +2203,7 @@
           <div class="rv-kind" id="rvKind">${esc(caps(kindLine))}${c.extraPractice ? ` · <span class="rv-extra">${esc(t("review.extra"))}</span>` : ""}${c.important ? ` · ${icon("star")}<span class="sr-only">${esc(t("manage.important"))}</span>` : ""}</div>
           ${promptHtml(c)}
           ${isTyped(c) ? `<form id="rvForm" class="rv-form" autocomplete="off">
-              <input id="rvAnswer" class="field" lang="${c.lang}" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="rvKind rvPrompt">
+              <input id="rvAnswer" class="field" lang="${esc(c.lang)}" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="rvKind rvPrompt">
               <button type="submit" class="btn-main">${esc(t("review.check"))}</button>
             </form>` : `<button type="button" class="btn-main" id="rvShow">${esc(t("review.show"))}</button>`}
           <div id="rvFeedback" class="rv-feedback" hidden></div>
@@ -2246,13 +2259,13 @@
     const tok = p.token;
     if (tok) {
       const lemma = langInfo(c.lang).ruby ? rubyHtml(tok.lemma, tok.reading && tok.t === tok.lemma ? tok.reading : "") : lemmaHtml(tok.lemma, tok.gender);
-      rows.push(`<div class="rv-word"><span class="lemma" lang="${c.lang}">${lemma}</span> <span class="pos">${esc(posLabel(tok.pos))}</span> · <span lang="${state.own}">${esc(tok.gloss)}</span></div>`);
+      rows.push(`<div class="rv-word"><span class="lemma" lang="${esc(c.lang)}">${lemma}</span> <span class="pos">${esc(posLabel(tok.pos))}</span> · <span lang="${state.own}">${esc(tok.gloss)}</span></div>`);
       const facts = [tok.reading && langInfo(c.lang).ruby ? tok.reading : "", tok.form, tok.case].filter(Boolean);
       if (facts.length) rows.push(`<div class="rv-facts">${facts.map(esc).join(" · ")}</div>`);
     }
     if (p.note) rows.push(`<div class="rv-note" style="--kc: var(--k-${esc(p.note.kind)})"><b>${prettyNote(p.note.title)}</b><div>${prettyNote(p.note.body)}</div></div>`);
-    if (p.point) rows.push(`<div class="rv-note"><b lang="${c.lang}">${esc(p.point.answer_tl)}</b><div lang="${state.own}">${esc(p.point.answer_en)}</div>${p.point.quote ? `<blockquote lang="${c.lang}">${esc(p.point.quote)}</blockquote>` : ""}</div>`);
-    rows.push(`<p class="rv-sentence"><button type="button" class="say" id="rvSay" title="${esc(t("read.say"))}" aria-label="${esc(t("read.sayLabel"))}">${SPEAKER}</button><span lang="${c.lang}">${esc(p.sentence.tl)}</span></p>
+    if (p.point) rows.push(`<div class="rv-note"><b lang="${esc(c.lang)}">${esc(p.point.answer_tl)}</b><div lang="${state.own}">${esc(p.point.answer_en)}</div>${p.point.quote ? `<blockquote lang="${esc(c.lang)}">${esc(p.point.quote)}</blockquote>` : ""}</div>`);
+    rows.push(`<p class="rv-sentence"><button type="button" class="say" id="rvSay" title="${esc(t("read.say"))}" aria-label="${esc(t("read.sayLabel"))}">${SPEAKER}</button><span lang="${esc(c.lang)}">${esc(p.sentence.tl)}</span></p>
       <p class="rv-en" lang="${state.own}">${esc(p.sentence.en)}</p>`);
     if (c.page_url) {
       const href = `#/read?u=${encodeURIComponent(c.page_url)}`;
@@ -2268,8 +2281,8 @@
       <div class="rv-verdict v-${res.verdict}">${icon(res.verdict === "right" ? "check" : res.verdict === "almost" ? "info" : "warning")}
         <b>${esc(t(`review.${res.verdict}`))}</b>${res.reason ? ` <span>${esc(t(`review.reason.${res.reason}`))}</span>` : ""}</div>
       ${res.verdict !== "right" || rv.typed.trim() !== res.expected ? `<dl class="rv-compare">
-        <dt>${esc(t("review.typed"))}</dt><dd lang="${c.lang}">${rv.typed.trim() ? esc(rv.typed.trim()) : "—"}</dd>
-        <dt>${esc(t("review.answer"))}</dt><dd lang="${c.lang}"><b>${esc(res.expected)}</b></dd></dl>` : ""}`;
+        <dt>${esc(t("review.typed"))}</dt><dd lang="${esc(c.lang)}">${rv.typed.trim() ? esc(rv.typed.trim()) : "—"}</dd>
+        <dt>${esc(t("review.answer"))}</dt><dd lang="${esc(c.lang)}"><b>${esc(res.expected)}</b></dd></dl>` : ""}`;
     const rates = [1, 2, 3, 4].map((g) => `
       <button type="button" class="rv-rate${g === rv.picked ? " picked" : ""}" data-rate="${g}" aria-describedby="rvRateHelp">
         <kbd>${g}</kbd> <b>${esc(t(`review.rate.${g}`))}</b> <small>${esc(intervalText(res.intervals[g]))}</small></button>`).join("");
@@ -2426,11 +2439,11 @@
     const p = c.payload;
     if (p.token) {
       const lemma = langInfo(c.lang).ruby ? rubyHtml(p.token.lemma, "") : lemmaHtml(p.token.lemma, p.token.gender);
-      return `<span class="w" lang="${c.lang}">${lemma}</span> <span class="g" lang="${state.own}">${esc(p.token.gloss)}</span>`;
+      return `<span class="w" lang="${esc(c.lang)}">${lemma}</span> <span class="g" lang="${state.own}">${esc(p.token.gloss)}</span>`;
     }
-    if (p.note) return `<span class="w" lang="${c.lang}">${esc(p.note.anchor || p.note.title)}</span> <span class="g">${prettyNote(p.note.title)}</span>`;
-    if (p.point) return `<span class="w w-point" lang="${c.lang}">${esc(p.point.question_tl)}</span>`;
-    return `<span class="w" lang="${c.lang}">${esc(c.lemma)}</span>`;
+    if (p.note) return `<span class="w" lang="${esc(c.lang)}">${esc(p.note.anchor || p.note.title)}</span> <span class="g">${prettyNote(p.note.title)}</span>`;
+    if (p.point) return `<span class="w w-point" lang="${esc(c.lang)}">${esc(p.point.question_tl)}</span>`;
+    return `<span class="w" lang="${esc(c.lang)}">${esc(c.lemma)}</span>`;
   }
   function deckStatusText(c) {
     if (c.status === "known") return t("deck.known");
@@ -2752,6 +2765,7 @@
     Object.assign(state, { engine: res.engine, fallback: res.fallback, engines: res.engines });
     // Only the TypeScript core lets ⚙ choose Ollama's address; the Python app has none.
     if (res.ollama) state.ollama = res.ollama;
+    if (res.turnstile !== undefined) state.turns = res.turnstile;
     $("#engines").innerHTML = state.engines.map((e) => `
       <label class="engine-row"><input type="radio" name="engine" value="${esc(e.name)}"
           ${e.name === state.engine ? "checked" : ""} aria-describedby="why-${esc(e.name)}">
@@ -2791,6 +2805,7 @@
       : !ollamaFound.reachable ? t("set.ollamaUnreachable", { host })
       : found.length ? t("set.ollamaFound", { count: found.length })
       : t("set.ollamaNone");
+    renderTurns();
   }
   async function lookForModels() {
     if (!state.ollama) return;
@@ -2801,6 +2816,7 @@
       ollamaFound = { host, reachable: false, models: [] };
     }
     renderOllama();
+    await lookForTurns();
   }
   async function saveOllama(choice) {
     try {
@@ -2826,9 +2842,130 @@
     if (e.key === "Enter") { e.preventDefault(); saveOllamaHost(); }
   });
   $("#ollamaModel").addEventListener("change", () => saveOllama({ model: $("#ollamaModel").value }));
+
+  // ---------------------------------------------------------------- taking turns on Ollama's computer
+  // state.turns is the core's answer (core/engines/turnstile.ts): {on, address, service, found, hold}.
+  let turnsError = "";
+  function renderTurns() {
+    const s = state.turns;
+    $("#turnsBox").hidden = !s;
+    if (!s) return;
+    $("#turnsOn").checked = s.on;
+    $("#turnsStatus").textContent = turnsError ? `⚠ ${turnsError}`
+      : !s.service ? (s.on ? t("set.turnsAway") : "")
+      : s.found === null ? ""
+      : !s.on ? (s.found === "absent" ? "" : t("set.turnsOffer"))
+      : t({ present: "set.turnsReady", absent: "set.turnsNone", token: "set.turnsNeedCode", changed: "set.turnsChanged", old: "set.turnsOld" }[s.found]);
+    $("#turnsPair").hidden = !(s.on && s.service && (s.found === "token" || s.found === "changed"));
+    $("#turnsMore").hidden = !s.on;
+    const address = $("#turnsAddress");
+    if (document.activeElement !== address) address.value = s.address;
+    address.placeholder = s.address ? "" : s.service || "";
+  }
+  let turnsJob = 0; // a slow look must not undo what a newer action said
+  async function changeTurns(job, look = false) {
+    const mine = ++turnsJob;
+    try {
+      const res = await job();
+      if (mine !== turnsJob) return true;
+      state.turns = res && "turnstile" in res ? res.turnstile : res;
+      if (!look) turnsError = ""; // a look in the background keeps what an action said
+      return true;
+    } catch (err) {
+      if (mine === turnsJob) turnsError = errText(err);
+      return false;
+    } finally {
+      renderTurns();
+    }
+  }
+  const lookForTurns = () => (state.turns ? changeTurns(() => api("/api/turnstile?check=1"), true) : undefined);
+  async function saveTurns(choice) {
+    if (!(await changeTurns(() => api("/api/settings", { method: "POST", body: { turnstile: choice } })))) return;
+    await lookForTurns();
+    retryOllama();
+  }
+  async function joinTurns(input) {
+    const pair = input.value;
+    if (!pair.trim()) { input.focus(); return; }
+    if (!(await changeTurns(() => api("/api/turnstile", { method: "POST", body: { pair } })))) { input.focus(); return; }
+    input.value = "";
+    $("#turnsOn").focus(); // the field is gone now
+    retryOllama();
+  }
+  function retryOllama() {
+    if (state.engine === "ollama") for (const entry of state.blocks.values()) if (entry.status === "failed") enqueue(entry);
+  }
+  $("#turnsOn").addEventListener("change", () => saveTurns({ on: $("#turnsOn").checked }));
+  for (const [button, input, go] of [
+    ["#turnsConnect", "#turnsCode", joinTurns],
+    ["#turnsAddressSave", "#turnsAddress", (i) => saveTurns({ address: i.value.trim() })],
+  ]) {
+    $(button).addEventListener("click", () => go($(input)));
+    $(input).addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); go($(input)); }
+    });
+  }
+  // Shown in groups of four, as the other computer shows it. Not while editing in the middle.
+  $("#turnsCode").addEventListener("input", (e) => {
+    const box = e.target;
+    if (box.selectionStart === box.value.length && !/^delete/.test(e.inputType || "")) {
+      box.value = box.value.replace(/\D/g, "").slice(0, 12).replace(/(\d{4})(?=\d)/g, "$1 ");
+    }
+  });
+
+  // While calls are out: a banner when they stand still, and what the reader can do about it.
+  let callsOut = 0;
+  let turnsTimer = 0;
+  let toldHold = "";
+  async function watchTurns(run) {
+    callsOut++;
+    if (state.turns && state.turns.on && !turnsTimer) turnsTimer = setTimeout(askTurns, 1000);
+    try {
+      return await run();
+    } finally {
+      callsOut--;
+    }
+  }
+  async function askTurns() {
+    const s = await call("/api/turnstile", {}).catch(() => null);
+    turnsTimer = callsOut && s && s.on ? setTimeout(askTurns, 1000) : 0;
+    if (!s) return;
+    const changed = !state.turns || state.turns.found !== s.found || state.turns.on !== s.on;
+    state.turns = s;
+    if (changed) renderTurns();
+    showHold(s.hold);
+  }
+  function showHold(hold) {
+    // Paragraphs say themselves that they are in line; a picture or study mode can't.
+    const waitsUnseen = hold && hold.state === "waiting" && ![...state.blocks.values()].some((e) => e.status === "running" && e.ticket);
+    const now = hold && (hold.state !== "waiting" || waitsUnseen) ? hold.state : "";
+    if (now === toldHold) return;
+    if (toldHold && banner.dataset.hold) banner.hidden = true;
+    toldHold = now;
+    if (!now) return;
+    const place = placeName(state.turns.service) || t("turns.here");
+    const off = { label: t("turns.off"), onClick: () => saveTurns({ on: false }) };
+    if (now === "waiting") showBanner(esc(t("turns.waiting", { place })));
+    else if (now === "token") showBanner(esc(t("turns.needCode", { place })), [{ label: t("turns.enterCode"), onClick: openCode }, off]);
+    else if (now === "changed") showBanner(esc(t("turns.changed", { place })), [{ label: t("turns.enterCode"), onClick: openCode }, off]);
+    else if (now === "old") showBanner(esc(t("turns.old", { place })), [off]);
+    else {
+      showBanner(esc(t("turns.paused", { place })), [{
+        label: t("turns.continue"),
+        onClick: () => { toldHold = ""; changeTurns(() => api("/api/turnstile", { method: "POST", body: { resume: true } })); },
+      }, off]);
+    }
+    banner.dataset.hold = "1";
+  }
+  function openCode() {
+    renderTurns();
+    openDrawer("settings", undefined, $("#turnsPair").hidden ? $("#turnsOn") : $("#turnsCode"));
+    $("#turnsBox").scrollIntoView({ block: "center" });
+  }
+
   // ---------------------------------------------------------------- desktop app only
   const KEYS = [
-    { name: "ANTHROPIC_API_KEY", label: "Claude", where: "https://console.anthropic.com" },
+    { name: "ANTHROPIC_API_KEY", label: "Claude", where: "https://platform.claude.com" },
     { name: "GEMINI_API_KEY", label: "Gemini", where: "https://aistudio.google.com" },
   ];
   async function renderKeys() {

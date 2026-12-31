@@ -342,6 +342,62 @@
       "text": "Ollama はこのコンピュータでも、家庭内ネットワークの別のコンピュータでも動かせます。別のコンピュータの場合は、そのアドレス（例: 192.168.1.20）を入力してください。そのコンピュータの Ollama は、ネットワークからの接続を受け付けるよう設定されている必要があります。",
       "en": "715d95ec1bd8"
     },
+    "set.turns": {
+      "text": "ほかのプログラムと順番に使う",
+      "en": "fc2ab839cd40"
+    },
+    "set.turnsHelp": {
+      "text": "複数の機器やプログラムで共有しているコンピュータ向けです。そこで DunneTurnstile が動いていれば、DunneLearn は順番を待ってから Ollama を使います。動いていなければ、Ollama はいつもどおり動きます。",
+      "en": "99398d2c9673"
+    },
+    "set.turnsOffer": {
+      "text": "そのコンピュータで DunneTurnstile が動いています。これをオンにすると、公平に共有できます。",
+      "en": "21ee41e843c4"
+    },
+    "set.turnsReady": {
+      "text": "接続しました。DunneLearn は順番を待って使います。",
+      "en": "92bbec9f355a"
+    },
+    "set.turnsNone": {
+      "text": "DunneTurnstile が見つからないため、Ollama をいつもどおり使います。",
+      "en": "8012d1d41794"
+    },
+    "set.turnsNeedCode": {
+      "text": "そのコンピュータはコードを求めています。そこで DunneTurnstile のページを開き、「Add a device」をクリックして、表示された 12 桁の数字をここに入力してください。",
+      "en": "6e89a941e45c"
+    },
+    "set.turnsChanged": {
+      "text": "そのコンピュータの証明書が以前と異なるため、何も送信していません。そこで DunneTurnstile を設定し直した場合は、そのページで「Add a device」をクリックし、12 桁の数字をここに入力してください。心当たりがない場合は、ネットワーク上の別のものが代わりに応答している可能性があります。",
+      "en": "e69c3334465d"
+    },
+    "set.turnsOld": {
+      "text": "そのコンピュータの DunneTurnstile は古すぎます。最新版をインストールしてください。それまで処理は待機します。",
+      "en": "ecc70bf9ad5f"
+    },
+    "set.turnsAway": {
+      "text": "順番待ちは自分のネットワーク内でのみ使えるため、Ollama をいつもどおり使います。",
+      "en": "582ca9c46975"
+    },
+    "set.turnsCode": {
+      "text": "12 桁のコード",
+      "en": "f5688f62f284"
+    },
+    "set.turnsConnect": {
+      "text": "接続",
+      "en": "1a2303ede074"
+    },
+    "set.turnsAdvanced": {
+      "text": "詳細設定",
+      "en": "9f088dbebd6c"
+    },
+    "set.turnsAddress": {
+      "text": "DunneTurnstile のアドレス",
+      "en": "11a35db495e9"
+    },
+    "set.turnsAddressHelp": {
+      "text": "DunneTurnstile が 7790 以外のポートを使っている場合を除き、空のままにしてください。",
+      "en": "7863428a0876"
+    },
     "set.engineChosen": {
       "text": "エンジン：{engine}",
       "en": "076ba36271d8"
@@ -809,6 +865,58 @@
     "prog.partial": {
       "text": "{model} のうちそのコンピュータのグラフィックカードに収まるのは {pct}% だけなので、とても遅くなります。",
       "en": "a1e6bf2cff88"
+    },
+    "prog.turn": {
+      "text": "{place} の順番待ち",
+      "en": "b38fa503722b"
+    },
+    "prog.turnAt": {
+      "text": "{place} の順番待ち（{position} 番目）",
+      "en": "1593dc322e07"
+    },
+    "prog.token": {
+      "text": "{place} のコードが必要です",
+      "en": "6fbfce6129e3"
+    },
+    "prog.paused": {
+      "text": "{place} で一時停止中",
+      "en": "be761dd06f9f"
+    },
+    "turns.here": {
+      "text": "このコンピュータ",
+      "en": "058bf37c9767"
+    },
+    "turns.waiting": {
+      "text": "{place} の順番を待っています。",
+      "en": "fd57c53aba08"
+    },
+    "turns.needCode": {
+      "text": "{place} の DunneTurnstile が、Ollama を使う前にコードを求めています。それまで処理は待機します。",
+      "en": "1464e4d76e27"
+    },
+    "turns.changed": {
+      "text": "{place} の証明書が以前と異なるため、DunneLearn は何も送信せずに待機しています。そのコンピュータの DunneTurnstile で新しいコードを発行すると、再び接続できます。",
+      "en": "12ea261b2461"
+    },
+    "turns.old": {
+      "text": "{place} の DunneTurnstile は、この DunneLearn には古すぎます。最新版をインストールしてください。それまで処理は待機します。",
+      "en": "5389183cb70c"
+    },
+    "turns.paused": {
+      "text": "ほかの作業に譲るため、{place} で DunneLearn が止められました。",
+      "en": "e583f264c594"
+    },
+    "turns.enterCode": {
+      "text": "コードを入力",
+      "en": "ad56c87ece8f"
+    },
+    "turns.continue": {
+      "text": "続ける",
+      "en": "31fbef162594"
+    },
+    "turns.off": {
+      "text": "順番待ちをやめる",
+      "en": "4994fc525d30"
     },
     "read.retry": {
       "text": "再試行",
@@ -1306,6 +1414,58 @@
       "text": "「{model}」は Ollama のモデル名ではありません。",
       "en": "b532eba66b82"
     },
+    "err.turnRefused": {
+      "text": "DunneTurnstile は DunneLearn に順番を割り当てられません: {reason}",
+      "en": "f09cc678b8e8"
+    },
+    "err.turnCancelled": {
+      "text": "未翻訳: 順番を待っている間に別のエンジンが選ばれました。",
+      "en": "75aa505eed70"
+    },
+    "err.turnNotHome": {
+      "text": "順番待ちは自分のネットワーク内でのみ使えます。そのアドレスはネットワーク外です。",
+      "en": "3e241a8ef8f8"
+    },
+    "err.turnBadAddress": {
+      "text": "「{host}」は DunneLearn が使えるアドレスではありません。192.168.1.20:7790 のように入力してください。",
+      "en": "b8fd2a65595d"
+    },
+    "err.turnNotFound": {
+      "text": "{host} の DunneTurnstile が応答しません。",
+      "en": "8684d5477141"
+    },
+    "err.turnCodeShape": {
+      "text": "コードは 12 桁の数字です。",
+      "en": "bcd8f3c8e294"
+    },
+    "err.turnCodeMisfit": {
+      "text": "そのコードはこのコンピュータのものと一致しないため、何も送信していません。多くの場合は入力ミスです。12 桁をすべて確認してください。正しい場合は、ネットワーク上の別のものが代わりに応答しています。",
+      "en": "a9cee037dddf"
+    },
+    "err.turnWrongCode": {
+      "text": "コードが違います。もう一方のコンピュータの DunneTurnstile のページで確認してください。",
+      "en": "bfd6ed4bfcd7"
+    },
+    "err.turnNoCode": {
+      "text": "そのコードは無効になりました。もう一方のコンピュータで「Add a device」をもう一度クリックして、新しいコードを表示してください。",
+      "en": "c802ed3809d2"
+    },
+    "err.turnTooManyTries": {
+      "text": "間違った入力が多すぎます。1 分待ってから、もう一度お試しください。",
+      "en": "f2c8a9652235"
+    },
+    "err.turnTooManyDevices": {
+      "text": "そのコンピュータにはすでに多くの機器が登録されています。DunneTurnstile のページで 1 台削除してから、もう一度お試しください。",
+      "en": "a837a297498d"
+    },
+    "err.turnOld": {
+      "text": "そのコンピュータの DunneTurnstile は古すぎます。最新版をインストールしてから、もう一度お試しください。",
+      "en": "e01cffd9c3a5"
+    },
+    "err.turnNoCodeHere": {
+      "text": "このコンピュータではコードは不要です。コードなしで順番を待って使えます。",
+      "en": "1a5f42886d0b"
+    },
     "err.redditNotFeed": {
       "text": "Redditからフィードではないものが返されました。",
       "en": "f680fce00a15"
@@ -1337,6 +1497,10 @@
     "err.siteStatus": {
       "text": "サイトの応答：{status}",
       "en": "161c4596f799"
+    },
+    "err.siteRedirect": {
+      "text": "このページは {to} に転送しますが、DunneLearn はそこからは開きません。信頼できるアドレスであれば、ご自分で開いてください。",
+      "en": "231e55a889f8"
     },
     "err.notHtml": {
       "text": "Webページではありません（{type}）。",

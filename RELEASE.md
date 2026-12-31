@@ -13,7 +13,7 @@ There's no automatic updater: a new version is a new download.
 
 ## Nothing private in a release
 
-- `tools/release/check-public.sh` reads the source, `tools/release/check-built.sh <file>` the
+- `tools/release/check-public.sh` reads the source (gitleaks can too: `.gitleaks.toml`), `tools/release/check-built.sh <file>` the
   built app: home folders, disks, home-network addresses, keys, and the publisher's own words
   (names, accounts, machines). Those words are in `~/.config/dunnelearn/private-words.txt`, never
   here: a public list of them would publish them. `--need-words` refuses to go on without it.

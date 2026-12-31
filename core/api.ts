@@ -7,7 +7,8 @@
 
 import { carryOverOldDatabase, loadSettings, type Settings } from "./config.ts";
 import { EngineError, type EngineContext, SpendCapError, UsageLimitError } from "./engines/index.ts";
-import { isLocalHost, listModels, normalizeHost, OLLAMA_KV } from "./engines/ollama.ts";
+import { isLocalHost, listModels, normalizeHost, OLLAMA_KV, OllamaEngine } from "./engines/ollama.ts";
+import { NO_TURNS, serviceAddress, type Turnstile, TURNSTILE_KV, TURNSTILE_PORT, type TurnstileChoice } from "./engines/turnstile.ts";
 import { FetchError, fetchPage, normaliseUrl, pageFromImage, pageFromText } from "./fetch.ts";
 import { Catalog, isLevel, isOwnLanguage, LEVELS, OWN_LANGUAGES } from "./languages.ts";
 import type { Page } from "./models.ts";
@@ -109,6 +110,16 @@ function withOllama(settings: Settings, configured: Required<OllamaChoice>, save
   return { ...settings, ollamaHost: saved.host ?? configured.host, ollamaModel: saved.model ?? configured.model };
 }
 
+async function savedTurnstile(store: Store): Promise<TurnstileChoice> {
+  try {
+    const v = JSON.parse((await store.getSetting(TURNSTILE_KV)) || "{}") as Record<string, unknown>;
+    const text = (x: unknown) => (typeof x === "string" ? x : "");
+    return { on: v.on === true, address: text(v.address), tokenFor: text(v.tokenFor) };
+  } catch {
+    return NO_TURNS;
+  }
+}
+
 /** Study-mode mistakes in a request are the caller's (422), like pydantic's. */
 async function studyErrors<T>(job: () => Promise<T>): Promise<T> {
   try {
@@ -203,12 +214,31 @@ export class Api {
     }
     const configured = { host: settings.ollamaHost, model: settings.ollamaModel };
     settings = withOllama(settings, configured, await savedOllama(store));
+    const turnstile = await savedTurnstile(store);
+    if (turnstile.tokenFor.startsWith("http://")) { // from before DunneTurnstile 0.2, which knows it no longer
+      turnstile.tokenFor = "";
+      await platform.secrets.remove?.("DUNNETURNSTILE_TOKEN").catch(() => {});
+      await store.setSetting(TURNSTILE_KV, JSON.stringify(turnstile));
+    }
+    settings = { ...settings, turnstile };
     const ctx: EngineContext = { settings, store, catalog, platform };
     return new Api(ctx, opts.router ? opts.router(ctx) : new Router(ctx), configured, opts.clock);
   }
 
-  close(): Promise<void> {
+  async close(): Promise<void> {
+    await this.rest();
     return this.ctx.store.close();
+  }
+
+  /** Gives back an unused turn on a shared computer (the app goes to the background). */
+  async rest(): Promise<void> {
+    await this.turns()?.rest();
+  }
+
+  /** Turns belong to the built-in Ollama engine; a plug-in in its place has none. */
+  private turns(): Turnstile | undefined {
+    const engine = this.router.engines.get("ollama");
+    return engine instanceof OllamaEngine ? engine.turns : undefined;
   }
 
   private lang(value: unknown, what = "lang"): string | undefined {
@@ -266,6 +296,7 @@ export class Api {
       own_languages: Object.keys(OWN_LANGUAGES),
       spend: await this.spendInfo(),
       ollama: this.ollamaInfo(),
+      turnstile: (await this.turns()?.state()) ?? null,
       study: { ...(await this.study.settings()), ...(await this.study.dueCount(lang)) },
     };
   }
@@ -457,14 +488,19 @@ export class Api {
       throw new HttpError(422, "'study' must be an object");
     }
     const ollama = body.ollama === undefined ? undefined : await this.ollamaChoice(body.ollama);
+    const turns = body.turnstile === undefined ? undefined : this.turnstileChoice(body.turnstile);
     if (study !== undefined) await studyErrors(() => this.study.saveSettings(study));
     if (ollama) {
       await this.ctx.store.setSetting(OLLAMA_KV, JSON.stringify(ollama));
       this.ctx.settings = withOllama(this.ctx.settings, this.ollamaConfigured, ollama);
       this.router.reloadSettings();
     }
+    if (turns) await this.saveTurnstile(turns);
     try {
-      if (engine) await this.router.setEngine(engine);
+      if (engine) {
+        await this.router.setEngine(engine);
+        if (engine !== "ollama") this.turns()?.cancelWaiting();
+      }
       if (fallback !== undefined) await this.router.setFallback(fallback);
     } catch (exc) {
       if (exc instanceof RangeError) throw new HttpError(422, exc.message);
@@ -509,6 +545,57 @@ export class Api {
     if (!target) throw new HttpError(422, `Not an Ollama address: ${host}`, "ollamaBadHost", { host: host ?? "" });
     const models = await listModels((url, init) => this.ctx.platform.fetch(url, init), target);
     return { host: target, here: isLocalHost(target), reachable: models !== null, models: models ?? [] };
+  }
+
+  /** The saved choice after applying `{on?, address?}`; "" goes back to port 7790 beside Ollama. */
+  private turnstileChoice(value: unknown): TurnstileChoice {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) {
+      throw new HttpError(422, "'turnstile' must be an object");
+    }
+    const { on } = value as Body;
+    if (on !== undefined && typeof on !== "boolean") throw new HttpError(422, "'on' must be true or false");
+    const next = { ...(this.ctx.settings.turnstile ?? NO_TURNS) };
+    if (on !== undefined) next.on = on;
+    const address = str(value as Body, "address");
+    if (address !== undefined) {
+      // http or https follows from which computer it is, never from what was typed.
+      const tidy = address.trim() ? normalizeHost(address.trim().replace(/^https?:\/\//i, ""), TURNSTILE_PORT) : "";
+      if (tidy === null) throw new HttpError(422, `Not an address: ${address}`, "turnBadAddress", { host: address });
+      if (tidy && !serviceAddress(tidy, tidy)) {
+        throw new HttpError(422, "Taking turns works only on your own network.", "turnNotHome");
+      }
+      next.address = tidy;
+    }
+    return next;
+  }
+
+  private async saveTurnstile(choice: TurnstileChoice): Promise<void> {
+    await this.ctx.store.setSetting(TURNSTILE_KV, JSON.stringify(choice));
+    this.ctx.settings = { ...this.ctx.settings, turnstile: choice };
+    this.turns()?.forget();
+  }
+
+  /** GET /api/turnstile?check=: taking turns on Ollama's computer; `check` looks for the service now. */
+  async turnstile(check = false) {
+    return (await this.turns()?.state(check)) ?? null;
+  }
+
+  /** POST /api/turnstile: `{pair: code}` or `{resume: true}`. The token is never sent back. */
+  async turnstileDo(body: Body) {
+    const turns = this.turns();
+    if (!turns) throw new HttpError(404, "Not Found");
+    const pair = str(body, "pair");
+    try {
+      if (pair !== undefined) {
+        const tokenFor = await turns.pair(pair);
+        await this.saveTurnstile({ ...(this.ctx.settings.turnstile ?? NO_TURNS), on: true, tokenFor });
+      }
+    } catch (exc) {
+      if (exc instanceof EngineError) throw new HttpError(422, exc.message, exc.code, exc.params);
+      throw exc;
+    }
+    if (body.resume === true) turns.resume();
+    return turns.state(pair !== undefined);
   }
 
   // ---------------------------------------------------------------- study mode

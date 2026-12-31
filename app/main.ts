@@ -33,6 +33,9 @@ if (!IOS && /Mac/i.test(SYSTEM)) document.documentElement.classList.add("platfor
 else if (/Win/i.test(SYSTEM)) document.documentElement.classList.add("platform-windows");
 else if (!IOS && /Linux|X11/i.test(SYSTEM)) document.documentElement.classList.add("platform-linux");
 
+// What the owner of a shared computer sees beside DunneLearn's claim (core/engines/turnstile.ts).
+const DEVICE = IOS ? (/iPhone|iPod/i.test(navigator.userAgent) ? "iPhone" : "iPad") : /Mac/i.test(SYSTEM) ? "Mac" : /Win/i.test(SYSTEM) ? "Windows PC" : "Linux PC";
+
 // Copy the console to the terminal of `npm run app:dev` (release builds ignore it).
 for (const level of ["info", "warn", "error"] as const) {
   const original = console[level].bind(console);
@@ -91,7 +94,7 @@ async function start(): Promise<{ api: Api; secrets: KeychainSecrets }> {
 
   const deps = { invoke, fetch: withoutOrigin(tauriFetch as typeof globalThis.fetch), fs, memoryBytes: memory };
   const secrets = new KeychainSecrets(invoke);
-  const platform = tauriPlatform(deps, secrets);
+  const platform = tauriPlatform(deps, secrets, DEVICE);
   const overlay = joinPath(dataDir, "settings.toml");
   const api = await Api.create({
     platform,
@@ -117,6 +120,12 @@ ready.catch((err: unknown) => {
   if (current) void stage(current, "error", String(err));
   void invoke("startup_failed", { message: err instanceof Error ? err.message : String(err) });
 });
+
+// In the background or closing: a turn on a shared computer that nobody uses now goes back.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) void ready.then(({ api }) => api.rest()).catch(() => undefined);
+});
+window.addEventListener("pagehide", () => void ready.then(({ api }) => api.rest()).catch(() => undefined));
 
 let shown = false;
 const images = new Map<string, Promise<string>>();

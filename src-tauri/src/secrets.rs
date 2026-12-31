@@ -1,7 +1,7 @@
 //! API keys in the OS keychain (macOS Keychain, Windows Credential Manager, Linux Secret
 //! Service), under the same names `set-api-key.command` uses, so keys saved either way work.
 //!
-//! Only two keys are known. Values are never logged, and the UI only ever learns whether a
+//! Only these keys are known: two API keys, and the token of a DunneTurnstile the person paired. Values are never logged, and the UI only ever learns whether a
 //! key is stored; `get` exists for the core's own API calls.
 
 /// Longest key accepted (real keys are about 100 characters).
@@ -12,6 +12,7 @@ pub fn services(name: &str) -> Result<(&'static str, Option<&'static str>), Stri
     match name {
         "ANTHROPIC_API_KEY" => Ok(("dunnelearn-anthropic-api-key", Some("lesebrille-anthropic-api-key"))),
         "GEMINI_API_KEY" => Ok(("dunnelearn-gemini-api-key", None)),
+        "DUNNETURNSTILE_TOKEN" => Ok(("dunnelearn-dunneturnstile-token", None)),
         _ => Err(format!("unknown key name: {name}")),
     }
 }
@@ -162,6 +163,14 @@ mod tests {
         assert_eq!(m.0.borrow()["dunnelearn-gemini-api-key"], "test-value");
         assert!(status(&m, "GEMINI_API_KEY").unwrap());
         assert!(!status(&m, "ANTHROPIC_API_KEY").unwrap());
+    }
+
+    #[test]
+    fn the_turnstile_token_has_its_own_place() {
+        let m = Memory::default();
+        set(&m, "DUNNETURNSTILE_TOKEN", "test-value").unwrap();
+        assert_eq!(m.0.borrow()["dunnelearn-dunneturnstile-token"], "test-value");
+        assert!(!status(&m, "GEMINI_API_KEY").unwrap());
     }
 
     #[test]

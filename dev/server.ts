@@ -58,6 +58,10 @@ async function readBody(req: IncomingMessage, limit: number): Promise<Record<str
   }
 }
 
+/** As in the app (src-tauri/tauri.conf.json), and no other page may frame this one. */
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; " +
+  "object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+
 async function serveStatic(res: ServerResponse, path: string): Promise<void> {
   const file = normalize(join(STATIC, path));
   if (!file.startsWith(STATIC + sep)) throw new HttpError(404, "Not Found");
@@ -90,17 +94,27 @@ export function refusal(req: Pick<IncomingMessage, "method" | "headers">, path: 
   return "";
 }
 
+/** "//" and the like are not addresses; an error outside the handler would end the server. */
+function address(path = "/"): URL {
+  try {
+    return new URL(path, "http://127.0.0.1");
+  } catch {
+    throw new HttpError(400, "Bad Request");
+  }
+}
+
 export function handler(api: Api) {
   const limit = Math.ceil(api.ctx.settings.imageMaxMb * 1024 * 1024 * 1.4) + 1024 * 1024;
   return async (req: IncomingMessage, res: ServerResponse) => {
-    const url = new URL(req.url ?? "/", "http://127.0.0.1");
-    const route = `${req.method} ${url.pathname}`;
+    let route = `${req.method}`;
     try {
+      const url = address(req.url);
+      route += ` ${url.pathname}`;
       const refused = refusal(req, url.pathname);
       if (refused) throw new HttpError(403, refused);
       if (route === "GET /") {
         const html = await readFile(join(STATIC, "index.html"));
-        return send(res, 200, new Uint8Array(html), { "content-type": TYPES[".html"]!, "cache-control": "no-store" });
+        return send(res, 200, new Uint8Array(html), { "content-type": TYPES[".html"]!, "cache-control": "no-store", "content-security-policy": CSP });
       }
       if (req.method === "GET" && url.pathname.startsWith("/static/")) {
         return await serveStatic(res, decodeURIComponent(url.pathname.slice("/static/".length)));

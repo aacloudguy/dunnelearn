@@ -7,6 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 
 import { DOMParser } from "linkedom";
 
+import { pinnedRequest } from "./pinned.ts";
 import type { Db, Files, Platform, Row, Secrets, SqlValue } from "../platform.ts";
 
 export const nodeFiles: Files = {
@@ -52,6 +53,7 @@ export async function openNodeDb(path: string): Promise<Db> {
 export function nodePlatform(overrides: Partial<Platform> = {}): Platform {
   return {
     fetch: globalThis.fetch.bind(globalThis),
+    pinned: pinnedRequest,
     files: nodeFiles,
     secrets: envSecrets,
     openDb: openNodeDb,

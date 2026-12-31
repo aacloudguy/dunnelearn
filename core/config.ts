@@ -1,5 +1,6 @@
 /** Load config.toml into typed settings. */
 
+import type { TurnstileChoice } from "./engines/turnstile.ts";
 import { parse as parseToml } from "smol-toml";
 
 import { type Catalog, isLevel, LEVELS } from "./languages.ts";
@@ -45,6 +46,8 @@ export interface Settings {
   /** 0 = "auto": chosen from this computer's memory. */
   ollamaNumCtx: number;
   ollamaTimeoutSeconds: number;
+  /** Turns through DunneTurnstile, as chosen in ⚙ (core/engines/turnstile.ts); off when missing. */
+  turnstile?: TurnstileChoice;
   prices: Record<string, ModelPrice>;
   /** All of config.toml (after the overlay), for plug-ins. */
   raw: Record<string, unknown>;

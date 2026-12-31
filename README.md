@@ -6,11 +6,11 @@ A reader for language learners in the spirit of *The Annotated Alice*: your own 
 - **Your own language** can be any of about 25: translations, word cards, notes and study mode are written in it.
 - **Read anything:** a web page, pasted text, or a picture (manga, comics, signs, menus).
 - **Study mode** (optional): close the book and recall what you read, get feedback, and keep words and key points as review cards (FSRS spacing).
-- **Runs on** macOS, Windows, Linux, iPad and iPhone. There's no account and no server: your library stays on your device.
+- **Runs on** macOS, Windows and Linux; iPad and iPhone are coming. There's no account and no server: your library stays on your device.
 
 ## Download
 
-Get DunneLearn for your computer at **<https://dunnecorp.com/download>**. iPad and iPhone: through TestFlight, see the guide.
+Get DunneLearn for your computer at **<https://dunnecorp.com/download>**. iPad and iPhone are coming through TestFlight.
 
 ## 📖 The guide
 
@@ -32,11 +32,13 @@ DunneLearn doesn't write the notes itself: an AI model does, and you choose whic
 
 | Engine | What it uses | Cost |
 |---|---|---|
-| Claude | your Anthropic API key | per use; the default Claude Haiku costs about a tenth of a US cent per paragraph |
-| Gemini | your Google Gemini API key | per use; the default Gemini Flash-Lite is in the same range |
+| Claude | your Anthropic API key | per use; the default Claude Haiku costs about half a US cent or less per paragraph |
+| Gemini | your Google Gemini API key | per use; the default Gemini Flash-Lite costs about 1 US cent per paragraph |
 | Ollama | a model you run yourself through [Ollama](https://ollama.com), on this computer or another one at home | free; needs a capable machine |
 
-Claude and Gemini share one monthly spending cap (default US$5, in ⚙). Every annotation is kept in your library, so a page you've read never costs anything again. Notes from the cheapest cloud models and from local models are tagged **double-check**, because they make more mistakes.
+Measured in December 2026 with full paragraphs of about 35 words: [docs/ENGINES.md](docs/ENGINES.md). If several programs share the computer that runs Ollama, DunneLearn can take turns with them through [DunneTurnstile](https://github.com/aacloudguy/dunneturnstile) (optional).
+
+Claude and Gemini share one monthly spending cap (default US$5; ⚙ says where to change it). Every annotation is kept in your library, so a page you've read never costs anything again. Notes from the cheapest cloud models and from local models are tagged **double-check**, because they make more mistakes.
 
 ## ⚠️ Safety and privacy, in short
 

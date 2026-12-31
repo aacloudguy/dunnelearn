@@ -25,7 +25,7 @@ familiar_after = 8               # words seen this many times get a faded underl
 
 [claude]
 # Cheapest model: thinner notes than Opus, but roughly 1/40 of the cost.
-# For richer notes, use "claude-sonnet-5-5" (half of Opus) or "claude-opus-5-5".
+# For richer notes, use "claude-sonnet-5-6" (half of Opus) or "claude-opus-5-6".
 model = "claude-haiku-5-5"
 effort = "low"                   # low keeps the model's (billed) thinking short
 # Retry a declined request on another model in the same call. Haiku doesn't support this;
@@ -50,19 +50,22 @@ timeout_seconds = 300            # local models can be slow
 
 # USD per million tokens: [input, output, cache_read, cache_write]
 # Gemini bills thinking as output and caches prompts by itself (no cache_write price).
+# Checked 2026-12-31. Haiku 5.5 costs five times as much for a prompt over 100,000 tokens;
+# nothing DunneLearn sends comes near that.
 [prices]
+"claude-opus-5-6" = [4.00, 20.00, 0.20, 5.00]
+"claude-sonnet-5-6" = [2.00, 10.00, 0.10, 2.50]
 "claude-opus-5-5" = [4.00, 20.00, 0.20, 5.00]
 "claude-sonnet-5-5" = [2.00, 10.00, 0.10, 2.50]
 "claude-haiku-5-5" = [0.10, 0.50, 0.01, 0.125]
 "claude-opus-4-8" = [5.00, 25.00, 0.50, 6.25]
 "claude-opus-5" = [5.00, 25.00, 0.50, 6.25]
 "gemini-3.5-flash-lite" = [0.30, 2.50, 0.03, 0.00]
-# 3.6/3.8 Flash cost half this until 2026-12-31; the 2027 prices are used so the cap errs safe.
 "gemini-3.8-flash" = [1.50, 7.50, 0.15, 0.00]
 "gemini-3.6-flash" = [1.50, 7.50, 0.15, 0.00]
 
 [fetch]
-user_agent = "DunneLearn/0.9"
+user_agent = "DunneLearn/0.10"
 timeout_seconds = 20
 reddit_comment_limit = 25
 max_link_blocks = 40

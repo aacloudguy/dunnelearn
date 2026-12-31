@@ -18,6 +18,7 @@ import {
   toBase64,
   userPrompt,
 } from "./base.ts";
+import { NO_TURNS, Turnstile } from "./turnstile.ts";
 
 // "auto" context window. Gemma-style models write indented JSON, and longer paragraphs can
 // outgrow 16k tokens; 32k fixes that but needs more memory, so only big machines get it.
@@ -47,7 +48,7 @@ export function isLocalHost(host: string): boolean {
  * An Ollama address as typed in ⚙, tidied ("192.168.1.20" → "http://192.168.1.20:11434"),
  * or null when it isn't an http(s) address. Only the scheme, host and port are kept.
  */
-export function normalizeHost(typed: string): string | null {
+export function normalizeHost(typed: string, defaultPort = 11434): string | null {
   let text = typed.trim();
   if (!text) return null;
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) text = `http://${text}`;
@@ -61,7 +62,7 @@ export function normalizeHost(typed: string): string | null {
   if (url.username || url.password) return null;
   // No port typed: Ollama's own for http. A typed default port (80, 443) is dropped by URL.
   const typedPort = /^[a-z]+:\/\/(\[[^\]]*\]|[^/:]*):\d+/i.test(text);
-  const port = url.port || (typedPort || url.protocol === "https:" ? "" : "11434");
+  const port = url.port || (typedPort || url.protocol === "https:" ? "" : String(defaultPort));
   return `${url.protocol}//${url.hostname}${port ? `:${port}` : ""}`;
 }
 
@@ -98,6 +99,8 @@ export class OllamaEngine implements Engine {
   numCtx = SMALL_NUM_CTX;
   private timeoutMs = 0;
   private readonly ctx: EngineContext;
+  /** Turns on the computer running Ollama, if the reader wants them. */
+  readonly turns: Turnstile;
 
   /** The address, so "usually about 0:25" is timed per computer. */
   get place(): string {
@@ -106,6 +109,13 @@ export class OllamaEngine implements Engine {
 
   constructor(ctx: EngineContext) {
     this.ctx = ctx;
+    this.turns = new Turnstile({
+      platform: ctx.platform,
+      choice: () => this.ctx.settings.turnstile ?? NO_TURNS,
+      ollama: () => this.host,
+      modelBytes: () => this.modelBytes(),
+      unload: () => this.unload(),
+    });
     this.reloadSettings();
   }
 
@@ -116,6 +126,23 @@ export class OllamaEngine implements Engine {
     this.host = settings.ollamaHost.replace(/\/+$/, "");
     this.numCtx = settings.ollamaNumCtx || autoNumCtx(this.host, platform.memoryBytes());
     this.timeoutMs = settings.ollamaTimeoutSeconds * 1000;
+    this.turns.forget();
+  }
+
+  /** The chosen model's size on disk, about what it takes in memory. */
+  private async modelBytes(): Promise<number | null> {
+    try {
+      const res = await this.ctx.platform.fetch(`${this.host}/api/tags`, { signal: AbortSignal.timeout(3000) });
+      const tags = (await res.json()) as { models?: { name?: string; size?: number }[] };
+      return (tags.models ?? []).find((m) => m.name === this.model || m.name === `${this.model}:latest`)?.size ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Out of that computer's memory, for whoever has the next turn. */
+  private async unload(): Promise<void> {
+    if (this.model) await this.post("/api/generate", { model: this.model, keep_alive: 0 }, 10_000);
   }
 
   private post(path: string, body: unknown, timeoutMs = this.timeoutMs): Promise<Response> {
@@ -217,6 +244,18 @@ export class OllamaEngine implements Engine {
     progress?: ProgressSink,
   ): Promise<string> {
     if (!this.model) throw new EngineError("No Ollama model chosen: choose one in Settings, under Engines.", "ollamaNoModel");
+    // The limits below start when its turn has come.
+    return this.turns.run((stop) => this.chatNow(system, user, schema, extra, progress, stop), progress);
+  }
+
+  private async chatNow(
+    system: string,
+    user: string,
+    schema: Record<string, unknown>,
+    extra: Record<string, unknown>,
+    progress?: ProgressSink,
+    stop?: AbortSignal,
+  ): Promise<string> {
     const body = {
       model: this.model,
       // Streamed, so the reader can see the answer arriving (and tell slow from stuck).
@@ -236,6 +275,9 @@ export class OllamaEngine implements Engine {
     // Until the answer starts (a model load included): the configured limit. Then: STALL_SECONDS
     // of silence at a time.
     const ctl = new AbortController();
+    const stopNow = () => ctl.abort();
+    stop?.addEventListener("abort", stopNow, { once: true });
+    if (stop?.aborted) ctl.abort();
     let timer = setTimeout(() => ctl.abort(), this.timeoutMs);
     const alive = () => {
       clearTimeout(timer);
@@ -303,6 +345,7 @@ export class OllamaEngine implements Engine {
       throw new EngineError(`Could not reach Ollama at ${this.host}. Is it running?`, "ollamaUnreachable", { host: this.host });
     } finally {
       clearTimeout(timer);
+      stop?.removeEventListener("abort", stopNow);
     }
     if (doneReason === "length") {
       throw new EngineError(

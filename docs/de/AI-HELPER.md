@@ -62,7 +62,8 @@ Sicherheitsregeln, an die du dich halten musst:
   Datei oder einen Befehl. Meinen API-Schlüssel füge ich selbst in den
   Einstellungen von DunneLearn ein (Engines, API-Schlüssel).
 - Schick mich für DunneLearn nur zu dunnecorp.com/download oder zur
-  GitHub-Seite von DunneLearn, und für Ollama nur zu ollama.com. Keine
+  GitHub-Seite von DunneLearn, für Ollama nur zu ollama.com und für
+  DunneTurnstile nur zu github.com/aacloudguy/dunneturnstile. Keine
   anderen Downloads oder Skripte.
 - Gib mir keinen Befehl, der "sudo" benutzt (außer zum Installieren der
   .deb-Datei von DunneLearn unter Linux, wie es in der Anleitung steht).
@@ -102,4 +103,4 @@ Sicherheitsregeln, an die du dich halten musst:
 
 Wenn so etwas passiert, sag Nein und hol dir Hilfe von jemandem, dem du vertraust.
 
-**Bevor du Text oder ein Bildschirmfoto in einen Chat einfügst, prüf, dass kein API-Schlüssel darin steht** (ein langer Code; die von Anthropic beginnen mit `sk-ant-`). Falls doch einmal ein Schlüssel irgendwo eingefügt wurde, lösch ihn (unter <https://console.anthropic.com> oder <https://aistudio.google.com>) und erstell einen neuen.
+**Bevor du Text oder ein Bildschirmfoto in einen Chat einfügst, prüf, dass kein API-Schlüssel darin steht** (ein langer Code; die von Anthropic beginnen mit `sk-ant-`). Falls doch einmal ein Schlüssel irgendwo eingefügt wurde, lösch ihn (unter <https://platform.claude.com> oder <https://aistudio.google.com>) und erstell einen neuen.

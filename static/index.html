@@ -214,6 +214,23 @@
           <select id="ollamaModel"></select></label>
         <p class="muted" id="ollamaStatus" role="status"></p>
         <p class="muted" id="ollamaHelp" data-i18n="set.ollamaHelp">Ollama can run on this computer or on another one in your home network. For another computer, type its address, for example 192.168.1.20. Ollama on that computer must be set to accept connections from your network.</p>
+        <div id="turnsBox" hidden>
+          <label class="check-row"><input type="checkbox" id="turnsOn" aria-describedby="turnsHelp turnsStatus"> <span data-i18n="set.turns">Take turns with other programs</span></label>
+          <p class="muted" id="turnsHelp" data-i18n="set.turnsHelp">For a computer that several devices or programs share. If DunneTurnstile runs there, DunneLearn waits for its turn before it uses Ollama. If not, Ollama works as usual.</p>
+          <p class="muted" id="turnsStatus" role="status"></p>
+          <div id="turnsPair" hidden>
+            <label class="ollama-row" for="turnsCode"><span data-i18n="set.turnsCode">12-digit code</span></label>
+            <span class="key-edit"><input id="turnsCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="20" aria-describedby="turnsStatus">
+              <button id="turnsConnect" type="button" data-i18n="set.turnsConnect">Connect</button></span>
+          </div>
+          <details id="turnsMore" hidden>
+            <summary data-i18n="set.turnsAdvanced">Advanced</summary>
+            <label class="ollama-row" for="turnsAddress"><span data-i18n="set.turnsAddress">DunneTurnstile's address</span></label>
+            <span class="key-edit"><input id="turnsAddress" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="turnsAddressHelp">
+              <button id="turnsAddressSave" type="button" data-i18n="key.save">Save</button></span>
+            <p class="muted" id="turnsAddressHelp" data-i18n="set.turnsAddressHelp">Leave this empty unless DunneTurnstile uses another port than 7790.</p>
+          </details>
+        </div>
       </fieldset>
       <div class="spend">
         <div class="spend-label"><span data-i18n="set.spend">Paid engines this month:</span> <b id="spendText">$0.00 / $5.00</b></div>

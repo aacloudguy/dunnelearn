@@ -1,0 +1,11 @@
+# For gitleaks (https://github.com/gitleaks/gitleaks). parity.json records the cache keys of
+# DunneLearn's earlier Python app: SHA-256 hashes, which look like API keys to a scanner.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Recorded cache keys (SHA-256)"
+condition = "AND"
+paths = ['''^core/test/fixtures/parity\.json$''']
+regexTarget = "match"
+regexes = ['''"[0-9a-f]{64}"''']

@@ -63,7 +63,8 @@ Règles de sécurité que vous devez respecter :
   fichier ou dans une commande. Je collerai ma clé API moi-même dans les
   Réglages de DunneLearn (Moteurs, Clés API).
 - Pour DunneLearn, ne m'envoyez que vers dunnecorp.com/download ou la page
-  GitHub de DunneLearn, et pour Ollama vers ollama.com. Aucun autre
+  GitHub de DunneLearn, pour Ollama vers ollama.com, et pour
+  DunneTurnstile vers github.com/aacloudguy/dunneturnstile. Aucun autre
   téléchargement ni script.
 - Ne me donnez aucune commande qui utilise « sudo » (sauf pour installer le
   fichier .deb de DunneLearn lui-même sous Linux, comme le dit le guide).
@@ -101,4 +102,4 @@ Règles de sécurité que vous devez respecter :
 
 Si l'un de ces cas se produit, refusez, et faites-vous aider par une personne de confiance.
 
-**Avant de coller du texte ou une capture d'écran dans une discussion, vérifiez qu'il n'y a aucune clé API dedans** (un long code ; celles d'Anthropic commencent par `sk-ant-`). Si une clé a été collée quelque part, supprimez-la (sur <https://console.anthropic.com> ou <https://aistudio.google.com>) et créez-en une nouvelle.
+**Avant de coller du texte ou une capture d'écran dans une discussion, vérifiez qu'il n'y a aucune clé API dedans** (un long code ; celles d'Anthropic commencent par `sk-ant-`). Si une clé a été collée quelque part, supprimez-la (sur <https://platform.claude.com> ou <https://aistudio.google.com>) et créez-en une nouvelle.

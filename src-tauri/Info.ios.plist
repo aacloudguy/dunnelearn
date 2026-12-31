@@ -5,7 +5,7 @@
 <plist version="1.0">
 <dict>
   <key>NSLocalNetworkUsageDescription</key>
-  <string>DunneLearn connects to Ollama on your own network, if you choose Ollama as your engine.</string>
+  <string>DunneLearn connects to Ollama on your own network, if you choose Ollama as your engine, and asks for its turn there if you want that.</string>
   <key>NSAppTransportSecurity</key>
   <dict>
     <key>NSAllowsLocalNetworking</key>

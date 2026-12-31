@@ -150,6 +150,9 @@ test("links and furigana: markup inside is fine, unclosed tags cost no more than
     stripRuby(html);
   }
   harvestLinks(`<a href="/x">${"<".repeat(500_000)}</a>`, "https://x.de/", 40);
+  const slashes = "/".repeat(100_000);
+  harvestLinks(`<a href="/a${slashes}b">Eine lange Schlagzeile für diesen Test</a>`.repeat(20), `https://x.de/a${slashes}b`, 40);
+  harvestLinks(`<a href="/x">${"<".repeat(19_000)}</a>`.repeat(200), "https://x.de/", 40);
   expect(performance.now() - began).toBeLessThan(5000); // minutes, when quadratic
 });
 
@@ -223,6 +226,36 @@ describe("fetchPage", () => {
     const endless = new ReadableStream<Uint8Array>({ pull: (c) => { sent += 1 << 20; c.enqueue(new Uint8Array(1 << 20)); } });
     expect(await read(() => new Response(endless, { headers }))).toMatchObject({ code: "pageTooBig" });
     expect(sent).toBeLessThan(MAX_PAGE_BYTES * 2);
+  });
+
+  test("redirects are followed, but not from the internet into the reader's own network", async () => {
+    const x = await ctx();
+    const visit = async (start: string, to: Record<string, string>) => {
+      const asked: string[] = [];
+      const fetch = (async (url: string, init?: RequestInit) => {
+        asked.push(url);
+        expect(init).toMatchObject({ redirect: "manual", maxRedirections: 0 });
+        delete (init as { maxRedirections?: number }).maxRedirections; // as Tauri's HTTP plugin does
+        return to[url] ? new Response(null, { status: 302, headers: { location: to[url]! } }) : new Response(F.html, { headers: { "content-type": "text/html" } });
+      }) as typeof globalThis.fetch;
+      const got = await fetchPage(start, { ...x, platform: { ...platform, fetch } }).catch((e: unknown) => e);
+      return { asked, got };
+    };
+    const ok = await visit("http://x.de/a", { "http://x.de/a": "https://x.de/a", "https://x.de/a": "/b" });
+    expect(ok.got).toMatchObject({ url: "https://x.de/b" });
+    for (const home of ["http://192.168.1.1/", "http://localhost:11434/api/tags", "http://127.0.0.1/", "http://2130706433/", "http://[::1]/", "file:///etc/passwd"]) {
+      const { asked, got } = await visit("https://x.de/a", { "https://x.de/a": home });
+      expect(got, home).toMatchObject({ code: "siteRedirect" });
+      expect(asked, home).toEqual(["https://x.de/a"]);
+    }
+    // Also at a later hop.
+    const later = await visit("http://x.de/a", { "http://x.de/a": "https://x.de/a", "https://x.de/a": "http://192.168.1.1/" });
+    expect(later.got).toMatchObject({ code: "siteRedirect" });
+    // An address at home that the reader opens may redirect at home.
+    expect((await visit("http://192.168.1.5/a", { "http://192.168.1.5/a": "http://192.168.1.5/b" })).got).toMatchObject({ url: "http://192.168.1.5/b" });
+    const round = await visit("https://x.de/a", { "https://x.de/a": "https://x.de/a" });
+    expect(round.got).toMatchObject({ code: "siteRedirect" });
+    expect(round.asked.length).toBeLessThan(15);
   });
 
   test("errors are explained", async () => {

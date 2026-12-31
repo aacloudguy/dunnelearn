@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-turnstile-request"
+description = "Enables the turnstile_request command without any pre-configured scope."
+commands.allow = ["turnstile_request"]
+
+[[permission]]
+identifier = "deny-turnstile-request"
+description = "Denies the turnstile_request command without any pre-configured scope."
+commands.deny = ["turnstile_request"]

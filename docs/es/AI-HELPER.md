@@ -60,7 +60,8 @@ Reglas de seguridad que debes seguir:
   clave de API la pegaré yo en los Ajustes de DunneLearn (Motores, Claves
   de API).
 - Para DunneLearn, mándame solo a dunnecorp.com/download o a la página de
-  DunneLearn en GitHub, y para Ollama, a ollama.com. Nada de otras
+  DunneLearn en GitHub, para Ollama, a ollama.com, y para
+  DunneTurnstile, a github.com/aacloudguy/dunneturnstile. Nada de otras
   descargas ni scripts.
 - No me des ningún comando que use "sudo" (salvo para instalar el propio
   archivo .deb de DunneLearn en Linux, como dice la guía).
@@ -95,4 +96,4 @@ Sobre mí:
 
 Si pasa cualquiera de estas cosas, di que no y pide ayuda a alguien de confianza.
 
-**Antes de pegar texto o una captura de pantalla en un chat, comprueba que no contiene ninguna clave de API** (un código largo; las de Anthropic empiezan por `sk-ant-`). Si alguna vez pegas una clave en algún sitio, bórrala (en <https://console.anthropic.com> o en <https://aistudio.google.com>) y crea una nueva.
+**Antes de pegar texto o una captura de pantalla en un chat, comprueba que no contiene ninguna clave de API** (un código largo; las de Anthropic empiezan por `sk-ant-`). Si alguna vez pegas una clave en algún sitio, bórrala (en <https://platform.claude.com> o en <https://aistudio.google.com>) y crea una nueva.

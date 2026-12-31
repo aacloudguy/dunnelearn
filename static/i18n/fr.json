@@ -342,6 +342,62 @@
       "text": "Ollama peut tourner sur cet ordinateur ou sur un autre de votre réseau domestique. Pour un autre ordinateur, saisissez son adresse, par exemple 192.168.1.20. Ollama doit y être réglé pour accepter les connexions de votre réseau.",
       "en": "715d95ec1bd8"
     },
+    "set.turns": {
+      "text": "Passer chacun son tour avec d'autres programmes",
+      "en": "fc2ab839cd40"
+    },
+    "set.turnsHelp": {
+      "text": "Pour un ordinateur que plusieurs appareils ou programmes se partagent. Si DunneTurnstile y tourne, DunneLearn attend son tour avant d'utiliser Ollama. Sinon, Ollama fonctionne comme d'habitude.",
+      "en": "99398d2c9673"
+    },
+    "set.turnsOffer": {
+      "text": "DunneTurnstile tourne sur cet ordinateur. Activez cette option pour le partager équitablement.",
+      "en": "21ee41e843c4"
+    },
+    "set.turnsReady": {
+      "text": "Connecté. DunneLearn y attend son tour.",
+      "en": "92bbec9f355a"
+    },
+    "set.turnsNone": {
+      "text": "Aucun DunneTurnstile trouvé à cet endroit : Ollama est utilisé comme d'habitude.",
+      "en": "8012d1d41794"
+    },
+    "set.turnsNeedCode": {
+      "text": "Cet ordinateur demande un code. Ouvrez-y la page de DunneTurnstile, cliquez sur « Add a device » et saisissez les 12 chiffres ici.",
+      "en": "6e89a941e45c"
+    },
+    "set.turnsChanged": {
+      "text": "Cet ordinateur présente un autre certificat qu'avant : rien n'a été envoyé. Si DunneTurnstile y a été réinstallé, cliquez sur « Add a device » sur sa page et saisissez les 12 chiffres ici. Sinon, autre chose sur votre réseau répond peut-être à sa place.",
+      "en": "e69c3334465d"
+    },
+    "set.turnsOld": {
+      "text": "Le DunneTurnstile de cet ordinateur est trop ancien. Installez-y la version actuelle ; d'ici là, tout attend.",
+      "en": "ecc70bf9ad5f"
+    },
+    "set.turnsAway": {
+      "text": "Passer chacun son tour ne marche que sur votre propre réseau : Ollama est utilisé comme d'habitude.",
+      "en": "582ca9c46975"
+    },
+    "set.turnsCode": {
+      "text": "Code à 12 chiffres",
+      "en": "f5688f62f284"
+    },
+    "set.turnsConnect": {
+      "text": "Connecter",
+      "en": "1a2303ede074"
+    },
+    "set.turnsAdvanced": {
+      "text": "Options avancées",
+      "en": "9f088dbebd6c"
+    },
+    "set.turnsAddress": {
+      "text": "Adresse de DunneTurnstile",
+      "en": "11a35db495e9"
+    },
+    "set.turnsAddressHelp": {
+      "text": "Laissez ce champ vide, sauf si DunneTurnstile utilise un autre port que 7790.",
+      "en": "7863428a0876"
+    },
     "set.engineChosen": {
       "text": "Moteur : {engine}",
       "en": "076ba36271d8"
@@ -809,6 +865,58 @@
     "prog.partial": {
       "text": "Seuls {pct} % de {model} tiennent dans la carte graphique de cet ordinateur : il tourne donc très lentement.",
       "en": "a1e6bf2cff88"
+    },
+    "prog.turn": {
+      "text": "attend son tour sur {place}",
+      "en": "b38fa503722b"
+    },
+    "prog.turnAt": {
+      "text": "attend son tour sur {place}, numéro {position} dans la file",
+      "en": "1593dc322e07"
+    },
+    "prog.token": {
+      "text": "a besoin d'un code pour {place}",
+      "en": "6fbfce6129e3"
+    },
+    "prog.paused": {
+      "text": "en pause sur {place}",
+      "en": "be761dd06f9f"
+    },
+    "turns.here": {
+      "text": "cet ordinateur",
+      "en": "058bf37c9767"
+    },
+    "turns.waiting": {
+      "text": "DunneLearn attend son tour sur {place}.",
+      "en": "fd57c53aba08"
+    },
+    "turns.needCode": {
+      "text": "DunneTurnstile sur {place} demande un code avant que DunneLearn puisse y utiliser Ollama. Tout attend jusque-là.",
+      "en": "1464e4d76e27"
+    },
+    "turns.changed": {
+      "text": "{place} présente un autre certificat qu'avant : DunneLearn n'a rien envoyé et attend. Un nouveau code de DunneTurnstile sur cet ordinateur rétablit la connexion.",
+      "en": "12ea261b2461"
+    },
+    "turns.old": {
+      "text": "Le DunneTurnstile sur {place} est trop ancien pour cette version de DunneLearn. Installez-y la version actuelle ; tout attend jusque-là.",
+      "en": "5389183cb70c"
+    },
+    "turns.paused": {
+      "text": "DunneLearn a été arrêté sur {place} pour laisser la place à autre chose.",
+      "en": "e583f264c594"
+    },
+    "turns.enterCode": {
+      "text": "Saisir le code",
+      "en": "ad56c87ece8f"
+    },
+    "turns.continue": {
+      "text": "Continuer",
+      "en": "31fbef162594"
+    },
+    "turns.off": {
+      "text": "Ne plus attendre son tour",
+      "en": "4994fc525d30"
     },
     "read.retry": {
       "text": "réessayer",
@@ -1306,6 +1414,58 @@
       "text": "« {model} » n'est pas un nom de modèle Ollama.",
       "en": "b532eba66b82"
     },
+    "err.turnRefused": {
+      "text": "DunneTurnstile ne peut pas donner son tour à DunneLearn : {reason}",
+      "en": "f09cc678b8e8"
+    },
+    "err.turnCancelled": {
+      "text": "Non traduit : un autre moteur a été choisi pendant l'attente.",
+      "en": "75aa505eed70"
+    },
+    "err.turnNotHome": {
+      "text": "Passer chacun son tour ne marche que sur votre propre réseau. Cette adresse n'en fait pas partie.",
+      "en": "3e241a8ef8f8"
+    },
+    "err.turnBadAddress": {
+      "text": "« {host} » n'est pas une adresse utilisable par DunneLearn. Saisissez par exemple 192.168.1.20:7790.",
+      "en": "b8fd2a65595d"
+    },
+    "err.turnNotFound": {
+      "text": "DunneTurnstile ne répond pas à {host}.",
+      "en": "8684d5477141"
+    },
+    "err.turnCodeShape": {
+      "text": "Un code comporte 12 chiffres.",
+      "en": "bcd8f3c8e294"
+    },
+    "err.turnCodeMisfit": {
+      "text": "Ce code ne correspond pas à cet ordinateur : rien n'a été envoyé. Le plus souvent, un chiffre est faux : vérifiez les 12. S'ils sont justes, autre chose sur votre réseau répond à sa place.",
+      "en": "a9cee037dddf"
+    },
+    "err.turnWrongCode": {
+      "text": "Ce n'est pas le bon code. Vérifiez-le sur la page DunneTurnstile de l'autre ordinateur.",
+      "en": "bfd6ed4bfcd7"
+    },
+    "err.turnNoCode": {
+      "text": "Ce code n'est plus valable. Cliquez de nouveau sur « Add a device » sur l'autre ordinateur pour en obtenir un autre.",
+      "en": "c802ed3809d2"
+    },
+    "err.turnTooManyTries": {
+      "text": "Trop d'essais incorrects. Attendez une minute, puis réessayez.",
+      "en": "f2c8a9652235"
+    },
+    "err.turnTooManyDevices": {
+      "text": "Cet ordinateur connaît déjà trop d'appareils. Retirez-en un sur sa page DunneTurnstile, puis réessayez.",
+      "en": "a837a297498d"
+    },
+    "err.turnOld": {
+      "text": "Le DunneTurnstile de cet ordinateur est trop ancien. Installez-y la version actuelle, puis réessayez.",
+      "en": "e01cffd9c3a5"
+    },
+    "err.turnNoCodeHere": {
+      "text": "Cet ordinateur n'a pas besoin de code : ici, DunneLearn attend son tour sans cela.",
+      "en": "1a5f42886d0b"
+    },
     "err.redditNotFeed": {
       "text": "Reddit a renvoyé autre chose qu'un flux.",
       "en": "f680fce00a15"
@@ -1337,6 +1497,10 @@
     "err.siteStatus": {
       "text": "Le site a répondu {status}.",
       "en": "161c4596f799"
+    },
+    "err.siteRedirect": {
+      "text": "Cette page renvoie vers {to}, que DunneLearn n'ouvre pas depuis là. Si vous faites confiance à cette adresse, ouvrez-la vous-même.",
+      "en": "231e55a889f8"
     },
     "err.notHtml": {
       "text": "Ce n'est pas une page web ({type}).",

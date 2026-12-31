@@ -1,5 +1,5 @@
 // The API functions, and the dev server's HTTP layer.
-import { createServer } from "node:http";
+import { createServer, request } from "node:http";
 import type { AddressInfo } from "node:net";
 import { DatabaseSync } from "node:sqlite";
 import { delimiter, join, resolve } from "node:path";
@@ -276,6 +276,14 @@ describe("dev server over HTTP", async () => {
     expect((await fetch(base + "/api/nope")).status).toBe(404);
     const notJson = await fetch(base + "/api/annotate", { method: "POST", headers: { "content-type": "application/json" }, body: "{" });
     expect(notJson.status).toBe(422);
+  });
+
+  test("an address that isn't one gets an answer, not the end of the server", async () => {
+    const status = await new Promise((done, no) => {
+      request({ port: (server.address() as AddressInfo).port, host: "127.0.0.1", path: "//" }, (r) => done(r.resume().statusCode)).on("error", no).end();
+    });
+    expect(status).toBe(400);
+    expect((await fetch(base + "/")).headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
   });
 
   test("other websites can't use it: foreign host, cross-site requests, POSTs that aren't JSON", async () => {

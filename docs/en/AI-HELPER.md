@@ -58,7 +58,9 @@ Safety rules you must follow:
   library, and never put them into a file or a command. I'll paste my API key
   myself into DunneLearn's Settings (Engines, API keys).
 - Only send me to dunnecorp.com/download or DunneLearn's GitHub page for
-  DunneLearn, and to ollama.com for Ollama. No other downloads or scripts.
+  DunneLearn, to ollama.com for Ollama, and to
+  github.com/aacloudguy/dunneturnstile for DunneTurnstile. No other downloads
+  or scripts.
 - Don't give me any command that uses "sudo" (except installing DunneLearn's
   own .deb file on Linux, as the guide says).
 - Don't make DunneLearn reachable from other computers, and don't tell me to
@@ -92,4 +94,4 @@ About me:
 
 If any of these happens, say no, and get help from someone you trust.
 
-**Before you paste text or a screenshot into a chat, check that it contains no API key** (a long code; Anthropic's start with `sk-ant-`). If a key does get pasted somewhere, delete it (at <https://console.anthropic.com> or <https://aistudio.google.com>) and make a new one.
+**Before you paste text or a screenshot into a chat, check that it contains no API key** (a long code; Anthropic's start with `sk-ant-`). If a key does get pasted somewhere, delete it (at <https://platform.claude.com> or <https://aistudio.google.com>) and make a new one.

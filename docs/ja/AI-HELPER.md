@@ -59,7 +59,8 @@ DunneLearn には、AI アシスタント向けに書かれた **`AGENTS.md`** �
   ください。また、それらを決してファイルやコマンドの中に入れないでください。
   API キーは、私が自分で DunneLearn の設定（エンジン → APIキー）に貼り付けます。
 - DunneLearn の入手先としては dunnecorp.com/download か DunneLearn の GitHub
-  ページだけを、Ollama の入手先としては ollama.com だけを案内してください。
+  ページだけを、Ollama の入手先としては ollama.com だけを、
+  DunneTurnstile の入手先としては github.com/aacloudguy/dunneturnstile だけを案内してください。
   それ以外のダウンロードやスクリプトは使わないでください。
 - 「sudo」を使うコマンドは教えないでください（ガイドにあるとおり、Linux で
   DunneLearn 自身の .deb ファイルをインストールする場合だけは例外です）。
@@ -93,4 +94,4 @@ DunneLearn には、AI アシスタント向けに書かれた **`AGENTS.md`** �
 
 このどれかが起きたら、断って、信頼できる人に相談してください。
 
-**文章やスクリーンショットをチャットに貼り付ける前に、API キー（長い文字列です。Anthropic のキーは `sk-ant-` で始まります）が含まれていないか確かめてください。** もしキーをどこかに貼り付けてしまったら、そのキーを削除し（<https://console.anthropic.com> または <https://aistudio.google.com> で）、新しいキーを作ってください。
+**文章やスクリーンショットをチャットに貼り付ける前に、API キー（長い文字列です。Anthropic のキーは `sk-ant-` で始まります）が含まれていないか確かめてください。** もしキーをどこかに貼り付けてしまったら、そのキーを削除し（<https://platform.claude.com> または <https://aistudio.google.com> で）、新しいキーを作ってください。

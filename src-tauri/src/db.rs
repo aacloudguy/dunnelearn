@@ -10,6 +10,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::Mutex;
 
 use rusqlite::types::{Value as SqlValue, ValueRef};
+use rusqlite::limits::Limit;
 use rusqlite::{params_from_iter, Connection};
 use serde_json::{Map, Number, Value};
 
@@ -64,6 +65,8 @@ impl Databases {
             std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
         let conn = Connection::open(path).map_err(|e| e.to_string())?;
+        // No ATTACH and no VACUUM INTO, or SQL could open and write files that `checked_path` refuses.
+        conn.set_limit(Limit::SQLITE_LIMIT_ATTACHED, 0).map_err(|e| e.to_string())?;
         let id = self.next.fetch_add(1, Ordering::Relaxed) + 1;
         self.open.lock().map_err(|e| e.to_string())?.insert(id, conn);
         Ok(id)
@@ -136,6 +139,20 @@ mod tests {
         assert!(dbs.run(id, "INSERT INTO u VALUES (?)", &[json!([1])]).is_err());
         dbs.close(id).unwrap();
         assert_eq!(dbs.exec(id, "SELECT 1").unwrap_err(), "database is not open");
+    }
+
+    #[test]
+    fn sql_cannot_reach_other_files() {
+        let dir = tempfile::tempdir().unwrap();
+        let dbs = Databases::default();
+        let id = dbs.open(&dir.path().join("t.sqlite3")).unwrap();
+        dbs.exec(id, "CREATE TABLE t (a)").unwrap();
+        for (sql, file) in [("ATTACH DATABASE", "a.sqlite3"), ("VACUUM INTO", "b.sqlite3")] {
+            let other = dir.path().join(file);
+            let tail = if sql.starts_with("ATTACH") { " AS other" } else { "" };
+            assert!(dbs.exec(id, &format!("{sql} '{}'{tail}", other.display())).is_err(), "{sql}");
+            assert!(!other.exists(), "{sql}");
+        }
     }
 
     /// POSIX paths (macOS, Linux, iOS); Windows has its own test below.

@@ -10,6 +10,7 @@ mod db;
 mod import;
 mod secrets;
 mod startup;
+mod turnstile;
 
 use std::path::PathBuf;
 
@@ -84,6 +85,14 @@ async fn secret_set(name: String, value: String) -> Result<(), String> {
 #[tauri::command]
 async fn secret_delete(name: String) -> Result<(), String> {
     secrets::delete(&OsKeychain, &name)
+}
+
+// ------------------------------------------------------------------ taking turns
+
+/// The only way to a DunneTurnstile on another computer: its certificate is checked here.
+#[tauri::command]
+async fn turnstile_request(request: turnstile::Request) -> Result<turnstile::Answer, String> {
+    turnstile::send(request).await
 }
 
 // ------------------------------------------------------------------ the computer
@@ -231,7 +240,7 @@ pub fn is_app_url(url: &Url, dev: Option<&Url>) -> bool {
     }
     match url.scheme() {
         "tauri" => url.host_str() == Some("localhost"),
-        "http" | "https" => url.host_str() == Some("tauri.localhost"),
+        "http" | "https" => url.host_str() == Some("tauri.localhost") && url.port().is_none(),
         "about" => url.as_str() == "about:blank",
         _ => false,
     }
@@ -339,6 +348,7 @@ pub fn run() {
             secret_get,
             secret_set,
             secret_delete,
+            turnstile_request,
             memory_bytes,
             dev_log,
             import_data,
@@ -365,6 +375,7 @@ mod tests {
             "http://localhost:8765/",
             "tauri://evil.example/",
             "http://tauri.localhost.example.com/",
+            "http://tauri.localhost:8080/",
             "file:///etc/passwd",
             "about:srcdoc",
         ];

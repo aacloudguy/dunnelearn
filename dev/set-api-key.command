@@ -4,7 +4,7 @@
 echo ""
 echo "DunneLearn: save an API key in your Keychain."
 echo ""
-echo "  1  Claude  (get a key at https://console.anthropic.com → API Keys; it starts with sk-ant-)"
+echo "  1  Claude  (get a key at https://platform.claude.com → API Keys; it starts with sk-ant-)"
 echo "  2  Gemini  (get a key at https://aistudio.google.com → Get API key)"
 echo ""
 read -k1 "CHOICE?Which one? Press 1 or 2: "

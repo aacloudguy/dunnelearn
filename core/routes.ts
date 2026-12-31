@@ -44,6 +44,8 @@ export async function dispatch(
     "GET /api/wortschatz": () => api.wortschatz(q("lang")),
     "POST /api/settings": () => api.settings(body),
     "GET /api/ollama/models": () => api.ollamaModels(q("host")),
+    "GET /api/turnstile": () => api.turnstile(TRUE.has((q("check") ?? "").toLowerCase())),
+    "POST /api/turnstile": () => api.turnstileDo(body),
     "POST /api/cards": () => api.addCard(body),
     "GET /api/cards": () => api.cards(q("lang")),
     "POST /api/cards/update": () => api.updateCard(body),

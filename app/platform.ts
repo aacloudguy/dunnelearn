@@ -6,8 +6,8 @@
  * Everything Tauri-specific comes in as `TauriDeps`, so the tests can pass fakes.
  */
 
-import type { Db, Files, KeyHint, Platform, Row, SecretName, Secrets, SqlValue } from "../core/platform.ts";
-import { dirname } from "../core/platform.ts";
+import type { Db, Files, KeyHint, PinnedAnswer, PinnedRequest, Platform, Row, SecretName, Secrets, SqlValue } from "../core/platform.ts";
+import { dirname, PinnedError } from "../core/platform.ts";
 
 export interface TauriDeps {
   invoke<T>(cmd: string, args?: Record<string, unknown>): Promise<T>;
@@ -33,7 +33,7 @@ export const APP_KEY_HINT: KeyHint = {
 };
 
 /** The keys the app keeps in the OS keychain; GOOGLE_API_KEY exists only as a variable. */
-export const KEY_NAMES = ["ANTHROPIC_API_KEY", "GEMINI_API_KEY"] as const;
+export const KEY_NAMES = ["ANTHROPIC_API_KEY", "GEMINI_API_KEY", "DUNNETURNSTILE_TOKEN"] as const;
 export type KeyName = (typeof KEY_NAMES)[number];
 const isKeyName = (name: string): name is KeyName => (KEY_NAMES as readonly string[]).includes(name);
 
@@ -134,10 +134,25 @@ export async function openTauriDb(invoke: TauriDeps["invoke"], path: string): Pr
   };
 }
 
-export function tauriPlatform(deps: TauriDeps, secrets = new KeychainSecrets(deps.invoke)): Platform {
+/** src-tauri/src/turnstile.rs: the certificate check can't be done from a page. */
+export async function tauriPinned(invoke: TauriDeps["invoke"], request: PinnedRequest): Promise<PinnedAnswer> {
+  const { check, ...rest } = request;
+  try {
+    return await invoke<PinnedAnswer>("turnstile_request", {
+      request: { ...rest, ...(check === "any" ? {} : check) },
+    });
+  } catch (err) {
+    const text = err instanceof Error ? err.message : String(err);
+    const kind = (["mismatch", "noTls"] as const).find((k) => text === k);
+    throw new PinnedError(kind ?? "unreachable", text);
+  }
+}
+
+export function tauriPlatform(deps: TauriDeps, secrets = new KeychainSecrets(deps.invoke), deviceName?: string): Platform {
   const parser = deps.parser ?? new DOMParser();
   return {
     fetch: deps.fetch,
+    pinned: (request) => tauriPinned(deps.invoke, request),
     files: tauriFiles(deps.fs),
     secrets,
     openDb: (path) => openTauriDb(deps.invoke, path),
@@ -145,6 +160,7 @@ export function tauriPlatform(deps: TauriDeps, secrets = new KeychainSecrets(dep
     memoryBytes: () => deps.memoryBytes,
     // The app has no environment settings: config comes from config.toml and settings.toml.
     env: () => undefined,
+    deviceName,
     keyHint: APP_KEY_HINT,
   };
 }

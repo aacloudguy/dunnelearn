@@ -17,7 +17,7 @@ Ce guide s'adresse à tout le monde, pas seulement aux personnes à l'aise avec 
 3. **Traitez une clé API comme un numéro de carte bancaire.** Une *clé API* est un long mot de passe fourni par Anthropic (il commence par `sk-ant-`) ou par Google. Toute personne qui la possède peut dépenser l'argent de ce compte.
    - Saisissez-la uniquement dans **⚙ Réglages → Moteurs → Clés API** de DunneLearn. DunneLearn la range dans le trousseau de votre système (le coffre-fort à mots de passe intégré à votre ordinateur ou à votre téléphone) et ne l'affiche plus jamais.
    - Ne la collez **jamais** dans un courriel, un message de discussion, un document ou un assistant IA.
-   - Si vous pensez qu'elle a pu fuiter, supprimez-la immédiatement (sur <https://console.anthropic.com> ou <https://aistudio.google.com>) et créez-en une nouvelle.
+   - Si vous pensez qu'elle a pu fuiter, supprimez-la immédiatement (sur <https://platform.claude.com> ou <https://aistudio.google.com>) et créez-en une nouvelle.
 
 4. **Votre bibliothèque, c'est votre journal intime.** DunneLearn garde votre historique de lecture, votre vocabulaire, vos cartes de révision, les images que vous avez déposées, les textes que vous avez collés et vos dépenses dans son dossier de données (voir [Votre bibliothèque](#votre-bibliothèque)). Ne l'envoyez pas sur Internet, ne l'envoyez pas par courriel et ne le mettez pas sur GitHub.
 
@@ -35,17 +35,17 @@ Ce guide s'adresse à tout le monde, pas seulement aux personnes à l'aise avec 
   - **Mac** avec macOS 13 (Ventura) ou plus récent, Apple silicon ou Intel.
   - **Windows** 10 ou 11 (64 bits).
   - **Linux** (64 bits ; Ubuntu 22.04 ou plus récent, ou un système semblable).
-  - **iPad ou iPhone** avec iOS/iPadOS 18 ou plus récent, grâce à l'app TestFlight d'Apple.
+  - **iPad ou iPhone** avec iOS/iPadOS 18 ou plus récent : bientôt, grâce à l'app TestFlight d'Apple.
 - **Une connexion Internet.**
 - **Un « moteur »** qui fait la traduction. Vous pouvez en configurer plusieurs et passer de l'un à l'autre à tout moment :
 
 | Moteur | Ce qu'il vous faut | Ce que cela coûte |
 |---|---|---|
-| **Claude** (d'Anthropic) | Un compte API Anthropic avec des crédits, et une clé API | Paiement à l'usage. Environ un dixième de cent américain par paragraphe avec le modèle par défaut. |
-| **Gemini** (de Google) | Un compte Google AI Studio et une clé API | Paiement à l'usage, comparable à Claude. Google propose aussi une offre gratuite, mais il peut alors utiliser ce que vous lisez pour améliorer ses produits. |
+| **Claude** (d'Anthropic) | Un compte API Anthropic avec des crédits, et une clé API | Paiement à l'usage. Un demi-cent américain ou moins par paragraphe avec le modèle par défaut, soit environ 10 cents pour un long article. |
+| **Gemini** (de Google) | Un compte Google AI Studio et une clé API | Paiement à l'usage, environ trois fois plus que Claude : à peu près 1 cent américain par paragraphe avec le modèle par défaut. Google propose aussi une offre gratuite, mais il peut alors utiliser ce que vous lisez pour améliorer ses produits. |
 | **Ollama** (sur votre propre ordinateur) | L'app gratuite Ollama et un modèle téléchargé dedans | Gratuit. Demande un ordinateur puissant (16 Go de mémoire ou plus, c'est un bon début) ; les notes sont plus simples qu'avec Claude ou Gemini. Un iPad ou un iPhone peut utiliser Ollama sur un ordinateur à la maison. |
 
-DunneLearn arrête d'utiliser Claude et Gemini quand il atteint un plafond de dépenses mensuel : 5 dollars américains, sauf si vous le modifiez.
+DunneLearn arrête d'utiliser Claude et Gemini quand il atteint un plafond de dépenses mensuel : 5 dollars américains, sauf si vous le modifiez. Les coûts ci-dessus ont été mesurés en décembre 2026 avec des paragraphes complets d'environ 35 mots ; les plus courts coûtent moins. Relire la même page ne coûte rien.
 
 ---
 
@@ -74,7 +74,7 @@ Si le programme d'installation dit qu'il a besoin de **WebView2**, laissez-le le
 
 ### Sur un iPad ou un iPhone
 
-DunneLearn pour iPad et iPhone est disponible grâce à **TestFlight**, l'app d'Apple qui permet d'essayer des apps avant leur arrivée dans l'App Store.
+DunneLearn pour iPad et iPhone arrive grâce à **TestFlight**, l'app d'Apple qui permet d'essayer des apps avant leur arrivée dans l'App Store. La page de téléchargement l'annoncera. Ensuite :
 
 1. Installez **TestFlight** depuis l'App Store.
 2. Ouvrez le lien d'invitation que vous avez reçu (ou le lien TestFlight public de la page de téléchargement) et touchez **Accepter**, puis **Installer**.
@@ -90,7 +90,7 @@ Ouvrez DunneLearn et cliquez sur **⚙** (Réglages) en haut à droite. Choisiss
 
 **A. Claude (Anthropic)**
 
-1. Allez sur <https://console.anthropic.com>, créez un compte et ajoutez des crédits sous **Billing** (facturation). Profitez-en pour fixer une limite de dépenses mensuelle, comme filet de sécurité supplémentaire.
+1. Allez sur <https://platform.claude.com>, créez un compte et ajoutez des crédits sous **Billing** (facturation). Profitez-en pour fixer une limite de dépenses mensuelle, comme filet de sécurité supplémentaire.
 2. Ouvrez **API Keys** et créez une clé. Copiez-la. Elle commence par `sk-ant-`.
 3. Dans DunneLearn, ouvrez **⚙ → Moteurs → Clés API**. Sous **Clé API Claude**, collez la clé et cliquez sur **Enregistrer**. Il est alors écrit **clé enregistrée**, et la clé ne s'affiche plus jamais.
 
@@ -115,6 +115,8 @@ Sur un Mac, la première fois que DunneLearn utilise une clé, macOS peut vous d
 3. Dans DunneLearn, ouvrez **⚙ → Moteurs → Ollama**. Si Ollama tourne sur cet ordinateur, laissez l'adresse vide, cliquez sur **Chercher les modèles** et choisissez le modèle.
 
 **Ollama sur un autre ordinateur** (par exemple un PC puissant à la maison, pour votre iPad ou un petit ordinateur portable) : sur cet ordinateur-là, autorisez Ollama à accepter les connexions de votre réseau domestique (dans les réglages de l'app Ollama, *Expose Ollama to the network*). Ensuite, dans **⚙ → Moteurs → Ollama** de DunneLearn, tapez l'adresse de cet ordinateur (par exemple `192.168.1.20`), cliquez sur **Chercher les modèles** et choisissez-en un. L'iPad ou l'iPhone demande une fois si DunneLearn peut trouver des appareils sur votre réseau local : touchez **Autoriser**. Ne faites cela que sur votre propre réseau domestique.
+
+**Partager cet ordinateur** avec d'autres appareils ou programmes, pour qu'ils n'utilisent pas tous sa carte graphique en même temps : téléchargez-y DunneTurnstile (gratuit, <https://github.com/aacloudguy/dunneturnstile/releases/latest>) et double-cliquez sur son programme d'installation. Il demande, en anglais, si d'autres appareils de votre réseau domestique peuvent y attendre leur tour : répondez **Yes** si DunneLearn tourne sur un autre appareil. (Sous Windows, il n'est pas encore signé : cliquez sur **Informations complémentaires → Exécuter quand même**.) Activez ensuite **Passer chacun son tour avec d'autres programmes** dans **⚙ → Moteurs → Ollama**. Si un code est demandé, allez sur la page de DunneTurnstile de cet ordinateur (son programme d'installation l'ouvre ; plus tard, utilisez son icône près de l'horloge sous Windows, ou tapez `~/.local/bin/dunneturnstile open` dans un terminal sur Mac ou sous Linux), choisissez **An app**, cliquez sur **Add a device** et tapez les 12 chiffres dans DunneLearn. Un code sert une seule fois, pendant 10 minutes. La connexion est chiffrée, et DunneLearn vérifie qu'il parle bien à l'ordinateur qui a créé le code. Dès lors, DunneLearn attend son tour. Sans DunneTurnstile, Ollama fonctionne comme d'habitude. C'est prévu pour votre réseau domestique, pas pour Internet.
 
 ---
 
@@ -193,7 +195,7 @@ Presque tout se trouve dans ⚙. Quelques réglages se trouvent dans un petit fi
 monthly_cap_usd = 10.00          # le maximum que DunneLearn peut dépenser en un mois pour Claude et Gemini
 
 [claude]
-model = "claude-sonnet-5-5"      # des notes plus riches, à un prix plus élevé
+model = "claude-sonnet-5-6"      # des notes plus riches, à un prix plus élevé
 ```
 
 Vous pouvez aussi y mettre vos propres favoris pour la page d'accueil (`[[bookmarks]]`, comme dans le `config.toml` de DunneLearn) ; ils remplacent la liste intégrée. En cas de doute, demandez à la personne qui vous aide.
@@ -207,7 +209,7 @@ Vous pouvez aussi y mettre vos propres favoris pour la page d'accueil (`[[bookma
 | Windows affiche *« Windows a protégé votre ordinateur »* | Cliquez sur **Informations complémentaires**, puis sur **Exécuter quand même** (voir *Sur Windows*). |
 | ⚙ affiche **« Aucune clé API Claude enregistrée. »** ou **« Aucune clé API Gemini enregistrée. »** | Enregistrez une clé dans **⚙ → Moteurs → Clés API** (voir *Connecter un moteur*). |
 | *« Anthropic a refusé la clé API »* ou *« Google a refusé la clé API Gemini. »* | Créez une nouvelle clé, collez-la dans **⚙ → Moteurs → Clés API** et cliquez sur **Enregistrer**. |
-| *« Crédits de l'API Anthropic épuisés. »* ou *« La facturation Gemini demande votre attention dans Google AI Studio. »* | Ajoutez des crédits sur <https://console.anthropic.com> (**Billing**), ou vérifiez la facturation dans Google AI Studio. |
+| *« Crédits de l'API Anthropic épuisés. »* ou *« La facturation Gemini demande votre attention dans Google AI Studio. »* | Ajoutez des crédits sur <https://platform.claude.com> (**Billing**), ou vérifiez la facturation dans Google AI Studio. |
 | *« … a atteint une limite d'utilisation »* | Patientez un peu, ou cliquez sur le bouton pour utiliser un autre moteur pour l'instant. Pour que cela se fasse tout seul, choisissez un deuxième moteur dans **⚙ → Moteurs**. |
 | Un message sur le **plafond mensuel** | Vous avez atteint votre limite de dépenses. Les pages déjà lues fonctionnent toujours, et Ollama continue de fonctionner. Attendez le mois prochain, ou augmentez `monthly_cap_usd` (voir *Modifier d'autres réglages*). |
 | *« Impossible de joindre Ollama à … »* ou *« Ollama ne tourne pas à … »* | Ouvrez l'app Ollama sur cet ordinateur. Pour un autre ordinateur, vérifiez son adresse et qu'il accepte les connexions de votre réseau. |
@@ -215,6 +217,11 @@ Vous pouvez aussi y mettre vos propres favoris pour la page d'accueil (`[[bookma
 | *« Ollama a mis plus de … s »* | Cet ordinateur est peut-être trop lent pour ce modèle. Essayez-en un plus petit, ou utilisez Claude ou Gemini. |
 | *« Trop long pour le contexte de ce modèle »* | Le paragraphe ne tenait pas dans l'espace de travail du modèle. Essayez un autre modèle, ou demandez à la personne qui vous aide d'augmenter `num_ctx` pour Ollama. |
 | *« ne sait pas lire les images »* | Le modèle Ollama n'a pas de vision. Pour les images, utilisez un modèle qui sait lire les images, ou Claude ou Gemini. |
+| *« attend son tour sur … »* | Un autre programme utilise cet ordinateur. DunneLearn commence de lui-même quand vient son tour. Pour ne pas attendre, désactivez **Passer chacun son tour avec d'autres programmes** dans **⚙ → Moteurs → Ollama**. |
+| *« DunneTurnstile sur … demande un code »* | Sur cet ordinateur, ouvrez la page de DunneTurnstile et cliquez sur **Add a device**. Dans DunneLearn, cliquez sur **Saisir le code** et tapez les 12 chiffres. |
+| *« … présente un autre certificat qu'avant »* | Si DunneTurnstile a été réinstallé sur cet ordinateur, demandez-y un nouveau code avec **Add a device**. Si personne ne l'a fait, autre chose sur votre réseau répond peut-être à sa place : ne désactivez **Passer chacun son tour avec d'autres programmes** que si vous êtes sûr que l'ordinateur est libre. |
+| *« Le DunneTurnstile sur … est trop ancien »* | Installez sa version actuelle sur cet ordinateur, puis demandez-y un nouveau code. |
+| *« DunneLearn a été arrêté sur … »* | Quelqu'un avait besoin de cet ordinateur pour autre chose. Rien n'est perdu : cliquez sur **Continuer** quand il est de nouveau libre. |
 | **🔊 reste muet**, ou utilise la mauvaise voix | Installez une voix pour la langue. **Mac :** Réglages Système → Accessibilité → Contenu énoncé → Voix du système → Gérer les voix. **Windows :** Paramètres → Heure et langue → Voix → Ajouter des voix. **iPad, iPhone :** Réglages → Accessibilité → Contenu énoncé → Voix. **Linux :** installez speech-dispatcher et une voix (par exemple espeak-ng). Puis redémarrez DunneLearn. |
 | Un paragraphe affiche une erreur et **réessayer** | Lisez le message à côté et cherchez-le dans ce tableau. Puis cliquez sur **réessayer**. |
 | Toute la page dit **« Ça n'a pas marché. »** | Le site web bloque DunneLearn, ou il est payant. Copiez le texte dans votre navigateur habituel et collez-le sur la page d'accueil. |
@@ -232,4 +239,4 @@ Téléchargez la nouvelle version sur <https://dunnecorp.com/download> et instal
 
 1. **Mac :** faites glisser DunneLearn depuis Applications vers la Corbeille. **Windows :** Paramètres → Applications → DunneLearn → Désinstaller. **Linux :** supprimez le paquet, ou effacez l'AppImage. **iPad, iPhone :** maintenez le doigt sur l'icône → Supprimer l'app.
 2. Si vous voulez aussi effacer votre bibliothèque, supprimez son dossier (voir *Votre bibliothèque*).
-3. Supprimez vos clés API sur <https://console.anthropic.com> et <https://aistudio.google.com>. Pour les retirer aussi de l'ordinateur, utilisez **⚙ → Moteurs → Clés API → Supprimer** avant la désinstallation.
+3. Supprimez vos clés API sur <https://platform.claude.com> et <https://aistudio.google.com>. Pour les retirer aussi de l'ordinateur, utilisez **⚙ → Moteurs → Clés API → Supprimer** avant la désinstallation.

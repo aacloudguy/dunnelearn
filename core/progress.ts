@@ -10,8 +10,16 @@ import type { Store } from "./store.ts";
 
 /** What an engine tells while it works. */
 export interface ProgressReport {
-  /** "loading": the model is being loaded; "writing": the answer is arriving. */
-  phase?: "loading" | "writing";
+  /**
+   * "loading": the model is being loaded; "writing": the answer is arriving. Before that, when
+   * the computer is shared (turnstile.ts): "turn": in line; "token": it asks for a token;
+   * "paused": its owner stopped DunneLearn; "working": its turn has come.
+   */
+  phase?: "loading" | "writing" | "turn" | "token" | "paused" | "working";
+  /** Place in line, with "turn". */
+  position?: number | null;
+  /** With "working": ms spent waiting for the turn, which don't count as work. */
+  waited?: number;
   /** Pieces of the answer so far (Ollama: one per streamed chunk, about a token each). */
   tokens?: number;
   /** The share of the model in the graphics card's memory, when less than all of it. */
@@ -20,7 +28,8 @@ export interface ProgressReport {
 export type ProgressSink = (report: ProgressReport) => void;
 
 interface Entry {
-  phase: "queued" | "working" | "loading" | "writing";
+  phase: "queued" | "working" | "loading" | "writing" | "turn" | "token" | "paused";
+  position: number | null;
   started: number;
   /** When the first piece of the answer arrived, for the rate. */
   firstToken: number;
@@ -46,7 +55,7 @@ export class ProgressBoard {
     // A page left mid-way leaves tickets behind: keep the newest few hundred.
     if (this.entries.size >= MAX_TICKETS) this.entries.delete(this.entries.keys().next().value!);
     this.entries.set(ticket, {
-      phase: "queued", started: this.now(), firstToken: 0, tokens: 0, partial: null,
+      phase: "queued", position: null, started: this.now(), firstToken: 0, tokens: 0, partial: null,
       estimate: null, engine: "", model: "", place: "",
     });
   }
@@ -61,6 +70,8 @@ export class ProgressBoard {
     const e = this.entries.get(ticket);
     if (!e) return;
     if (r.phase) e.phase = r.phase;
+    if (r.position !== undefined) e.position = r.position;
+    if (r.waited) e.started = this.now(); // the clock shows the work, beside "usually about 0:25"
     if (r.tokens !== undefined) {
       if (!e.firstToken && r.tokens > 0) e.firstToken = this.now();
       e.tokens = r.tokens;
@@ -80,6 +91,7 @@ export class ProgressBoard {
       const writing = e.firstToken ? (now - e.firstToken) / 1000 : 0;
       out[ticket] = {
         phase: e.phase,
+        position: e.position,
         elapsed: Math.round((now - e.started) / 1000),
         tokens: e.tokens,
         rate: writing >= 1 ? Math.round((e.tokens / writing) * 10) / 10 : null,

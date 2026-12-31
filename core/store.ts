@@ -341,7 +341,8 @@ export class Store {
         "FROM seen WHERE lang = ? ORDER BY last_seen DESC LIMIT ?",
       [lang, limit],
     );
-    return rows.map((r) => ({ ...r }) as unknown as SeenWord);
+    // An imported library may hold anything in a column.
+    return rows.map((r) => ({ ...r, count: Number(r.count) || 0 }) as unknown as SeenWord);
   }
 
   async seenCounts(lang: string): Promise<Record<string, number>> {

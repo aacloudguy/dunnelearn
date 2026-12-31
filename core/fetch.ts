@@ -13,6 +13,7 @@ import type { Settings } from "./config.ts";
 import type { Catalog } from "./languages.ts";
 import type { Block, BlockKind, ImageText, Lang, Page } from "./models.ts";
 import { CodedError } from "./messages.ts";
+import { isNearby } from "./net.ts";
 import type { Platform } from "./platform.ts";
 import { cpLen, cpSlice, PY_SPACE, pyStrip, sha256Hex, unescape } from "./text.ts";
 
@@ -31,9 +32,12 @@ const HREF = /href=["']([^"'#]+)["']/iu;
 const RUBY_ANNOTATION = new RegExp(`<(rt|rp)\\b[^<>]*>[^<]*(?:<(?!/?(?:rt|rp)\\b)[^<]*)*</\\1${S}*>`, "giu");
 /** Longer than any headline's markup. */
 const MAX_LINK_MARKUP = 20_000;
+/** Longer than any address a site links to. */
+const MAX_HREF = 2000;
+const MAX_REDIRECTS = 10;
 /** Far more than any article: a bigger "page" would only freeze the reader. */
 export const MAX_PAGE_BYTES = 10 * 1024 * 1024;
-const TAGS = /<[^>]+>/gu;
+const TAGS = /<[^<>]+>/gu;
 // Screen-reader labels from play/audio icons that leak into link text.
 const MEDIA_LABEL = new RegExp(
   `^(?:(?:Play|Video|Audio|Liveblog|Podcast|Galerie)${S}+)+`,
@@ -326,7 +330,12 @@ export function parseRedditRss(xml: string, url: string, ctx: Omit<FetchContext,
 
 // ---------------------------------------------------------------- general web
 
-const noTrailingSlash = (s: string) => s.replace(/\/+$/, "");
+/** Not a pattern: /\/+$/ takes quadratic time on a long run of slashes inside the address. */
+function noTrailingSlash(s: string): string {
+  let end = s.length;
+  while (end > 0 && s[end - 1] === "/") end--;
+  return s.slice(0, end);
+}
 
 /** Headline-like links on the same site: [text, absolute url]. */
 export function harvestLinks(html: string, baseUrl: string, limit: number): [string, string][] {
@@ -336,7 +345,7 @@ export function harvestLinks(html: string, baseUrl: string, limit: number): [str
   const found: [string, string][] = [];
   for (const m of html.matchAll(ANCHOR)) {
     const href = HREF.exec(m[1]!)?.[1];
-    if (!href || m[2]!.length > MAX_LINK_MARKUP) continue;
+    if (!href || href.length > MAX_HREF || m[2]!.length > MAX_LINK_MARKUP) continue;
     let text = unescape(m[2]!.replace(TAGS, " "));
     text = pyStrip(text.replace(RUNS, " "));
     text = joinCjk(text.replace(MEDIA_LABEL, ""));
@@ -569,15 +578,41 @@ export function acceptLanguage(lang: string): string {
   return lang === "en" ? "en" : `${lang},en;q=0.5`;
 }
 
-async function get(url: string, ctx: FetchContext, lang: string, reddit = false): Promise<Response> {
+/**
+ * Follows redirects itself: a site on the internet may not send the reader on to their own
+ * computer or home network, whose answer would then go to the engine. An address the reader
+ * opens themselves may be anywhere.
+ */
+async function follow(url: string, ctx: FetchContext, lang: string): Promise<{ res: Response; at: string }> {
+  const init: RequestInit & { maxRedirections?: number } = {
+    headers: { "User-Agent": ctx.settings.userAgent, "Accept-Language": acceptLanguage(lang) },
+    redirect: "manual",
+    maxRedirections: 0, // the app's fetch knows only this one
+    signal: AbortSignal.timeout(ctx.settings.fetchTimeoutSeconds * 1000),
+  };
+  let at = url;
+  for (let hop = 0; ; hop++) {
+    const res = await ctx.platform.fetch(at, { ...init }); // a copy: the app's fetch removes maxRedirections from it
+    const location = [301, 302, 303, 307, 308].includes(res.status) ? res.headers.get("location") : null;
+    if (!location) return { res, at };
+    void res.body?.cancel().catch(() => {});
+    const next = new URL(location, at);
+    if (!next.hash) next.hash = new URL(at).hash;
+    const web = next.protocol === "http:" || next.protocol === "https:";
+    if (!web || hop >= MAX_REDIRECTS || (isNearby(next.hostname) && !isNearby(new URL(at).hostname))) {
+      throw new FetchError(`The site sends its readers on to an address DunneLearn doesn't open: ${next.origin}`, "siteRedirect", { to: next.host || next.protocol });
+    }
+    at = next.href;
+  }
+}
+
+async function get(url: string, ctx: FetchContext, lang: string, reddit = false): Promise<{ res: Response; at: string }> {
   let res: Response;
+  let at: string;
   try {
-    res = await ctx.platform.fetch(url, {
-      headers: { "User-Agent": ctx.settings.userAgent, "Accept-Language": acceptLanguage(lang) },
-      redirect: "follow",
-      signal: AbortSignal.timeout(ctx.settings.fetchTimeoutSeconds * 1000),
-    });
+    ({ res, at } = await follow(url, ctx, lang));
   } catch (exc) {
+    if (exc instanceof FetchError) throw exc;
     const e = exc as Error & { cause?: { code?: string } };
     const cause = e.cause?.code ?? e.name;
     throw new FetchError(`Could not reach the site: ${cause}`, "siteUnreachable", { cause });
@@ -587,7 +622,7 @@ async function get(url: string, ctx: FetchContext, lang: string, reddit = false)
     throw new FetchError("The site says “too many requests”. Wait a minute and press reload.", "siteTooMany");
   }
   if (!res.ok) throw new FetchError(`The site answered ${res.status}.`, "siteStatus", { status: res.status });
-  return res;
+  return { res, at };
 }
 
 /** A page's bytes, refusing one that is too big as soon as that is known. */
@@ -651,13 +686,13 @@ export function decodePage(bytes: Uint8Array, contentType: string): string {
 export async function fetchPage(url: string, ctx: FetchContext, lang = "de"): Promise<Page> {
   url = normaliseUrl(url);
   if (isReddit(url)) {
-    const res = await get(redditRssUrl(url), ctx, lang, true);
-    return parseRedditRss(await res.text(), url, ctx);
+    const { res } = await get(redditRssUrl(url), ctx, lang, true);
+    return parseRedditRss(decodePage(await pageBytes(res), res.headers.get("content-type") ?? ""), url, ctx);
   }
-  const res = await get(url, ctx, lang);
+  const { res, at } = await get(url, ctx, lang);
   const ctype = res.headers.get("content-type") ?? "";
   if (!ctype.includes("html") && !ctype.includes("text")) {
     throw new FetchError(`Not a web page (${ctype || "unknown type"}).`, "notHtml", { type: ctype || "?" });
   }
-  return parseHtml(decodePage(await pageBytes(res), ctype), res.url || url, ctx);
+  return parseHtml(decodePage(await pageBytes(res), ctype), at, ctx);
 }

@@ -28,7 +28,7 @@ export interface Files {
 }
 
 /** The secrets the core may ask for. Values are never logged or returned to the UI. */
-export type SecretName = "ANTHROPIC_API_KEY" | "GEMINI_API_KEY" | "GOOGLE_API_KEY";
+export type SecretName = "ANTHROPIC_API_KEY" | "GEMINI_API_KEY" | "GOOGLE_API_KEY" | "DUNNETURNSTILE_TOKEN";
 
 export interface Secrets {
   get(name: SecretName): Promise<string | undefined>;
@@ -37,6 +37,10 @@ export interface Secrets {
    * without asking the person; engines use it for their status. Defaults to `get`.
    */
   has?(name: SecretName): Promise<boolean>;
+  /** Keep what a paired DunneTurnstile gave (token, fingerprint, address) in the app's keychain. */
+  save?(name: "DUNNETURNSTILE_TOKEN", value: string): Promise<void>;
+  /** Delete it again. */
+  remove?(name: "DUNNETURNSTILE_TOKEN"): Promise<void>;
 }
 
 /** `secrets.has`, or `get` where a platform has no cheaper check. */
@@ -61,8 +65,49 @@ export const SCRIPT_KEY_HINT: KeyHint = {
   rejected: "Set it again with set-api-key.command, then restart DunneLearn.",
 };
 
+/**
+ * Which certificate another computer's DunneTurnstile must show. It makes its own, so no
+ * public authority can vouch for it. "any" is only for asking whether it is there: such a
+ * request carries neither a token nor a code.
+ */
+export type CertificateCheck = { fingerprint: string } | { code: string } | "any";
+
+export interface PinnedRequest {
+  /** `https://host:port`, on the home network. */
+  base: string;
+  method: "GET" | "POST";
+  path: string;
+  /** The query of a GET, the form of a POST. */
+  fields: Record<string, string>;
+  token?: string;
+  timeoutMs: number;
+  check: CertificateCheck;
+}
+
+export interface PinnedAnswer {
+  status: number;
+  body: string;
+  /** SHA-256 of the certificate shown, 64 hex digits. */
+  fingerprint: string;
+}
+
+/** Why a pinned request failed. After "mismatch" and "noTls" nothing of it was sent. */
+export class PinnedError extends Error {
+  override name = "PinnedError";
+  readonly kind: "mismatch" | "noTls" | "unreachable";
+  constructor(kind: "mismatch" | "noTls" | "unreachable", message: string = kind) {
+    super(message);
+    this.kind = kind;
+  }
+}
+
 export interface Platform {
-  /** Every outgoing HTTP call goes through this: pages, Ollama, and both SDKs. */
+  /**
+   * The one way to a DunneTurnstile on another computer: TLS 1.3, no proxy, no redirects, and
+   * the certificate is checked before anything is sent. Throws `PinnedError`.
+   */
+  pinned(request: PinnedRequest): Promise<PinnedAnswer>;
+  /** Every other outgoing HTTP call goes through this: pages, Ollama, and both SDKs. */
   fetch: typeof globalThis.fetch;
   files: Files;
   secrets: Secrets;
@@ -72,6 +117,8 @@ export interface Platform {
   /** This computer's physical memory in bytes, or null if unknown. */
   memoryBytes(): number | null;
   env(name: string): string | undefined;
+  /** What kind of device this is ("iPad"), for the owner of a shared computer. Nothing personal. */
+  deviceName?: string;
   /** How people save a key here; defaults to SCRIPT_KEY_HINT. */
   keyHint?: KeyHint;
 }
