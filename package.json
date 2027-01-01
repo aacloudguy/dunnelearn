@@ -1,7 +1,7 @@
 {
   "name": "dunnelearn-core",
   "private": true,
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "DunneLearn: an annotated reader for language learners. TypeScript core and desktop app (Tauri).",
   "license": "MIT",
   "type": "module",

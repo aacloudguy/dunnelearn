@@ -1,6 +1,6 @@
 [package]
 name = "dunnelearn"
-version = "0.10.1"
+version = "0.10.2"
 description = "DunneLearn: read real pages in the language you're learning"
 authors = ["Dunne, Corp."]
 license = "MIT"

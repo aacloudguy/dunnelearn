@@ -3,8 +3,8 @@
  * Generates the DunneLearn app icon source: an open book whose right-hand page has a
  * margin with a gold note in it (the way the reader puts notes beside the text), and a
  * hand-held magnifying lens over that margin. The handle leaves the frame at the bottom,
- * left of centre, as if held by someone just out of view. Flat shading on a navy rounded
- * square, no text (DunneCorp ui.md §1). Colours are emir's tokens, as in DunneLens.
+ * left of centre, as if held by someone just out of view. Flat shading on the
+ * standard navy tile, no text (DunneCorp ui.md §1). Colours are emir's tokens, as in DunneLens.
  * Only the impression matters: lines of text are plain bars.
  *
  *   node tools/icon/build-icon-svg.mjs     -> assets/app-icon.svg, and for iOS
@@ -88,8 +88,14 @@ const at = (d) => ({ x: LENS.cx + ux * d, y: LENS.cy + uy * d });
 const collarFrom = at(LENS.r + 6), collarTo = at(LENS.r + 52), handleEnd = at(len + 80);
 const angle = (Math.atan2(uy, ux) * 180) / Math.PI;
 
-/** `rx`: the frame's corner (0 on iOS); `ground`: false for a clear ground; `grey`: tinted. */
-const icon = ({ rx = 228, ground = true, grey = false } = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+// The DunneCorp tile (ui.md §1, icons.md): 824 px at a 100 px margin on the 1024 canvas,
+// corner radius 185. The drawing keeps its 1024 px coordinates and is scaled onto the tile.
+const TILE = { margin: 100, size: 824, radius: 185 };
+const SCALE = TILE.size / 1024;
+const TILE_RX = Number((TILE.radius / SCALE).toFixed(1));
+
+/** `tile`: on the standard tile, not filling the square as on iOS; `rx`: the frame's corner; `ground`: false for a clear ground; `grey`: tinted. */
+const icon = ({ tile = true, rx = tile ? TILE_RX : 0, ground = true, grey = false } = {}) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
     <clipPath id="glass"><circle cx="${LENS.cx}" cy="${LENS.cy}" r="${LENS.r}"/></clipPath>
     <clipPath id="frame"><rect width="1024" height="1024" rx="${rx}"/></clipPath>
@@ -99,7 +105,8 @@ const icon = ({ rx = 228, ground = true, grey = false } = {}) => `<svg xmlns="ht
       <stop offset="1" stop-color="${C.navyBottom}"/>
     </linearGradient>
   </defs>
-  ${ground ? `<rect width="1024" height="1024" rx="${rx}" fill="url(#ground)"/>` : ""}
+  ${tile ? `<g transform="translate(${TILE.margin} ${TILE.margin}) scale(${SCALE})">
+  ` : ""}${ground ? `<rect width="1024" height="1024" rx="${rx}" fill="url(#ground)"/>` : ""}
   <g${grey ? ' filter="url(#grey)"' : ""}>
   ${scene}
   <g clip-path="url(#frame)">
@@ -116,16 +123,16 @@ const icon = ({ rx = 228, ground = true, grey = false } = {}) => `<svg xmlns="ht
     <circle cx="${LENS.cx}" cy="${LENS.cy}" r="${LENS.r}" fill="none" stroke="${C.goldEdge}" stroke-width="34"/>
     <circle cx="${LENS.cx}" cy="${LENS.cy}" r="${LENS.r}" fill="none" stroke="${C.gold}" stroke-width="22"/>
   </g>
-  </g>
+  </g>${tile ? "\n  </g>" : ""}
 </svg>
 `;
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const variants = {
   "": icon(),
-  "-ios": icon({ rx: 0 }),
-  "-ios-dark": icon({ rx: 0, ground: false }),
-  "-ios-tinted": icon({ rx: 0, ground: false, grey: true }),
+  "-ios": icon({ tile: false }),
+  "-ios-dark": icon({ tile: false, ground: false }),
+  "-ios-tinted": icon({ tile: false, ground: false, grey: true }),
 };
 for (const [name, svg] of Object.entries(variants)) {
   fs.writeFileSync(outFor(name), svg);

@@ -57,7 +57,7 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        CFBundleShortVersionString: 0.10.1
+        CFBundleShortVersionString: 0.10.2
         CFBundleVersion: "4"
     entitlements:
       path: dunnelearn_iOS/dunnelearn_iOS.entitlements
