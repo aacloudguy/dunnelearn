@@ -115,6 +115,7 @@ export class OllamaEngine implements Engine {
       ollama: () => this.host,
       modelBytes: () => this.modelBytes(),
       unload: () => this.unload(),
+      loaded: () => [...this.used.values()],
     });
     this.reloadSettings();
   }
@@ -127,6 +128,8 @@ export class OllamaEngine implements Engine {
     this.numCtx = settings.ollamaNumCtx || autoNumCtx(this.host, platform.memoryBytes());
     this.timeoutMs = settings.ollamaTimeoutSeconds * 1000;
     this.turns.forget();
+    // Another model was chosen during a turn: the one before it makes room.
+    if (this.used.size) void this.unload(this.usedKey()).then(() => this.turns.note());
   }
 
   /** The chosen model's size on disk, about what it takes in memory. */
@@ -140,13 +143,19 @@ export class OllamaEngine implements Engine {
     }
   }
 
-  /** Out of that computer's memory, for whoever has the next turn. */
-  private async unload(): Promise<void> {
-    if (this.model) await this.post("/api/generate", { model: this.model, keep_alive: 0 }, 10_000);
+  /** The models used in this turn, where they are. ⚙ may choose another one meanwhile. */
+  private readonly used = new Map<string, { host: string; model: string }>();
+  private usedKey = (host = this.host, model = this.model) => `${host} ${model}`;
+
+  /** Out of that computer's memory, for whoever has the next turn: all used ones, or all but `keep`. */
+  private async unload(keep?: string): Promise<void> {
+    const out = [...this.used].filter(([key]) => key !== keep);
+    for (const [key] of out) this.used.delete(key);
+    await Promise.all(out.map(([, m]) => this.post("/api/generate", { model: m.model, keep_alive: 0 }, 10_000, m.host).catch(() => {})));
   }
 
-  private post(path: string, body: unknown, timeoutMs = this.timeoutMs): Promise<Response> {
-    return this.ctx.platform.fetch(`${this.host}${path}`, {
+  private post(path: string, body: unknown, timeoutMs = this.timeoutMs, host = this.host): Promise<Response> {
+    return this.ctx.platform.fetch(`${host}${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -245,7 +254,13 @@ export class OllamaEngine implements Engine {
   ): Promise<string> {
     if (!this.model) throw new EngineError("No Ollama model chosen: choose one in Settings, under Engines.", "ollamaNoModel");
     // The limits below start when its turn has come.
-    return this.turns.run((stop) => this.chatNow(system, user, schema, extra, progress, stop), progress);
+    return this.turns.run((stop) => {
+      if (stop && !this.used.has(this.usedKey())) { // within a turn
+        this.used.set(this.usedKey(), { host: this.host, model: this.model });
+        void this.turns.note();
+      }
+      return this.chatNow(system, user, schema, extra, progress, stop);
+    }, progress);
   }
 
   private async chatNow(

@@ -334,6 +334,14 @@
       "text": "{count} 個のモデルが見つかりました。",
       "en": "9524a1e5dee0"
     },
+    "set.ollamaFoundChoose.one": {
+      "text": "モデルが {count} 個見つかりました。次に「モデル」で選んでください。",
+      "en": "3a9d86f0afdd"
+    },
+    "set.ollamaFoundChoose.other": {
+      "text": "モデルが {count} 個見つかりました。次に「モデル」で 1 つ選んでください。",
+      "en": "3a2de8d893da"
+    },
     "set.ollamaNone": {
       "text": "Ollama は見つかりましたが、まだモデルがありません。そのコンピュータで次を実行してください: ollama pull qwen3",
       "en": "da7e4fcf44ed"
@@ -357,6 +365,10 @@
     "set.turnsReady": {
       "text": "接続しました。DunneLearn は順番を待って使います。",
       "en": "92bbec9f355a"
+    },
+    "set.turnsApart": {
+      "text": "DunneLearn は {turns} で順番を待ちますが、Ollama は {ollama} で探しています。Ollama が {turns} で動いている場合は、そのアドレスを上の「アドレス」に入力してください。",
+      "en": "165f66dc5e05"
     },
     "set.turnsNone": {
       "text": "DunneTurnstile が見つからないため、Ollama をいつもどおり使います。",
@@ -1311,8 +1323,8 @@
       "en": "deb276cdf6ef"
     },
     "err.spendCap": {
-      "text": "月間の利用上限（${cap}）に達しました。必要なら config.toml の monthly_cap_usd を引き上げてください。",
-      "en": "3ffd07137006"
+      "text": "月間の利用上限（${cap}）に達しました。必要なら settings.toml の monthly_cap_usd を引き上げてください。",
+      "en": "e393d076a29a"
     },
     "err.claudeKeyRejected": {
       "text": "AnthropicがAPIキーを拒否しました（{message}）。",
@@ -1335,8 +1347,8 @@
       "en": "612b02b28d88"
     },
     "err.geminiThinking": {
-      "text": "[gemini] thinking = '{value}' は無効です。config.toml で minimal、low、medium、high のいずれかを指定してください。",
-      "en": "230c2d83353d"
+      "text": "[gemini] thinking = '{value}' は無効です。settings.toml で minimal、low、medium、high のいずれかを指定してください。",
+      "en": "a6c4e25bd71d"
     },
     "err.geminiKeyRejected": {
       "text": "GoogleがGemini APIキーを拒否しました。",
@@ -1355,8 +1367,8 @@
       "en": "1cac7a9e7dd3"
     },
     "err.geminiModel": {
-      "text": "Geminiのモデルが見つかりません。config.toml の [gemini] model を確認してください：{message}",
-      "en": "bd000679153a"
+      "text": "Geminiのモデルが見つかりません。settings.toml の [gemini] model を確認してください：{message}",
+      "en": "b8ed2568b9b7"
     },
     "err.geminiApiError": {
       "text": "Gemini APIエラー {status}：{message}",

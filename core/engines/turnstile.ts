@@ -123,8 +123,10 @@ export interface TurnstileDeps {
   ollama(): string;
   /** The chosen model's size in bytes, or null if unknown. */
   modelBytes(): Promise<number | null>;
-  /** Takes the model out of that computer's memory. */
+  /** Takes the models used in this turn out of that computer's memory. */
   unload(): Promise<void>;
+  /** Those models, for when the app quits first. */
+  loaded?(): { host: string; model: string }[];
 }
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -168,6 +170,8 @@ export class Turnstile {
   private readonly t: Times;
   private readonly key: string;
   private lease: Lease | null = null;
+  /** Its place in line, until the turn comes. */
+  private inLine: { base: string; id: string } | null = null;
   private inUse = 0;
   /** Callers waiting. At 0 the place in line is given up. */
   private wanted = 0;
@@ -431,6 +435,17 @@ export class Turnstile {
 
   /** Waits in line. Returns the claim, null to go on without the service, or "again". */
   private async claim(base: string, what: Record<string, number>, round: number): Promise<Lease | null | "again"> {
+    try {
+      return await this.waitInLine(base, what, round);
+    } finally {
+      if (this.inLine) {
+        this.inLine = null;
+        void this.note();
+      }
+    }
+  }
+
+  private async waitInLine(base: string, what: Record<string, number>, round: number): Promise<Lease | null | "again"> {
     let id = "";
     let seen = 0;
     let silentSince = 0;
@@ -465,7 +480,7 @@ export class Turnstile {
         const lease: Lease = {
           id: String(body.id), base, until: Date.now() + this.t.turn, seen: Number(body.notices) || 0, stopped: false, abort: new AbortController(),
         };
-        this.lease = lease;
+        this.holdLease(lease);
         void this.listen(lease);
         if (round !== this.round) { // given up while the answer was on its way
           await this.release();
@@ -476,6 +491,10 @@ export class Turnstile {
       if (status === 200) {
         id = String(body.id);
         seen = Number(body.notices) || 0;
+        if (this.inLine?.id !== id) {
+          this.inLine = { base, id };
+          void this.note();
+        }
         this.setHold({ state: "waiting", position: Number(body.position) || null, reason: words(body.message).replace(/^WAITING: do not start yet\.\s*/, "") });
       } else if (status === 409 && body.existing_id && !id) {
         id = String(body.existing_id); // ours: the key belongs to this run alone, and that answer got lost
@@ -512,7 +531,7 @@ export class Turnstile {
           return;
         }
         if (status === 404) { // it expired while this device slept
-          this.lease = null;
+          this.holdLease(null);
           return;
         }
         if (status === 401 || status === CHANGED) { // this device was removed: the calls at work end, the next ones wait
@@ -528,7 +547,7 @@ export class Turnstile {
         if (this.lease !== lease) return;
         silentSince ||= Date.now();
         if (Date.now() - silentSince >= this.t.lost) {
-          this.lease = null;
+          this.holdLease(null);
           this.lost(lease.base);
           return;
         }
@@ -561,12 +580,29 @@ export class Turnstile {
     }
   }
 
+  private holdLease(lease: Lease | null): void {
+    this.lease = lease;
+    void this.note();
+  }
+
+  /** Tells the host what to do if the app quits now (Platform.atQuit). Again after each change. */
+  async note(): Promise<void> {
+    const { platform, loaded } = this.deps;
+    if (!platform.atQuit) return;
+    const held = this.lease ?? this.inLine;
+    try {
+      const pass = held?.base.startsWith("https:") ? await this.pass(held.base) : undefined;
+      if ((this.lease ?? this.inLine) !== held) return; // a later call says it
+      await platform.atQuit(held && { base: held.base, id: held.id, token: pass?.token, fingerprint: pass?.fingerprint, models: loaded?.() ?? [] });
+    } catch { /* then the claim ends by itself, without beats */ }
+  }
+
   private async release(): Promise<void> {
     const { lease } = this;
     if (!lease) return;
     clearTimeout(this.idleTimer);
     await this.deps.unload().catch(() => {}); // first: the next in line may start at once
-    this.lease = null;
+    this.holdLease(null);
     await this.giveBack(lease.base, lease.id);
   }
 

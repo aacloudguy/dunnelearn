@@ -186,6 +186,27 @@ fn is_tls_error(err: &(dyn Error + 'static)) -> bool {
     inner.is_some_and(|e| is_tls_error(e)) || err.source().is_some_and(is_tls_error)
 }
 
+impl Request {
+    pub fn release(base: &str, fields: BTreeMap<String, String>, token: Option<String>, fingerprint: Option<String>) -> Self {
+        Self { base: base.into(), method: "POST".into(), path: "/release".into(), fields, token, timeout_ms: 1500, fingerprint, code: None }
+    }
+}
+
+/// For plain http only: it trusts no certificate at all.
+pub fn plain_client() -> Result<reqwest::Client, String> {
+    let tls = ClientConfig::builder_with_provider(Arc::new(provider::default_provider()))
+        .with_protocol_versions(&[&rustls::version::TLS13])
+        .map_err(|e| e.to_string())?
+        .with_root_certificates(rustls::RootCertStore::empty())
+        .with_no_client_auth();
+    reqwest::Client::builder()
+        .use_preconfigured_tls(tls)
+        .no_proxy()
+        .redirect(reqwest::redirect::Policy::none())
+        .build()
+        .map_err(|e| e.to_string())
+}
+
 /// Errors are "mismatch" or "noTls" (nothing was sent), or say why there is no answer.
 pub async fn send(r: Request) -> Result<Answer, String> {
     let (mut url, check) = vet(&r)?;

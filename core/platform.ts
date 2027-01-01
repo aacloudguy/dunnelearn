@@ -91,6 +91,15 @@ export interface PinnedAnswer {
   fingerprint: string;
 }
 
+/** A turn to give back, after taking these models out of Ollama's memory. */
+export interface Farewell {
+  base: string;
+  id: string;
+  token?: string;
+  fingerprint?: string;
+  models: { host: string; model: string }[];
+}
+
 /** Why a pinned request failed. After "mismatch" and "noTls" nothing of it was sent. */
 export class PinnedError extends Error {
   override name = "PinnedError";
@@ -107,6 +116,8 @@ export interface Platform {
    * the certificate is checked before anything is sent. Throws `PinnedError`.
    */
   pinned(request: PinnedRequest): Promise<PinnedAnswer>;
+  /** What the host does if the app quits now: its page is gone too soon to do it. Null: nothing. */
+  atQuit?(farewell: Farewell | null): Promise<void>;
   /** Every other outgoing HTTP call goes through this: pages, Ollama, and both SDKs. */
   fetch: typeof globalThis.fetch;
   files: Files;

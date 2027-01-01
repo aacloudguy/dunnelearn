@@ -153,6 +153,7 @@ export function tauriPlatform(deps: TauriDeps, secrets = new KeychainSecrets(dep
   return {
     fetch: deps.fetch,
     pinned: (request) => tauriPinned(deps.invoke, request),
+    atQuit: (farewell) => deps.invoke("at_quit", { farewell }),
     files: tauriFiles(deps.fs),
     secrets,
     openDb: (path) => openTauriDb(deps.invoke, path),

@@ -21,6 +21,7 @@
     "allow-secret-set",
     "allow-secret-delete",
     "allow-turnstile-request",
+    "allow-at-quit",
     "allow-memory-bytes",
     "allow-dev-log",
     "allow-startup-stage",

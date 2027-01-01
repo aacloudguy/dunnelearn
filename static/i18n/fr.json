@@ -334,6 +334,14 @@
       "text": "{count} modèles trouvés.",
       "en": "9524a1e5dee0"
     },
+    "set.ollamaFoundChoose.one": {
+      "text": "{count} modèle trouvé. Choisissez-le maintenant sous Modèle.",
+      "en": "3a9d86f0afdd"
+    },
+    "set.ollamaFoundChoose.other": {
+      "text": "{count} modèles trouvés. Choisissez-en un maintenant sous Modèle.",
+      "en": "3a2de8d893da"
+    },
     "set.ollamaNone": {
       "text": "Ollama répond, mais n'a encore aucun modèle. Sur cet ordinateur, lancez : ollama pull qwen3",
       "en": "da7e4fcf44ed"
@@ -357,6 +365,10 @@
     "set.turnsReady": {
       "text": "Connecté. DunneLearn y attend son tour.",
       "en": "92bbec9f355a"
+    },
+    "set.turnsApart": {
+      "text": "DunneLearn attend son tour sur {turns}, mais cherche Ollama sur {ollama}. Si Ollama tourne sur {turns}, tapez cette adresse plus haut, sous Adresse.",
+      "en": "165f66dc5e05"
     },
     "set.turnsNone": {
       "text": "Aucun DunneTurnstile trouvé à cet endroit : Ollama est utilisé comme d'habitude.",
@@ -1311,8 +1323,8 @@
       "en": "deb276cdf6ef"
     },
     "err.spendCap": {
-      "text": "Plafond mensuel de ${cap} atteint. Augmentez monthly_cap_usd dans config.toml si vous le souhaitez.",
-      "en": "3ffd07137006"
+      "text": "Plafond mensuel de ${cap} atteint. Augmentez monthly_cap_usd dans settings.toml si vous le souhaitez.",
+      "en": "e393d076a29a"
     },
     "err.claudeKeyRejected": {
       "text": "Anthropic a refusé la clé API ({message}).",
@@ -1335,8 +1347,8 @@
       "en": "612b02b28d88"
     },
     "err.geminiThinking": {
-      "text": "[gemini] thinking = '{value}' n'est pas valide : utilisez minimal, low, medium ou high dans config.toml.",
-      "en": "230c2d83353d"
+      "text": "[gemini] thinking = '{value}' n'est pas valide : utilisez minimal, low, medium ou high dans settings.toml.",
+      "en": "a6c4e25bd71d"
     },
     "err.geminiKeyRejected": {
       "text": "Google a refusé la clé API Gemini.",
@@ -1355,8 +1367,8 @@
       "en": "1cac7a9e7dd3"
     },
     "err.geminiModel": {
-      "text": "Modèle Gemini introuvable ; vérifiez [gemini] model dans config.toml : {message}",
-      "en": "bd000679153a"
+      "text": "Modèle Gemini introuvable ; vérifiez [gemini] model dans settings.toml : {message}",
+      "en": "b8ed2568b9b7"
     },
     "err.geminiApiError": {
       "text": "Erreur de l'API Gemini {status} : {message}",

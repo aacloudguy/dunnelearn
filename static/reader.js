@@ -373,7 +373,7 @@
           <h2>${icon("info")} ${esc(t("home.setupTitle"))}</h2>
           <ol>
             <li>${tH("home.setupEngine", { bold: `<b>${esc(t("home.setupEngineBold"))}</b>` })}
-              <span class="muted">${esc(t("home.setupNow", { engine: chosen.label, reason: reasonText(chosen) }))}</span></li>
+              <span class="muted" id="setupNow">${esc(t("home.setupNow", { engine: chosen.label, reason: reasonText(chosen) }))}</span></li>
             <li>${tH("home.setupLevel", { bold: `<b>${esc(t("home.setupLevelBold"))}</b>`, language: esc(language) })}</li>
           </ol>
           <button type="button" class="btn-main" id="openSetup">${icon("settings")} ${esc(t("home.openSettings"))}</button>
@@ -406,7 +406,10 @@
           <li><a href="#/read?u=${encodeURIComponent(r.url)}">${esc(r.title || r.url)}</a>
           <span>${esc(hostOf(r.url))}</span></li>`).join("")}</ul>` : ""}
       </section>`;
-    if ($("#openSetup")) $("#openSetup").addEventListener("click", () => openDrawer("settings"));
+    if ($("#openSetup")) $("#openSetup").addEventListener("click", () => {
+      openDrawer("settings", undefined, $("#sec-engines"));
+      $("#sec-engines").scrollIntoView();
+    });
     $("#pasteForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = $("#pasteText").value.trim();
@@ -2782,6 +2785,7 @@
     const chosen = state.engines.find((e) => e.name === state.engine);
     const start = main.querySelector(".start");
     if (start && !!start.querySelector(".setup") !== !!(chosen && !chosen.ready)) renderHome();
+    else if (start && $("#setupNow")) $("#setupNow").textContent = t("home.setupNow", { engine: chosen.label, reason: reasonText(chosen) });
   }
 
   // ---------------------------------------------------------------- Ollama's address and model
@@ -2803,7 +2807,7 @@
       names.map((n) => `<option value="${esc(n)}" ${model && same(n) ? "selected" : ""}>${esc(n)}</option>`).join("");
     $("#ollamaStatus").textContent = !ollamaFound || ollamaFound.host !== host ? ""
       : !ollamaFound.reachable ? t("set.ollamaUnreachable", { host })
-      : found.length ? t("set.ollamaFound", { count: found.length })
+      : found.length ? t(model ? "set.ollamaFound" : "set.ollamaFoundChoose", { count: found.length })
       : t("set.ollamaNone");
     renderTurns();
   }
@@ -2838,6 +2842,8 @@
     await lookForModels();
   }
   $("#ollamaLook").addEventListener("click", saveOllamaHost);
+  // Leaving the field is enough: an address that was typed is never dropped.
+  $("#ollamaHost").addEventListener("change", saveOllamaHost);
   $("#ollamaHost").addEventListener("keydown", (e) => {
     if (e.key === "Enter") { e.preventDefault(); saveOllamaHost(); }
   });
@@ -2856,6 +2862,14 @@
       : s.found === null ? ""
       : !s.on ? (s.found === "absent" ? "" : t("set.turnsOffer"))
       : t({ present: "set.turnsReady", absent: "set.turnsNone", token: "set.turnsNeedCode", changed: "set.turnsChanged", old: "set.turnsOld" }[s.found]);
+    // Turns on one computer while Ollama is looked for on another: most likely its address is missing.
+    const ollama = state.ollama && ollamaHostName();
+    let turnsAt = "";
+    try { turnsAt = new URL(s.service).hostname; } catch { /* away from home */ }
+    const here = (h) => h === "localhost" || h === "[::1]" || h.startsWith("127.");
+    const apart = s.on && s.address && turnsAt && ollama && turnsAt !== ollama && !(here(turnsAt) && here(ollama));
+    $("#turnsApart").hidden = !apart;
+    $("#turnsApart").textContent = apart ? `⚠ ${t("set.turnsApart", { turns: turnsAt, ollama })}` : "";
     $("#turnsPair").hidden = !(s.on && s.service && (s.found === "token" || s.found === "changed"));
     $("#turnsMore").hidden = !s.on;
     const address = $("#turnsAddress");

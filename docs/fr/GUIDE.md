@@ -114,9 +114,22 @@ Sur un Mac, la première fois que DunneLearn utilise une clé, macOS peut vous d
    Les modèles plus gros écrivent de meilleures notes, mais demandent plus de mémoire. Si DunneLearn dit qu'Ollama est trop lent, essayez-en un plus petit.
 3. Dans DunneLearn, ouvrez **⚙ → Moteurs → Ollama**. Si Ollama tourne sur cet ordinateur, laissez l'adresse vide, cliquez sur **Chercher les modèles** et choisissez le modèle.
 
-**Ollama sur un autre ordinateur** (par exemple un PC puissant à la maison, pour votre iPad ou un petit ordinateur portable) : sur cet ordinateur-là, autorisez Ollama à accepter les connexions de votre réseau domestique (dans les réglages de l'app Ollama, *Expose Ollama to the network*). Ensuite, dans **⚙ → Moteurs → Ollama** de DunneLearn, tapez l'adresse de cet ordinateur (par exemple `192.168.1.20`), cliquez sur **Chercher les modèles** et choisissez-en un. L'iPad ou l'iPhone demande une fois si DunneLearn peut trouver des appareils sur votre réseau local : touchez **Autoriser**. Ne faites cela que sur votre propre réseau domestique.
+**Ollama sur un autre ordinateur** (par exemple un PC puissant à la maison, pour votre iPad ou un petit ordinateur portable)
 
-**Partager cet ordinateur** avec d'autres appareils ou programmes, pour qu'ils n'utilisent pas tous sa carte graphique en même temps : téléchargez-y DunneTurnstile (gratuit, <https://github.com/aacloudguy/dunneturnstile/releases/latest>) et double-cliquez sur son programme d'installation. Il demande, en anglais, si d'autres appareils de votre réseau domestique peuvent y attendre leur tour : répondez **Yes** si DunneLearn tourne sur un autre appareil. (Sous Windows, il n'est pas encore signé : cliquez sur **Informations complémentaires → Exécuter quand même**.) Activez ensuite **Passer chacun son tour avec d'autres programmes** dans **⚙ → Moteurs → Ollama**. Si un code est demandé, allez sur la page de DunneTurnstile de cet ordinateur (son programme d'installation l'ouvre ; plus tard, utilisez son icône près de l'horloge sous Windows, ou tapez `~/.local/bin/dunneturnstile open` dans un terminal sur Mac ou sous Linux), choisissez **An app**, cliquez sur **Add a device** et tapez les 12 chiffres dans DunneLearn. Un code sert une seule fois, pendant 10 minutes. La connexion est chiffrée, et DunneLearn vérifie qu'il parle bien à l'ordinateur qui a créé le code. Dès lors, DunneLearn attend son tour. Sans DunneTurnstile, Ollama fonctionne comme d'habitude. C'est prévu pour votre réseau domestique, pas pour Internet.
+1. Sur cet ordinateur-là, autorisez Ollama à accepter les connexions de votre réseau domestique : dans les réglages de l'app Ollama, activez *Expose Ollama to the network*. Ne faites cela que sur votre propre réseau domestique.
+2. Cherchez l'adresse de cet ordinateur dans ses réglages réseau. Elle ressemble à `192.168.1.20`.
+3. Dans DunneLearn, ouvrez **⚙ → Moteurs → Ollama**. Tapez l'adresse dans **Adresse**, tout en haut du cadre Ollama, et cliquez sur **Chercher les modèles**. (Un iPad ou un iPhone demande une fois si DunneLearn peut trouver des appareils sur votre réseau local : touchez **Autoriser**.)
+4. Sous **Modèle**, choisissez-en un. La liste montre tous les modèles de cet ordinateur ; vous pouvez en changer à tout moment.
+5. Sous **Moteur d'annotation**, choisissez **Ollama**. Le cadre « Deux étapes avant de commencer » disparaît alors de la page d'accueil.
+
+**Partager cet ordinateur** avec d'autres appareils ou programmes (facultatif), pour qu'ils n'utilisent pas tous sa carte graphique en même temps. Faites d'abord les cinq étapes ci-dessus.
+
+1. Sur cet ordinateur, téléchargez DunneTurnstile (gratuit, <https://github.com/aacloudguy/dunneturnstile/releases/latest>) et double-cliquez sur son programme d'installation. Il demande, en anglais, si d'autres appareils de votre réseau domestique peuvent y attendre leur tour : répondez **Yes** si DunneLearn tourne sur un autre appareil. (Sous Windows, il n'est pas encore signé : cliquez sur **Informations complémentaires → Exécuter quand même**.)
+2. Dans DunneLearn, activez **Passer chacun son tour avec d'autres programmes** dans **⚙ → Moteurs → Ollama**. Laissez vide l'adresse sous **Options avancées** : DunneLearn cherche de lui-même là où se trouve Ollama.
+3. Si un code est demandé, allez sur la page de DunneTurnstile de cet ordinateur. Son programme d'installation l'ouvre ; plus tard, utilisez son icône près de l'horloge sous Windows, ou tapez `~/.local/bin/dunneturnstile open` dans un terminal sur Mac ou sous Linux. Choisissez **An app** et cliquez sur **Add a device**.
+4. Tapez les 12 chiffres dans DunneLearn et cliquez sur **Connecter**. DunneLearn indique alors qu'il est connecté. Un code sert une seule fois, pendant 10 minutes.
+
+La connexion est chiffrée, et DunneLearn vérifie qu'il parle bien à l'ordinateur qui a créé le code. Sans DunneTurnstile, Ollama fonctionne comme d'habitude. C'est prévu pour votre réseau domestique, pas pour Internet.
 
 ---
 
@@ -126,7 +139,7 @@ Tout cela se trouve dans **⚙ Réglages**. Les sections sont listées en haut d
 
 1. **⚙ → Lecture → Votre langue.** Choisissez la langue que vous parlez le mieux. Les traductions, le sens des mots, les notes et le mode révision sont alors écrits dans cette langue.
 2. **Choisissez la langue que vous apprenez** avec les boutons de langue de la barre d'outils (**DE · FR · ES · JA · EN**).
-3. **⚙ → Lecture → Votre niveau :** pour chaque langue que vous apprenez, choisissez **Débutant**, **Intermédiaire**, **Reprise (appris il y a longtemps)** ou **Avancé**. Les notes sont écrites pour ce niveau.
+3. **⚙ → Lecture → Votre niveau :** pour chaque langue que vous apprenez, choisissez **Débutant**, **Intermédiaire**, **Reprise (appris il y a longtemps)** ou **Options avancées**. Les notes sont écrites pour ce niveau.
 4. **⚙ → Moteurs → Moteur d'annotation :** choisissez le moteur que vous avez connecté. Un moteur qui n'est pas prêt dit pourquoi, et ce qu'il faut faire.
 5. Si vous le souhaitez, **En cas de limite d'utilisation, passer à :** choisissez un deuxième moteur. DunneLearn l'utilise quand le premier atteint une limite.
 
@@ -213,6 +226,7 @@ Vous pouvez aussi y mettre vos propres favoris pour la page d'accueil (`[[bookma
 | *« … a atteint une limite d'utilisation »* | Patientez un peu, ou cliquez sur le bouton pour utiliser un autre moteur pour l'instant. Pour que cela se fasse tout seul, choisissez un deuxième moteur dans **⚙ → Moteurs**. |
 | Un message sur le **plafond mensuel** | Vous avez atteint votre limite de dépenses. Les pages déjà lues fonctionnent toujours, et Ollama continue de fonctionner. Attendez le mois prochain, ou augmentez `monthly_cap_usd` (voir *Modifier d'autres réglages*). |
 | *« Impossible de joindre Ollama à … »* ou *« Ollama ne tourne pas à … »* | Ouvrez l'app Ollama sur cet ordinateur. Pour un autre ordinateur, vérifiez son adresse et qu'il accepte les connexions de votre réseau. |
+| *« DunneLearn attend son tour sur …, mais cherche Ollama sur … »*, ou le cadre « Deux étapes avant de commencer » reste sur la page d'accueil | DunneLearn ne sait pas encore où se trouve Ollama, ou quel modèle utiliser. Dans **⚙ → Moteurs → Ollama**, tapez l'adresse de cet ordinateur dans **Adresse** (pas celle sous **Options avancées**), cliquez sur **Chercher les modèles** et choisissez-en un sous **Modèle**. |
 | *« Le modèle … n'est pas installé »* | Lancez la commande `ollama pull …` qu'il affiche, ou choisissez un autre modèle dans **⚙ → Moteurs → Ollama**. |
 | *« Ollama a mis plus de … s »* | Cet ordinateur est peut-être trop lent pour ce modèle. Essayez-en un plus petit, ou utilisez Claude ou Gemini. |
 | *« Trop long pour le contexte de ce modèle »* | Le paragraphe ne tenait pas dans l'espace de travail du modèle. Essayez un autre modèle, ou demandez à la personne qui vous aide d'augmenter `num_ctx` pour Ollama. |

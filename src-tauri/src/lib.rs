@@ -6,6 +6,7 @@
 //! There is no server and no port: nothing else on the computer or the network can reach
 //! the app (AGENTS.md rule 2).
 
+mod farewell;
 mod db;
 mod import;
 mod secrets;
@@ -93,6 +94,13 @@ async fn secret_delete(name: String) -> Result<(), String> {
 #[tauri::command]
 async fn turnstile_request(request: turnstile::Request) -> Result<turnstile::Answer, String> {
     turnstile::send(request).await
+}
+
+/// What to do when DunneLearn quits while it has a turn; null when there is nothing. (Not
+/// async: these must be taken in the order they were sent.)
+#[tauri::command]
+fn at_quit(farewell: Option<farewell::Farewell>, state: tauri::State<'_, farewell::AtQuit>) {
+    state.set(farewell);
 }
 
 // ------------------------------------------------------------------ the computer
@@ -327,6 +335,7 @@ pub fn run() {
         .manage(Databases::default())
         .manage(Startup::default())
         .manage(ImportGate::default())
+        .manage(farewell::AtQuit::default())
         .setup(|app| {
             create_main_window(app.handle())?;
             #[cfg(desktop)]
@@ -349,6 +358,7 @@ pub fn run() {
             secret_set,
             secret_delete,
             turnstile_request,
+            at_quit,
             memory_bytes,
             dev_log,
             import_data,
@@ -356,8 +366,16 @@ pub fn run() {
             startup_done,
             startup_failed,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running DunneLearn");
+        .build(tauri::generate_context!())
+        .expect("error while running DunneLearn")
+        .run(|app, event| {
+            // Every way of quitting ends here, ⌘Q included.
+            if let tauri::RunEvent::Exit = event {
+                if let Some(f) = app.state::<farewell::AtQuit>().take() {
+                    tauri::async_runtime::block_on(farewell::say(f));
+                }
+            }
+        });
 }
 
 #[cfg(test)]

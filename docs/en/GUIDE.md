@@ -114,9 +114,22 @@ On a Mac, the first time DunneLearn uses a key, macOS may ask whether DunneLearn
    Bigger models write better notes but need more memory. If DunneLearn says Ollama is too slow, try a smaller one.
 3. In DunneLearn, open **⚙ → Engines → Ollama**. If Ollama runs on this computer, leave the address empty, click **Look for models**, and choose the model.
 
-**Ollama on another computer** (for example, a strong PC at home for your iPad or a small laptop): on that computer, let Ollama accept connections from your home network (in the Ollama app's settings, *Expose Ollama to the network*). Then, in DunneLearn's **⚙ → Engines → Ollama**, type that computer's address (for example `192.168.1.20`), click **Look for models**, and choose one. The iPad or iPhone asks once whether DunneLearn may find devices on your local network: tap **Allow**. Only do this on your own home network.
+**Ollama on another computer** (for example, a strong PC at home for your iPad or a small laptop)
 
-**Sharing that computer** with other devices or programs, so they don't all use its graphics card at once: download DunneTurnstile there (free, <https://github.com/aacloudguy/dunneturnstile/releases/latest>) and double-click its installer. It asks whether other devices on your home network may take turns: answer **Yes** if DunneLearn runs on another device. (On Windows it isn't signed yet: click **More info → Run anyway**.) Then switch on **Take turns with other programs** in **⚙ → Engines → Ollama**. If it asks for a code, go to DunneTurnstile's page on that computer (its installer opens it; later, use its icon beside the clock on Windows, or type `~/.local/bin/dunneturnstile open` in a terminal on a Mac or on Linux), choose **An app**, click **Add a device**, and type the 12 digits into DunneLearn. A code works once, for 10 minutes. The connection is encrypted, and DunneLearn checks that it is talking to the computer that made the code. From then on DunneLearn waits for its turn. Without DunneTurnstile, Ollama works as usual. It is made for your home network, not for the internet.
+1. On that computer, let Ollama accept connections from your home network: in the Ollama app's settings, switch on *Expose Ollama to the network*. Only do this on your own home network.
+2. Find that computer's address in its network settings. It looks like `192.168.1.20`.
+3. In DunneLearn, open **⚙ → Engines → Ollama**. Type the address into **Address**, at the top of the Ollama box, and click **Look for models**. (An iPad or iPhone asks once whether DunneLearn may find devices on your local network: tap **Allow**.)
+4. Under **Model**, choose one. The list shows every model that computer has; you can switch at any time.
+5. Under **Annotation engine**, choose **Ollama**. The box "Two steps before you start" on the start page is then gone.
+
+**Sharing that computer** with other devices or programs (optional), so they don't all use its graphics card at once. Do the five steps above first.
+
+1. On that computer, download DunneTurnstile (free, <https://github.com/aacloudguy/dunneturnstile/releases/latest>) and double-click its installer. It asks whether other devices on your home network may take turns: answer **Yes** if DunneLearn runs on another device. (On Windows it isn't signed yet: click **More info → Run anyway**.)
+2. In DunneLearn, switch on **Take turns with other programs** in **⚙ → Engines → Ollama**. Leave the address under **Advanced** empty: DunneLearn looks beside Ollama by itself.
+3. If it asks for a code, go to DunneTurnstile's page on that computer. Its installer opens it; later, use its icon beside the clock on Windows, or type `~/.local/bin/dunneturnstile open` in a terminal on a Mac or on Linux. Choose **An app** and click **Add a device**.
+4. Type the 12 digits into DunneLearn and click **Connect**. It then says *"Connected. DunneLearn takes turns there."* A code works once, for 10 minutes.
+
+The connection is encrypted, and DunneLearn checks that it is talking to the computer that made the code. Without DunneTurnstile, Ollama works as usual. It is made for your home network, not for the internet.
 
 ---
 
@@ -213,6 +226,7 @@ You can also put your own start-page bookmarks there (`[[bookmarks]]`, as in Dun
 | *"… hit a usage limit"* | Wait a little, or click the button to use another engine for now. To make this automatic, choose a second engine in **⚙ → Engines**. |
 | A message about the **monthly spend cap** | You've reached your spending limit. Pages you've already read still work, and Ollama keeps working. Wait until next month, or raise `monthly_cap_usd` (see *Changing more settings*). |
 | *"Can't reach Ollama at …"* or *"Ollama isn't running"* | Open the Ollama app on that computer. For another computer, check its address and that it accepts connections from your network. |
+| *"DunneLearn takes turns on …, but looks for Ollama on …"*, or "Two steps before you start" doesn't go away | DunneLearn doesn't know yet where Ollama is, or which model to use. In **⚙ → Engines → Ollama**, type that computer's address into **Address** (not the one under **Advanced**), click **Look for models**, and choose one under **Model**. |
 | *"The model … isn't installed"* | Run the `ollama pull …` command it shows, or choose another model in **⚙ → Engines → Ollama**. |
 | *"Ollama took longer than … s"* | That computer may be too slow for that model. Try a smaller one, or use Claude or Gemini. |
 | *"Too long for this model's context"* | The paragraph didn't fit the model's working space. Try another model, or ask your helper to raise `num_ctx` for Ollama. |

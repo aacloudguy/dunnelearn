@@ -12,7 +12,7 @@ import { isNearby } from "../net.ts";
 import type { ProgressReport } from "../progress.ts";
 import { codeEnd, codeFits, pinnedRequest } from "../node/pinned.ts";
 import { nodePlatform } from "../node/platform.ts";
-import { PinnedError, type PinnedRequest } from "../platform.ts";
+import { type Farewell, PinnedError, type PinnedRequest } from "../platform.ts";
 import { selfSigned } from "./certificate.ts";
 import { ROOT, SAMPLE, testContext } from "./helpers.ts";
 
@@ -498,6 +498,47 @@ test("Settings: the choice survives a restart; the token never comes back; a rea
   expect((await again.settings({ turnstile: { on: false } })).turnstile).toMatchObject({ on: false });
   await api.rest();
   expect(s.claims.size).toBe(0);
+});
+
+test("quitting during a turn: the host knows what to give back; another model chosen meanwhile replaces the old one", async () => {
+  const { s, pinned } = service();
+  const answer = JSON.stringify({ message: { content: JSON.stringify(SAMPLE) }, done: true, done_reason: "stop" });
+  const unloaded: string[] = [];
+  const said: (Farewell | null)[] = [];
+  const ollama = (async (input: string, init?: RequestInit) => {
+    const { model, keep_alive } = JSON.parse(String(init?.body ?? "{}"));
+    if (String(input).endsWith("/api/generate") && keep_alive === 0) unloaded.push(model);
+    return String(input).endsWith("/api/chat") ? new Response(answer + "\n") : new Response('{"models":[]}');
+  }) as typeof globalThis.fetch;
+  s.token = TOKEN;
+  const ctx = await testContext({
+    settings: { ollamaHost: `${HOST}:11434`, ollamaModel: "qwen3", turnstile: { on: true, address: "", tokenFor: SERVICE } },
+    platform: { fetch: ollama, pinned, secrets: { get: async () => pass(), save: async () => {} }, atQuit: async (f) => void said.push(f) },
+  });
+  const api = await Api.create({ platform: ctx.platform, root: ROOT, settings: ctx.settings, store: ctx.store });
+  await api.settings({ turnstile: { on: true } });
+  const engine = api.router.engines.get("ollama")!;
+  (api.ctx.settings.turnstile as TurnstileChoice).tokenFor = SERVICE;
+  await engine.annotate("Hallo Welt.", "de", "beginner");
+  await vi.waitFor(() => expect(said.at(-1)).toMatchObject({ base: SERVICE, token: TOKEN, fingerprint: PRINT, models: [{ host: `${HOST}:11434`, model: "qwen3" }] }));
+  await api.settings({ ollama: { model: "gemma4" } });
+  await vi.waitFor(() => expect(said.at(-1)).toMatchObject({ models: [] }));
+  expect(unloaded).toEqual(["qwen3"]);
+  await engine.annotate("Hallo Mond.", "de", "beginner");
+  await vi.waitFor(() => expect(said.at(-1)).toMatchObject({ models: [{ model: "gemma4" }] }));
+  await api.rest();
+  await vi.waitFor(() => expect(said.at(-1)).toBeNull());
+  expect(unloaded).toEqual(["qwen3", "gemma4"]);
+  expect(s.claims.size).toBe(0);
+  // Quitting while it still waits: its place in line goes back too.
+  s.busy = true;
+  const waits = engine.annotate("Hallo Mars.", "de", "beginner");
+  await vi.waitFor(() => expect(said.at(-1)).toMatchObject({ base: SERVICE, id: [...s.claims.keys()][0], token: TOKEN, models: [] }));
+  s.busy = false;
+  await waits;
+  await vi.waitFor(() => expect(said.at(-1)).toMatchObject({ models: [{ model: "gemma4" }] }));
+  await api.rest();
+  await vi.waitFor(() => expect(said.at(-1)).toBeNull());
 });
 
 test("a token from before DunneTurnstile 0.2 is deleted at the next start", async () => {

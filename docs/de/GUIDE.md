@@ -114,9 +114,22 @@ Auf einem Mac fragt macOS eventuell beim ersten Mal, wenn DunneLearn einen Schl�
    Größere Modelle schreiben bessere Notizen, brauchen aber mehr Arbeitsspeicher. Wenn DunneLearn sagt, dass Ollama zu langsam ist, probier ein kleineres.
 3. Öffne in DunneLearn **⚙ → Engines → Ollama**. Wenn Ollama auf diesem Computer läuft, lass die Adresse leer, klick auf **Modelle suchen** und wähl das Modell.
 
-**Ollama auf einem anderen Computer** (zum Beispiel ein starker PC zu Hause für dein iPad oder einen kleinen Laptop): Stell auf diesem Computer ein, dass Ollama Verbindungen aus deinem Heimnetz annimmt (in den Einstellungen der Ollama-App, *Expose Ollama to the network*). Gib dann in DunneLearn unter **⚙ → Engines → Ollama** die Adresse dieses Computers ein (zum Beispiel `192.168.1.20`), klick auf **Modelle suchen** und wähl eines. Das iPad oder iPhone fragt einmal, ob DunneLearn Geräte in deinem lokalen Netzwerk finden darf: Tipp auf **Erlauben**. Mach das nur in deinem eigenen Heimnetz.
+**Ollama auf einem anderen Computer** (zum Beispiel ein starker PC zu Hause für dein iPad oder einen kleinen Laptop)
 
-**Diesen Computer teilen** mit anderen Geräten oder Programmen, damit nicht alle gleichzeitig seine Grafikkarte benutzen: Lade dort DunneTurnstile herunter (kostenlos, <https://github.com/aacloudguy/dunneturnstile/releases/latest>) und mach einen Doppelklick auf das Installationsprogramm. Es fragt auf Englisch, ob andere Geräte in deinem Heimnetz sich dort abwechseln dürfen: Antworte **Yes**, wenn DunneLearn auf einem anderen Gerät läuft. (Unter Windows ist es noch nicht signiert: Klick auf **Weitere Informationen → Trotzdem ausführen**.) Schalte dann unter **⚙ → Engines → Ollama** **Mit anderen Programmen abwechseln** ein. Wenn nach einem Code gefragt wird, geh auf diesem Computer auf die Seite von DunneTurnstile (das Installationsprogramm öffnet sie; später geht das unter Windows über das Symbol neben der Uhr, auf einem Mac oder unter Linux mit `~/.local/bin/dunneturnstile open` im Terminal), wähl **An app**, klick auf **Add a device** und gib die 12 Ziffern in DunneLearn ein. Ein Code gilt einmal und 10 Minuten lang. Die Verbindung ist verschlüsselt, und DunneLearn prüft, ob es mit dem Computer spricht, der den Code gemacht hat. Ab dann wartet DunneLearn, bis es an der Reihe ist. Ohne DunneTurnstile funktioniert Ollama wie gewohnt. Es ist für dein Heimnetz gemacht, nicht für das Internet.
+1. Stell auf diesem Computer ein, dass Ollama Verbindungen aus deinem Heimnetz annimmt: Schalte in den Einstellungen der Ollama-App *Expose Ollama to the network* ein. Mach das nur in deinem eigenen Heimnetz.
+2. Such in den Netzwerkeinstellungen dieses Computers seine Adresse. Sie sieht aus wie `192.168.1.20`.
+3. Öffne in DunneLearn **⚙ → Engines → Ollama**. Gib die Adresse ganz oben im Ollama-Kasten unter **Adresse** ein und klick auf **Modelle suchen**. (Ein iPad oder iPhone fragt einmal, ob DunneLearn Geräte in deinem lokalen Netzwerk finden darf: Tipp auf **Erlauben**.)
+4. Wähl unter **Modell** eines aus. Die Liste zeigt alle Modelle, die dieser Computer hat; du kannst jederzeit wechseln.
+5. Wähl unter **Annotations-Engine** **Ollama**. Der Kasten „Zwei Schritte vor dem Start“ auf der Startseite ist dann weg.
+
+**Diesen Computer teilen** mit anderen Geräten oder Programmen (freiwillig), damit nicht alle gleichzeitig seine Grafikkarte benutzen. Mach zuerst die fünf Schritte oben.
+
+1. Lade auf diesem Computer DunneTurnstile herunter (kostenlos, <https://github.com/aacloudguy/dunneturnstile/releases/latest>) und mach einen Doppelklick auf das Installationsprogramm. Es fragt auf Englisch, ob andere Geräte in deinem Heimnetz sich dort abwechseln dürfen: Antworte **Yes**, wenn DunneLearn auf einem anderen Gerät läuft. (Unter Windows ist es noch nicht signiert: Klick auf **Weitere Informationen → Trotzdem ausführen**.)
+2. Schalte in DunneLearn unter **⚙ → Engines → Ollama** **Mit anderen Programmen abwechseln** ein. Lass die Adresse unter **Erweitert** leer: DunneLearn sucht von selbst dort, wo Ollama ist.
+3. Wenn nach einem Code gefragt wird, geh auf diesem Computer auf die Seite von DunneTurnstile. Das Installationsprogramm öffnet sie; später geht das unter Windows über das Symbol neben der Uhr, auf einem Mac oder unter Linux mit `~/.local/bin/dunneturnstile open` im Terminal. Wähl **An app** und klick auf **Add a device**.
+4. Gib die 12 Ziffern in DunneLearn ein und klick auf **Verbinden**. Dort steht dann, dass DunneLearn verbunden ist. Ein Code gilt einmal und 10 Minuten lang.
+
+Die Verbindung ist verschlüsselt, und DunneLearn prüft, ob es mit dem Computer spricht, der den Code gemacht hat. Ohne DunneTurnstile funktioniert Ollama wie gewohnt. Es ist für dein Heimnetz gemacht, nicht für das Internet.
 
 ---
 
@@ -213,6 +226,7 @@ Du kannst dort auch deine eigenen Lesezeichen für die Startseite eintragen (`[[
 | *„… hat ein Nutzungslimit erreicht“* | Warte ein wenig, oder klick auf den Knopf, um vorerst eine andere Engine zu nutzen. Damit das automatisch passiert, wähl unter **⚙ → Engines** eine zweite Engine. |
 | Eine Meldung über das **monatliche Ausgabenlimit** | Du hast deine Ausgabengrenze erreicht. Seiten, die du schon gelesen hast, funktionieren weiter, und Ollama läuft weiter. Warte bis zum nächsten Monat, oder erhöh `monthly_cap_usd` (siehe *Weitere Einstellungen ändern*). |
 | *„Ollama unter … ist nicht erreichbar“* oder *„Ollama läuft nicht“* | Öffne die Ollama-App auf diesem Computer. Bei einem anderen Computer prüf seine Adresse und ob er Verbindungen aus deinem Netz annimmt. |
+| *„DunneLearn wechselt sich auf … ab, sucht Ollama aber auf …“*, oder der Kasten „Zwei Schritte vor dem Start“ auf der Startseite verschwindet nicht | DunneLearn weiß noch nicht, wo Ollama ist oder welches Modell es nehmen soll. Gib unter **⚙ → Engines → Ollama** die Adresse dieses Computers unter **Adresse** ein (nicht unter **Erweitert**), klick auf **Modelle suchen** und wähl unter **Modell** eines aus. |
 | *„Das Modell … ist nicht installiert“* | Führ den angezeigten Befehl `ollama pull …` aus, oder wähl unter **⚙ → Engines → Ollama** ein anderes Modell. |
 | *„Ollama hat länger als … s gebraucht“* | Dieser Computer ist für dieses Modell vielleicht zu langsam. Probier ein kleineres, oder nutz Claude oder Gemini. |
 | *„Zu lang für den Kontext dieses Modells“* | Der Absatz hat nicht in den Arbeitsbereich des Modells gepasst. Probier ein anderes Modell, oder bitte jemanden, der dir hilft, `num_ctx` für Ollama zu erhöhen. |

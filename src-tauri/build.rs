@@ -12,6 +12,7 @@ fn main() {
         "secret_set",
         "secret_delete",
         "turnstile_request",
+        "at_quit",
         "memory_bytes",
         "dev_log",
         "import_data",

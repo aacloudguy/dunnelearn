@@ -114,9 +114,22 @@ En un Mac, la primera vez que DunneLearn usa una clave, puede que macOS te pregu
    Los modelos más grandes escriben mejores notas, pero necesitan más memoria. Si DunneLearn dice que Ollama va demasiado lento, prueba uno más pequeño.
 3. En DunneLearn, abre **⚙ → Motores → Ollama**. Si Ollama funciona en este ordenador, deja la dirección vacía, haz clic en **Buscar modelos** y elige el modelo.
 
-**Ollama en otro ordenador** (por ejemplo, un PC potente en casa para tu iPad o para un portátil pequeño): en ese ordenador, deja que Ollama acepte conexiones de tu red de casa (en los ajustes de la app Ollama, *Expose Ollama to the network*, es decir, mostrar Ollama en la red). Después, en **⚙ → Motores → Ollama** de DunneLearn, escribe la dirección de ese ordenador (por ejemplo `192.168.1.20`), haz clic en **Buscar modelos** y elige uno. El iPad o el iPhone te pregunta una vez si DunneLearn puede buscar dispositivos en tu red local: toca **Permitir**. Haz esto solo en tu propia red de casa.
+**Ollama en otro ordenador** (por ejemplo, un PC potente en casa para tu iPad o para un portátil pequeño)
 
-**Compartir ese ordenador** con otros dispositivos o programas, para que no usen todos su tarjeta gráfica a la vez: descarga allí DunneTurnstile (gratis, <https://github.com/aacloudguy/dunneturnstile/releases/latest>) y haz doble clic en su instalador. Pregunta, en inglés, si otros dispositivos de tu red doméstica pueden turnarse allí: responde **Yes** si DunneLearn funciona en otro dispositivo. (En Windows aún no está firmado: haz clic en **Más información → Ejecutar de todas formas**.) Después activa **Turnarse con otros programas** en **⚙ → Motores → Ollama**. Si pide un código, ve a la página de DunneTurnstile en ese ordenador (la abre su instalador; más tarde, usa su icono junto al reloj en Windows, o escribe `~/.local/bin/dunneturnstile open` en un terminal en Mac o Linux), elige **An app**, haz clic en **Add a device** y escribe los 12 dígitos en DunneLearn. Un código sirve una sola vez, durante 10 minutos. La conexión va cifrada, y DunneLearn comprueba que habla con el ordenador que creó el código. A partir de entonces, DunneLearn espera su turno. Sin DunneTurnstile, Ollama funciona como siempre. Está pensado para tu red doméstica, no para internet.
+1. En ese ordenador, deja que Ollama acepte conexiones de tu red de casa: en los ajustes de la app Ollama, activa *Expose Ollama to the network* (mostrar Ollama en la red). Haz esto solo en tu propia red de casa.
+2. Busca la dirección de ese ordenador en sus ajustes de red. Se parece a `192.168.1.20`.
+3. En DunneLearn, abre **⚙ → Motores → Ollama**. Escribe la dirección en **Dirección**, arriba del todo en el recuadro de Ollama, y haz clic en **Buscar modelos**. (Un iPad o un iPhone te pregunta una vez si DunneLearn puede buscar dispositivos en tu red local: toca **Permitir**.)
+4. En **Modelo**, elige uno. La lista muestra todos los modelos que tiene ese ordenador; puedes cambiar cuando quieras.
+5. En **Motor de anotación**, elige **Ollama**. El recuadro «Dos pasos antes de empezar» desaparece entonces de la página de inicio.
+
+**Compartir ese ordenador** con otros dispositivos o programas (opcional), para que no usen todos su tarjeta gráfica a la vez. Haz primero los cinco pasos de arriba.
+
+1. En ese ordenador, descarga DunneTurnstile (gratis, <https://github.com/aacloudguy/dunneturnstile/releases/latest>) y haz doble clic en su instalador. Pregunta, en inglés, si otros dispositivos de tu red doméstica pueden turnarse allí: responde **Yes** si DunneLearn funciona en otro dispositivo. (En Windows aún no está firmado: haz clic en **Más información → Ejecutar de todas formas**.)
+2. En DunneLearn, activa **Turnarse con otros programas** en **⚙ → Motores → Ollama**. Deja vacía la dirección de **Avanzado**: DunneLearn busca por sí mismo donde está Ollama.
+3. Si pide un código, ve a la página de DunneTurnstile en ese ordenador. La abre su instalador; más tarde, usa su icono junto al reloj en Windows, o escribe `~/.local/bin/dunneturnstile open` en un terminal en Mac o Linux. Elige **An app** y haz clic en **Add a device**.
+4. Escribe los 12 dígitos en DunneLearn y haz clic en **Conectar**. DunneLearn dice entonces que está conectado. Un código sirve una sola vez, durante 10 minutos.
+
+La conexión va cifrada, y DunneLearn comprueba que habla con el ordenador que creó el código. Sin DunneTurnstile, Ollama funciona como siempre. Está pensado para tu red doméstica, no para internet.
 
 ---
 
@@ -213,6 +226,7 @@ También puedes poner ahí tus propios marcadores de la página de inicio (`[[bo
 | *«… ha llegado a un límite de uso»* | Espera un poco, o haz clic en el botón para usar otro motor por ahora. Para que esto pase solo, elige un segundo motor en **⚙ → Motores**. |
 | Un mensaje sobre el **límite de gasto mensual** | Has llegado a tu límite de gasto. Las páginas que ya has leído siguen funcionando, y Ollama también. Espera al mes que viene o sube `monthly_cap_usd` (mira *Cambiar más ajustes*). |
 | *«No se puede conectar con Ollama en …»* u *«Ollama no está en marcha»* | Abre la app Ollama en ese ordenador. Si es otro ordenador, comprueba su dirección y que acepta conexiones de tu red. |
+| *«DunneLearn se turna en …, pero busca Ollama en …»*, o el recuadro «Dos pasos antes de empezar» no desaparece de la página de inicio | DunneLearn aún no sabe dónde está Ollama o qué modelo usar. En **⚙ → Motores → Ollama**, escribe la dirección de ese ordenador en **Dirección** (no en la de **Avanzado**), haz clic en **Buscar modelos** y elige uno en **Modelo**. |
 | *«El modelo … no está instalado»* | Ejecuta el comando `ollama pull …` que te muestra, o elige otro modelo en **⚙ → Motores → Ollama**. |
 | *«Ollama tardó más de … s»* | Puede que ese ordenador sea demasiado lento para ese modelo. Prueba uno más pequeño, o usa Claude o Gemini. |
 | *«Demasiado largo para el contexto de este modelo»* | El párrafo no cabía en el espacio de trabajo del modelo. Prueba otro modelo, o pide a quien te ayuda que suba `num_ctx` para Ollama. |
